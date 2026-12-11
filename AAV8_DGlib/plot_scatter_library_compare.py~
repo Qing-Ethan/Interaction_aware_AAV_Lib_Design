@@ -1,0 +1,128 @@
+        df = df[df['_X_plot'].between(*X_RANGE)]
+    if Y_RANGE is not None:
+        df = df[df['_Y_plot'].between(*Y_RANGE)]
+    print(f'[INFO] Explicit point filtering: {n0} -> {len(df)} rows')
+    if df.empty:
+        raise ValueError('No samples remain within the selected axis ranges.')
+
+# Bubble mapping is based on all plotted rows, independent of axis zoom.
+raw_sizes = df[SIZE_COLUMN].to_numpy(float)
+df['_Bubble_Size'] = bubble_sizes(raw_sizes, raw_sizes)
+print('[INFO] Plotting samples:', df['Sample'].tolist())
+print('[INFO] X_RANGE (display units):', X_RANGE, '| Y_RANGE:', Y_RANGE)
+print('[INFO] Bubble transform:', BUBBLE_SCALE, '| marker diameters:',
+      f'{df["_Bubble_Size"].min():.2f}–{df["_Bubble_Size"].max():.2f}')
+
+# ============================== PLOT ==============================
+fig = go.Figure()
+for _, row in df.iterrows():
+    sample = str(row['Sample'])
+    fig.add_trace(go.Scatter(
+        x=[row['_X_plot']], y=[row['_Y_plot']], mode='markers', name=sample,
+        legendgroup='samples', legendrank=10 + order.get(sample, 999),
+        marker=dict(size=float(row['_Bubble_Size']), color=COLORS.get(sample, '#777777'),
+                    symbol=SYMBOLS.get(sample, 'circle'), opacity=0.88, sizemode='diameter',
+                    line=dict(color=MARKER_LINE_COLOR, width=MARKER_LINE_WIDTH)),
+        text=[hover_text(row)], hovertemplate='%{text}<extra></extra>', showlegend=True
+    ))
+
+# Add a dedicated size legend. Its marker diameters use the exact same mapping as data points.
+if SHOW_BUBBLE_SIZE_LEGEND:
+    vals = np.asarray(BUBBLE_LEGEND_VALUES, dtype=float)
+    sizes = bubble_sizes(vals, raw_sizes)
+    for i, (val, size) in enumerate(zip(vals, sizes)):
+        fig.add_trace(go.Scatter(
+            x=[None], y=[None], mode='markers', name=f'{val:,.0f}',
+            legendgroup='bubble_size',
+            legendgrouptitle=dict(text=BUBBLE_LEGEND_TITLE) if i == 0 else None,
+            legendrank=1000+i,
+            marker=dict(size=float(size), color='#888888', symbol='circle', opacity=0.70,
+                        sizemode='diameter', line=dict(color='#555555', width=1)),
+            hoverinfo='skip', showlegend=True
+        ))
+
+# Editable sample-name annotations
+if SHOW_SAMPLE_LABELS and POINT_LABEL_MODE != 'none':
+    if POINT_LABEL_MODE not in ('sample', 'sample_value'):
+        raise ValueError("POINT_LABEL_MODE must be 'sample', 'sample_value', or 'none'.")
+    if POINT_LABEL_MODE == 'sample_value' and POINT_LABEL_METRIC not in df.columns:
+        raise ValueError(f'Unknown POINT_LABEL_METRIC: {POINT_LABEL_METRIC}')
+    for _, row in df.iterrows():
+        s = str(row['Sample'])
+        label = SAMPLE_LABELS.get(s, s)
+        if POINT_LABEL_MODE == 'sample_value':
+            label += f'<br>{fmt(row[POINT_LABEL_METRIC])}'
+        dx, dy = LABEL_OFFSETS.get(s, (10, 10))
+        fig.add_annotation(x=row['_X_plot'], y=row['_Y_plot'], text=label,
+                           showarrow=False, xshift=dx, yshift=dy,
+                           font=dict(family=FONT_FAMILY, size=LABEL_FONT_SIZE, color=LABEL_FONT_COLOR),
+                           bgcolor='rgba(255,255,255,0.65)', borderpad=1, captureevents=True)
+
+if SHOW_METRIC_VALUE_LABELS:
+    if METRIC_LABEL_COLUMN not in df.columns:
+        raise ValueError(f'Unknown METRIC_LABEL_COLUMN: {METRIC_LABEL_COLUMN}')
+    for _, row in df.iterrows():
+        fig.add_annotation(x=row['_X_plot'], y=row['_Y_plot'], text=fmt(row[METRIC_LABEL_COLUMN]),
+                           showarrow=True, arrowhead=0, arrowwidth=0.8, arrowcolor='#777777',
+                           ax=0, ay=-35, font=dict(size=10, color='#555555'))
+
+if LEGEND_POSITION == 'right':
+    legend_pos = dict(x=1.02, y=1, xanchor='left', yanchor='top', orientation='v')
+elif LEGEND_POSITION == 'top':
+    legend_pos = dict(x=0.5, y=1.16, xanchor='center', yanchor='bottom', orientation='h')
+elif LEGEND_POSITION == 'bottom':
+    legend_pos = dict(x=0.5, y=-0.24, xanchor='center', yanchor='top', orientation='h')
+else:
+    raise ValueError("LEGEND_POSITION must be 'right', 'top', or 'bottom'.")
+
+fig.update_layout(
+    title=dict(text=PLOT_TITLE, x=0.5, xanchor='center',
+               font=dict(family=FONT_FAMILY, size=19, color='#222222')),
+    width=FIGURE_WIDTH, height=FIGURE_HEIGHT,
+    paper_bgcolor=BACKGROUND_COLOR, plot_bgcolor=BACKGROUND_COLOR,
+    font=dict(family=FONT_FAMILY, size=AXIS_FONT_SIZE, color='#222222'),
+    showlegend=SHOW_LEGEND,
+    legend=dict(title=dict(text=LEGEND_TITLE, font=dict(size=12)),
+                font=dict(size=LEGEND_FONT_SIZE), bgcolor='rgba(255,255,255,0.88)',
+                borderwidth=0, tracegroupgap=12, itemsizing='trace', **legend_pos),
+    margin=dict(l=105, r=245 if LEGEND_POSITION == 'right' else 60,
+                t=125 if LEGEND_POSITION == 'top' else 100,
+                b=125 if LEGEND_POSITION == 'bottom' else 90),
+    hoverlabel=dict(bgcolor='white', font_size=12, font_family=FONT_FAMILY)
+)
+
+axis_common = dict(showline=True, linewidth=AXIS_LINE_WIDTH, linecolor=AXIS_LINE_COLOR,
+                   mirror=False, ticks='outside', tickfont=dict(size=TICK_FONT_SIZE),
+                   showgrid=SHOW_GRID, gridcolor='#E5E5E5', zeroline=False)
+fig.update_xaxes(title=dict(text=X_AXIS_TITLE, font=dict(size=AXIS_FONT_SIZE)),
+                 range=X_RANGE, **axis_common)
+fig.update_yaxes(title=dict(text=Y_AXIS_TITLE, font=dict(size=AXIS_FONT_SIZE)),
+                 range=Y_RANGE, **axis_common)
+
+# ============================== EXPORT ==============================
+html_path = OUTPUT_DIR / f'{OUTPUT_NAME}.html'
+csv_path = OUTPUT_DIR / f'{OUTPUT_NAME}_data.csv'
+if SAVE_HTML:
+    fig.write_html(str(html_path), include_plotlyjs=True, config={
+        'responsive': True, 'editable': True,
+        'edits': {'annotationPosition': True, 'annotationText': True,
+                  'legendPosition': True, 'titleText': True, 'axisTitleText': True},
+        'displaylogo': False,
+        'modeBarButtonsToAdd': ['drawline', 'drawopenpath', 'drawrect', 'drawcircle', 'eraseshape']
+    })
+    print('[SAVED] Interactive HTML:', html_path.resolve())
+if SAVE_CSV:
+    df.drop(columns=['_order'], errors='ignore').to_csv(csv_path, index=False, encoding='utf-8-sig')
+    print('[SAVED] Data CSV:', csv_path.resolve())
+if SAVE_SVG or SAVE_PDF:
+    try:
+        if SAVE_SVG:
+            p = OUTPUT_DIR / f'{OUTPUT_NAME}.svg'
+            fig.write_image(str(p), format='svg', width=FIGURE_WIDTH, height=FIGURE_HEIGHT)
+            print('[SAVED] SVG:', p.resolve())
+        if SAVE_PDF:
+            p = OUTPUT_DIR / f'{OUTPUT_NAME}.pdf'
+            fig.write_image(str(p), format='pdf', width=FIGURE_WIDTH, height=FIGURE_HEIGHT)
+            print('[SAVED] PDF:', p.resolve())
+    except Exception as exc:
+        print('[WARNING] Static export failed. Install/update kaleido: pip install -U kaleido')
