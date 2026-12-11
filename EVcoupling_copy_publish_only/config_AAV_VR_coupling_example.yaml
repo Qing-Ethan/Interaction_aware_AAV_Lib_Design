@@ -1,0 +1,52 @@
+# run_vr_coupling_ultimate.py configuration
+# Paths are relative to this config.yaml unless absolute paths are supplied.
+
+# "raw": unaligned VP1 homolog sequences; the script adds AAV2 and runs MAFFT.
+# "prealigned": existing MSA; alignment columns are preserved exactly.
+input_mode: "raw"
+
+input_fasta: "input/cleaned_VP1_fasta_sequences.fa"
+reference_fasta: "input/AAV2_VP1_reference.fa"
+
+# Must equal the first token after ">" in reference FASTA.
+# Example: >AAV2_VP1_reference1 (735 aa) -> AAV2_VP1_reference1
+reference_id: "AAV2_VP1_reference"
+
+# Used only when input_mode: prealigned.
+# Must equal the first token of the AAV2 row in the existing MSA.
+prealigned_reference_id: "AAV2"
+
+output_dir: "output"
+
+mafft: "mafft"
+plmc: "/home/h666/opt/plmc/bin/plmc"
+threads: 10
+
+# Filtering. Start with 0.80 global coverage and 0.90 coverage in each VR.
+# For sensitivity analysis, also compare 0.70/0.80 and 0.90/0.95.
+min_reference_coverage: 0.80
+min_VR_coverage: 0.90
+
+# Region motifs must be exact sequences found uniquely in the ungapped AAV2 VP1.
+regions:
+  VR-IV: "GSVSTNLQRGNRQAATADV"
+  VR-V: "KTSADNNNSEYSWTGATKY"
+  VR-VIII: "YLSRTNTPSGTTTQSRLQFSQ"
+
+# Preferred order for figures (not the biological sequence order).
+region_display_order:
+  - "VR-IV"
+  - "VR-V"
+  - "VR-VIII"
+
+# plmc options
+plmc_maxiter: 100
+plmc_lambda_e: 16.0
+plmc_lambda_h: 0.01
+plmc_theta: 0.2
+ignore_gaps: true
+
+# Diagnostic warning only; does not automatically abort the run.
+warn_meff_below: 50
+
+top_edges_per_region_pair: 12

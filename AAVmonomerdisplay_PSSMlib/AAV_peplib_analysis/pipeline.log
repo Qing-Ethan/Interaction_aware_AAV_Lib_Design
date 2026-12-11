@@ -1,0 +1,1238 @@
+2026-12-01 21:56:08,445 | INFO | ==========================================================================================
+2026-12-01 21:56:08,445 | INFO | [START] AAV peptide library analysis
+2026-12-01 21:56:08,445 | INFO | [CONFIG] INPUT_DIR=/home/h666/software/data/AAVmonomerdisplay_PSSMlib/fastq
+2026-12-01 21:56:08,445 | INFO | [CONFIG] MOTIF_FILE=/home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_pepmotif_template.xlsx
+2026-12-01 21:56:08,445 | INFO | [CONFIG] OUTPUT_DIR=/home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis
+2026-12-01 21:56:08,445 | INFO | [CONFIG] samples=['IV', 'IVL', 'IVLC', 'IVRAN', 'VIII', 'VIIIL', 'VIIILC', 'VIIIRAN']
+2026-12-01 21:56:08,445 | INFO | [CONFIG] Full peptide tables are stored as per-sample CSV.GZ files.
+2026-12-01 21:56:08,445 | INFO | [CONFIG] Excel workbooks contain summary tables only.
+2026-12-01 21:56:08,445 | INFO | [CONFIG] RESUME_FROM_SAVED_TABLES=True
+2026-12-01 21:56:08,445 | INFO | ==========================================================================================
+2026-12-01 21:56:08,449 | INFO | [CHECK] /home/h666/anaconda3/bin/fastp: ['fastp 1.4.0']
+2026-12-01 21:56:08,496 | INFO | [MOTIF] Loaded 5 motifs from /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_pepmotif_template.xlsx
+2026-12-01 21:56:08,496 | INFO | [MAIN] Sample 1/8: IV
+2026-12-01 21:56:08,496 | INFO | [PROCESS] No complete saved table set for IV; processing FASTQ.
+2026-12-01 21:56:08,496 | INFO | ==============================================================================
+2026-12-01 21:56:08,497 | INFO | [SAMPLE] START IV
+2026-12-01 21:56:08,497 | INFO | ==============================================================================
+2026-12-01 21:56:08,497 | INFO | [INPUT] R1=/home/h666/software/data/AAVmonomerdisplay_PSSMlib/fastq/IV_R1.fastq.gz (3603.6 MB)
+2026-12-01 21:56:08,497 | INFO | [INPUT] R2=/home/h666/software/data/AAVmonomerdisplay_PSSMlib/fastq/IV_R2.fastq.gz (4255.4 MB)
+2026-12-01 21:56:08,497 | INFO | [FASTP] Starting QC + PE merge for IV
+2026-12-01 21:56:08,497 | INFO | [FASTP] /home/h666/anaconda3/bin/fastp -i /home/h666/software/data/AAVmonomerdisplay_PSSMlib/fastq/IV_R1.fastq.gz -I /home/h666/software/data/AAVmonomerdisplay_PSSMlib/fastq/IV_R2.fastq.gz -o /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/IV/IV.unmerged_R1.fastq.gz -O /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/IV/IV.unmerged_R2.fastq.gz --merge --merged_out /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/IV/IV.merged.fastq.gz --disable_adapter_trimming --qualified_quality_phred 20 --unqualified_percent_limit 20 --n_base_limit 0 --length_required 80 --thread 12 --json /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/IV/IV.fastp.json --html /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/IV/IV.fastp.html --verbose
+2026-12-01 21:56:23,269 | INFO | [FASTP] Completed IV in 0.25 min
+2026-12-01 21:56:23,269 | INFO | [JSON] Reading fastp report: /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/IV/IV.fastp.json
+2026-12-01 21:56:23,271 | INFO | [JSON] Standard JSON parsing successful
+2026-12-01 21:56:23,271 | INFO | [JSON] QC summary loaded: raw_reads=23,344,946, filtered_reads=11,603,936
+2026-12-01 21:56:23,271 | INFO | [QC] raw reads total (R1+R2)=23,344,946
+2026-12-01 21:56:23,271 | INFO | [QC] after-filter reads total (R1+R2)=11,603,936
+2026-12-01 21:56:23,271 | INFO | [MERGE] Counting merged reads and extracting peptide inserts from /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/IV/IV.merged.fastq.gz
+2026-12-01 21:56:31,802 | INFO | [PROGRESS] IV: merged=100,000; insert_extracted=98,132; valid_in_frame=95,244; elapsed=0.1 min
+2026-12-01 21:56:40,448 | INFO | [PROGRESS] IV: merged=200,000; insert_extracted=196,259; valid_in_frame=190,474; elapsed=0.3 min
+2026-12-01 21:56:49,513 | INFO | [PROGRESS] IV: merged=300,000; insert_extracted=294,391; valid_in_frame=285,830; elapsed=0.4 min
+2026-12-01 21:56:57,950 | INFO | [PROGRESS] IV: merged=400,000; insert_extracted=392,615; valid_in_frame=381,194; elapsed=0.6 min
+2026-12-01 21:57:06,857 | INFO | [PROGRESS] IV: merged=500,000; insert_extracted=490,702; valid_in_frame=476,505; elapsed=0.7 min
+2026-12-01 21:57:15,312 | INFO | [PROGRESS] IV: merged=600,000; insert_extracted=588,847; valid_in_frame=571,890; elapsed=0.9 min
+2026-12-01 21:57:24,381 | INFO | [PROGRESS] IV: merged=700,000; insert_extracted=686,873; valid_in_frame=667,055; elapsed=1.0 min
+2026-12-01 21:57:33,057 | INFO | [PROGRESS] IV: merged=800,000; insert_extracted=784,884; valid_in_frame=762,267; elapsed=1.2 min
+2026-12-01 21:57:41,817 | INFO | [PROGRESS] IV: merged=900,000; insert_extracted=883,048; valid_in_frame=857,658; elapsed=1.3 min
+2026-12-01 21:57:50,665 | INFO | [PROGRESS] IV: merged=1,000,000; insert_extracted=981,115; valid_in_frame=952,918; elapsed=1.5 min
+2026-12-01 21:57:59,199 | INFO | [PROGRESS] IV: merged=1,100,000; insert_extracted=1,079,177; valid_in_frame=1,048,173; elapsed=1.6 min
+2026-12-01 21:58:08,126 | INFO | [PROGRESS] IV: merged=1,200,000; insert_extracted=1,177,250; valid_in_frame=1,143,446; elapsed=1.7 min
+2026-12-01 21:58:16,516 | INFO | [PROGRESS] IV: merged=1,300,000; insert_extracted=1,275,425; valid_in_frame=1,238,723; elapsed=1.9 min
+2026-12-01 21:58:25,638 | INFO | [PROGRESS] IV: merged=1,400,000; insert_extracted=1,373,476; valid_in_frame=1,333,963; elapsed=2.0 min
+2026-12-01 21:58:34,509 | INFO | [PROGRESS] IV: merged=1,500,000; insert_extracted=1,471,603; valid_in_frame=1,429,269; elapsed=2.2 min
+2026-12-01 21:58:42,906 | INFO | [PROGRESS] IV: merged=1,600,000; insert_extracted=1,569,780; valid_in_frame=1,524,658; elapsed=2.3 min
+2026-12-01 21:58:51,708 | INFO | [PROGRESS] IV: merged=1,700,000; insert_extracted=1,667,868; valid_in_frame=1,619,976; elapsed=2.5 min
+2026-12-01 21:59:00,308 | INFO | [PROGRESS] IV: merged=1,800,000; insert_extracted=1,765,967; valid_in_frame=1,715,169; elapsed=2.6 min
+2026-12-01 21:59:09,192 | INFO | [PROGRESS] IV: merged=1,900,000; insert_extracted=1,864,117; valid_in_frame=1,810,475; elapsed=2.8 min
+2026-12-01 21:59:17,487 | INFO | [PROGRESS] IV: merged=2,000,000; insert_extracted=1,962,256; valid_in_frame=1,905,727; elapsed=2.9 min
+2026-12-01 21:59:26,278 | INFO | [PROGRESS] IV: merged=2,100,000; insert_extracted=2,060,352; valid_in_frame=2,001,073; elapsed=3.1 min
+2026-12-01 21:59:35,564 | INFO | [PROGRESS] IV: merged=2,200,000; insert_extracted=2,158,317; valid_in_frame=2,096,207; elapsed=3.2 min
+2026-12-01 21:59:43,954 | INFO | [PROGRESS] IV: merged=2,300,000; insert_extracted=2,256,371; valid_in_frame=2,191,420; elapsed=3.3 min
+2026-12-01 21:59:52,858 | INFO | [PROGRESS] IV: merged=2,400,000; insert_extracted=2,354,453; valid_in_frame=2,286,702; elapsed=3.5 min
+2026-12-01 22:00:01,251 | INFO | [PROGRESS] IV: merged=2,500,000; insert_extracted=2,452,529; valid_in_frame=2,381,984; elapsed=3.6 min
+2026-12-01 22:00:10,262 | INFO | [PROGRESS] IV: merged=2,600,000; insert_extracted=2,550,677; valid_in_frame=2,477,406; elapsed=3.8 min
+2026-12-01 22:00:19,162 | INFO | [PROGRESS] IV: merged=2,700,000; insert_extracted=2,648,817; valid_in_frame=2,572,764; elapsed=3.9 min
+2026-12-01 22:00:28,021 | INFO | [PROGRESS] IV: merged=2,800,000; insert_extracted=2,746,973; valid_in_frame=2,668,095; elapsed=4.1 min
+2026-12-01 22:00:36,906 | INFO | [PROGRESS] IV: merged=2,900,000; insert_extracted=2,845,044; valid_in_frame=2,763,343; elapsed=4.2 min
+2026-12-01 22:00:45,240 | INFO | [PROGRESS] IV: merged=3,000,000; insert_extracted=2,943,132; valid_in_frame=2,858,542; elapsed=4.4 min
+2026-12-01 22:00:54,112 | INFO | [PROGRESS] IV: merged=3,100,000; insert_extracted=3,041,268; valid_in_frame=2,953,787; elapsed=4.5 min
+2026-12-01 22:01:02,846 | INFO | [PROGRESS] IV: merged=3,200,000; insert_extracted=3,139,448; valid_in_frame=3,049,102; elapsed=4.7 min
+2026-12-01 22:01:11,585 | INFO | [PROGRESS] IV: merged=3,300,000; insert_extracted=3,237,444; valid_in_frame=3,144,317; elapsed=4.8 min
+2026-12-01 22:01:20,426 | INFO | [PROGRESS] IV: merged=3,400,000; insert_extracted=3,335,580; valid_in_frame=3,239,620; elapsed=5.0 min
+2026-12-01 22:01:28,752 | INFO | [PROGRESS] IV: merged=3,500,000; insert_extracted=3,433,759; valid_in_frame=3,334,959; elapsed=5.1 min
+2026-12-01 22:01:38,265 | INFO | [PROGRESS] IV: merged=3,600,000; insert_extracted=3,531,912; valid_in_frame=3,430,322; elapsed=5.2 min
+2026-12-01 22:01:46,613 | INFO | [PROGRESS] IV: merged=3,700,000; insert_extracted=3,629,957; valid_in_frame=3,525,595; elapsed=5.4 min
+2026-12-01 22:01:55,466 | INFO | [PROGRESS] IV: merged=3,800,000; insert_extracted=3,728,116; valid_in_frame=3,620,979; elapsed=5.5 min
+2026-12-01 22:02:04,298 | INFO | [PROGRESS] IV: merged=3,900,000; insert_extracted=3,826,261; valid_in_frame=3,716,291; elapsed=5.7 min
+2026-12-01 22:02:12,647 | INFO | [PROGRESS] IV: merged=4,000,000; insert_extracted=3,924,377; valid_in_frame=3,811,460; elapsed=5.8 min
+2026-12-01 22:02:21,566 | INFO | [PROGRESS] IV: merged=4,100,000; insert_extracted=4,022,563; valid_in_frame=3,906,692; elapsed=6.0 min
+2026-12-01 22:02:29,902 | INFO | [PROGRESS] IV: merged=4,200,000; insert_extracted=4,120,684; valid_in_frame=4,001,953; elapsed=6.1 min
+2026-12-01 22:02:38,787 | INFO | [PROGRESS] IV: merged=4,300,000; insert_extracted=4,218,836; valid_in_frame=4,097,231; elapsed=6.3 min
+2026-12-01 22:02:47,127 | INFO | [PROGRESS] IV: merged=4,400,000; insert_extracted=4,316,925; valid_in_frame=4,192,512; elapsed=6.4 min
+2026-12-01 22:02:56,797 | INFO | [PROGRESS] IV: merged=4,500,000; insert_extracted=4,415,100; valid_in_frame=4,287,943; elapsed=6.6 min
+2026-12-01 22:03:05,707 | INFO | [PROGRESS] IV: merged=4,600,000; insert_extracted=4,513,276; valid_in_frame=4,383,335; elapsed=6.7 min
+2026-12-01 22:03:14,033 | INFO | [PROGRESS] IV: merged=4,700,000; insert_extracted=4,611,422; valid_in_frame=4,478,649; elapsed=6.8 min
+2026-12-01 22:03:31,215 | INFO | [PROGRESS] IV: merged=4,900,000; insert_extracted=4,807,711; valid_in_frame=4,669,230; elapsed=7.1 min
+2026-12-01 22:03:40,079 | INFO | [PROGRESS] IV: merged=5,000,000; insert_extracted=4,905,820; valid_in_frame=4,764,515; elapsed=7.3 min
+2026-12-01 22:03:48,931 | INFO | [PROGRESS] IV: merged=5,100,000; insert_extracted=5,003,923; valid_in_frame=4,859,745; elapsed=7.4 min
+2026-12-01 22:03:57,319 | INFO | [PROGRESS] IV: merged=5,200,000; insert_extracted=5,101,959; valid_in_frame=4,954,990; elapsed=7.6 min
+2026-12-01 22:04:06,230 | INFO | [PROGRESS] IV: merged=5,300,000; insert_extracted=5,200,063; valid_in_frame=5,050,167; elapsed=7.7 min
+2026-12-01 22:04:14,558 | INFO | [PROGRESS] IV: merged=5,400,000; insert_extracted=5,298,256; valid_in_frame=5,145,573; elapsed=7.9 min
+2026-12-01 22:04:31,738 | INFO | [PROGRESS] IV: merged=5,600,000; insert_extracted=5,494,452; valid_in_frame=5,336,002; elapsed=8.1 min
+2026-12-01 22:04:41,589 | INFO | [PROGRESS] IV: merged=5,700,000; insert_extracted=5,592,550; valid_in_frame=5,431,292; elapsed=8.3 min
+2026-12-01 22:04:50,481 | INFO | [PROGRESS] IV: merged=5,800,000; insert_extracted=5,690,654; valid_in_frame=5,526,580; elapsed=8.5 min
+2026-12-01 22:04:58,797 | INFO | [PROGRESS] IV: merged=5,900,000; insert_extracted=5,788,799; valid_in_frame=5,621,869; elapsed=8.6 min
+2026-12-01 22:05:07,685 | INFO | [PROGRESS] IV: merged=6,000,000; insert_extracted=5,886,937; valid_in_frame=5,717,253; elapsed=8.7 min
+2026-12-01 22:05:15,993 | INFO | [PROGRESS] IV: merged=6,100,000; insert_extracted=5,985,029; valid_in_frame=5,812,460; elapsed=8.9 min
+2026-12-01 22:05:24,880 | INFO | [PROGRESS] IV: merged=6,200,000; insert_extracted=6,083,176; valid_in_frame=5,907,690; elapsed=9.0 min
+2026-12-01 22:05:33,734 | INFO | [PROGRESS] IV: merged=6,300,000; insert_extracted=6,181,264; valid_in_frame=6,002,904; elapsed=9.2 min
+2026-12-01 22:05:42,081 | INFO | [PROGRESS] IV: merged=6,400,000; insert_extracted=6,279,334; valid_in_frame=6,098,169; elapsed=9.3 min
+2026-12-01 22:05:51,496 | INFO | [PROGRESS] IV: merged=6,500,000; insert_extracted=6,377,511; valid_in_frame=6,193,457; elapsed=9.5 min
+2026-12-01 22:05:59,800 | INFO | [PROGRESS] IV: merged=6,600,000; insert_extracted=6,475,606; valid_in_frame=6,288,793; elapsed=9.6 min
+2026-12-01 22:06:08,629 | INFO | [PROGRESS] IV: merged=6,700,000; insert_extracted=6,573,706; valid_in_frame=6,384,103; elapsed=9.8 min
+2026-12-01 22:06:16,894 | INFO | [PROGRESS] IV: merged=6,800,000; insert_extracted=6,671,885; valid_in_frame=6,479,465; elapsed=9.9 min
+2026-12-01 22:06:25,725 | INFO | [PROGRESS] IV: merged=6,900,000; insert_extracted=6,770,041; valid_in_frame=6,574,854; elapsed=10.0 min
+2026-12-01 22:06:34,580 | INFO | [PROGRESS] IV: merged=7,000,000; insert_extracted=6,868,118; valid_in_frame=6,670,143; elapsed=10.2 min
+2026-12-01 22:06:42,915 | INFO | [PROGRESS] IV: merged=7,100,000; insert_extracted=6,966,256; valid_in_frame=6,765,522; elapsed=10.3 min
+2026-12-01 22:06:51,845 | INFO | [PROGRESS] IV: merged=7,200,000; insert_extracted=7,064,366; valid_in_frame=6,860,710; elapsed=10.5 min
+2026-12-01 22:07:01,334 | INFO | [PROGRESS] IV: merged=7,300,000; insert_extracted=7,162,443; valid_in_frame=6,955,998; elapsed=10.6 min
+2026-12-01 22:07:10,224 | INFO | [PROGRESS] IV: merged=7,400,000; insert_extracted=7,260,604; valid_in_frame=7,051,361; elapsed=10.8 min
+2026-12-01 22:07:19,036 | INFO | [PROGRESS] IV: merged=7,500,000; insert_extracted=7,358,763; valid_in_frame=7,146,726; elapsed=10.9 min
+2026-12-01 22:07:27,332 | INFO | [PROGRESS] IV: merged=7,600,000; insert_extracted=7,456,878; valid_in_frame=7,242,052; elapsed=11.1 min
+2026-12-01 22:07:44,485 | INFO | [PROGRESS] IV: merged=7,800,000; insert_extracted=7,653,105; valid_in_frame=7,432,628; elapsed=11.4 min
+2026-12-01 22:07:53,353 | INFO | [PROGRESS] IV: merged=7,900,000; insert_extracted=7,751,227; valid_in_frame=7,527,867; elapsed=11.5 min
+2026-12-01 22:08:01,621 | INFO | [PROGRESS] IV: merged=8,000,000; insert_extracted=7,849,336; valid_in_frame=7,623,105; elapsed=11.6 min
+2026-12-01 22:08:10,457 | INFO | [PROGRESS] IV: merged=8,100,000; insert_extracted=7,947,493; valid_in_frame=7,718,381; elapsed=11.8 min
+2026-12-01 22:08:19,271 | INFO | [PROGRESS] IV: merged=8,200,000; insert_extracted=8,045,575; valid_in_frame=7,813,631; elapsed=11.9 min
+2026-12-01 22:08:27,572 | INFO | [PROGRESS] IV: merged=8,300,000; insert_extracted=8,143,677; valid_in_frame=7,908,867; elapsed=12.1 min
+2026-12-01 22:08:36,514 | INFO | [PROGRESS] IV: merged=8,400,000; insert_extracted=8,241,770; valid_in_frame=8,004,124; elapsed=12.2 min
+2026-12-01 22:08:44,807 | INFO | [PROGRESS] IV: merged=8,500,000; insert_extracted=8,339,890; valid_in_frame=8,099,392; elapsed=12.4 min
+2026-12-01 22:08:53,629 | INFO | [PROGRESS] IV: merged=8,600,000; insert_extracted=8,438,034; valid_in_frame=8,194,783; elapsed=12.5 min
+2026-12-01 22:09:01,893 | INFO | [PROGRESS] IV: merged=8,700,000; insert_extracted=8,536,189; valid_in_frame=8,290,154; elapsed=12.6 min
+2026-12-01 22:09:10,725 | INFO | [PROGRESS] IV: merged=8,800,000; insert_extracted=8,634,379; valid_in_frame=8,385,515; elapsed=12.8 min
+2026-12-01 22:09:19,544 | INFO | [PROGRESS] IV: merged=8,900,000; insert_extracted=8,732,577; valid_in_frame=8,480,823; elapsed=12.9 min
+2026-12-01 22:09:27,832 | INFO | [PROGRESS] IV: merged=9,000,000; insert_extracted=8,830,696; valid_in_frame=8,576,135; elapsed=13.1 min
+2026-12-01 22:09:36,635 | INFO | [PROGRESS] IV: merged=9,100,000; insert_extracted=8,928,843; valid_in_frame=8,671,375; elapsed=13.2 min
+2026-12-01 22:09:44,921 | INFO | [PROGRESS] IV: merged=9,200,000; insert_extracted=9,026,950; valid_in_frame=8,766,630; elapsed=13.4 min
+2026-12-01 22:09:55,229 | INFO | [PROGRESS] IV: merged=9,300,000; insert_extracted=9,125,038; valid_in_frame=8,861,889; elapsed=13.5 min
+2026-12-01 22:10:04,094 | INFO | [PROGRESS] IV: merged=9,400,000; insert_extracted=9,223,196; valid_in_frame=8,957,280; elapsed=13.7 min
+2026-12-01 22:10:12,418 | INFO | [PROGRESS] IV: merged=9,500,000; insert_extracted=9,321,274; valid_in_frame=9,052,581; elapsed=13.8 min
+2026-12-01 22:10:21,264 | INFO | [PROGRESS] IV: merged=9,600,000; insert_extracted=9,419,355; valid_in_frame=9,147,946; elapsed=14.0 min
+2026-12-01 22:10:38,365 | INFO | [PROGRESS] IV: merged=9,800,000; insert_extracted=9,615,608; valid_in_frame=9,338,415; elapsed=14.3 min
+2026-12-01 22:10:46,657 | INFO | [PROGRESS] IV: merged=9,900,000; insert_extracted=9,713,705; valid_in_frame=9,433,662; elapsed=14.4 min
+2026-12-01 22:10:55,512 | INFO | [PROGRESS] IV: merged=10,000,000; insert_extracted=9,811,780; valid_in_frame=9,528,931; elapsed=14.5 min
+2026-12-01 22:11:04,401 | INFO | [PROGRESS] IV: merged=10,100,000; insert_extracted=9,909,932; valid_in_frame=9,624,274; elapsed=14.7 min
+2026-12-01 22:11:12,690 | INFO | [PROGRESS] IV: merged=10,200,000; insert_extracted=10,008,085; valid_in_frame=9,719,519; elapsed=14.8 min
+2026-12-01 22:11:21,508 | INFO | [PROGRESS] IV: merged=10,300,000; insert_extracted=10,106,163; valid_in_frame=9,814,698; elapsed=15.0 min
+2026-12-01 22:11:29,805 | INFO | [PROGRESS] IV: merged=10,400,000; insert_extracted=10,204,262; valid_in_frame=9,909,999; elapsed=15.1 min
+2026-12-01 22:11:38,637 | INFO | [PROGRESS] IV: merged=10,500,000; insert_extracted=10,302,391; valid_in_frame=10,005,325; elapsed=15.3 min
+2026-12-01 22:11:46,931 | INFO | [PROGRESS] IV: merged=10,600,000; insert_extracted=10,400,485; valid_in_frame=10,100,523; elapsed=15.4 min
+2026-12-01 22:11:55,835 | INFO | [PROGRESS] IV: merged=10,700,000; insert_extracted=10,498,534; valid_in_frame=10,195,832; elapsed=15.5 min
+2026-12-01 22:12:04,720 | INFO | [PROGRESS] IV: merged=10,800,000; insert_extracted=10,596,611; valid_in_frame=10,291,067; elapsed=15.7 min
+2026-12-01 22:12:13,093 | INFO | [PROGRESS] IV: merged=10,900,000; insert_extracted=10,694,737; valid_in_frame=10,386,283; elapsed=15.8 min
+2026-12-01 22:12:21,940 | INFO | [PROGRESS] IV: merged=11,000,000; insert_extracted=10,792,836; valid_in_frame=10,481,503; elapsed=16.0 min
+2026-12-01 22:12:30,227 | INFO | [PROGRESS] IV: merged=11,100,000; insert_extracted=10,890,915; valid_in_frame=10,576,724; elapsed=16.1 min
+2026-12-01 22:12:39,057 | INFO | [PROGRESS] IV: merged=11,200,000; insert_extracted=10,989,043; valid_in_frame=10,672,076; elapsed=16.3 min
+2026-12-01 22:12:47,360 | INFO | [PROGRESS] IV: merged=11,300,000; insert_extracted=11,087,169; valid_in_frame=10,767,494; elapsed=16.4 min
+2026-12-01 22:12:56,204 | INFO | [PROGRESS] IV: merged=11,400,000; insert_extracted=11,185,325; valid_in_frame=10,862,794; elapsed=16.5 min
+2026-12-01 22:13:05,036 | INFO | [PROGRESS] IV: merged=11,500,000; insert_extracted=11,283,436; valid_in_frame=10,958,154; elapsed=16.7 min
+2026-12-01 22:13:13,348 | INFO | [PROGRESS] IV: merged=11,600,000; insert_extracted=11,381,558; valid_in_frame=11,053,407; elapsed=16.8 min
+2026-12-01 22:13:13,675 | INFO | [DONE] IV: merged reads=11,603,936
+2026-12-01 22:13:13,675 | INFO | [DONE] IV: anchor extracted=11,385,421
+2026-12-01 22:13:13,675 | INFO | [DONE] IV: in-frame valid inserts=11,057,164
+2026-12-01 22:13:13,675 | INFO | [DONE] IV: unique translated peptides=9,676,455
+2026-12-01 22:14:28,097 | INFO | [SAVE] Writing IV peptide counts: 9,676,455 rows -> /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/IV/IV_peptide_counts.csv.gz
+2026-12-01 22:16:30,851 | INFO | [SAVE] Completed IV peptide counts: 134.2 MB
+2026-12-01 22:23:22,447 | INFO | [PLOT] Completed plots for IV
+2026-12-01 22:23:22,450 | INFO | [SAVE] Writing IV ambiguous peptide matches: 1 rows -> /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/IV/IV_ambiguous_matches.csv.gz
+2026-12-01 22:23:22,451 | INFO | [SAVE] Completed IV ambiguous peptide matches: 0.0 MB
+2026-12-01 22:23:22,542 | INFO | [SAVE] Summary workbook: /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/IV/IV_analysis.xlsx
+2026-12-01 22:23:22,542 | INFO | [MAIN] Finished IV (1/8)
+2026-12-01 22:23:24,345 | INFO | [MEMORY] Released per-sample objects after IV
+2026-12-01 22:23:24,345 | INFO | [MAIN] Sample 2/8: IVL
+2026-12-01 22:23:24,345 | INFO | [PROCESS] No complete saved table set for IVL; processing FASTQ.
+2026-12-01 22:23:24,345 | INFO | ==============================================================================
+2026-12-01 22:23:24,345 | INFO | [SAMPLE] START IVL
+2026-12-01 22:23:24,345 | INFO | ==============================================================================
+2026-12-01 22:23:24,345 | INFO | [INPUT] R1=/home/h666/software/data/AAVmonomerdisplay_PSSMlib/fastq/IVL_R1.fastq.gz (1370.9 MB)
+2026-12-01 22:23:24,345 | INFO | [INPUT] R2=/home/h666/software/data/AAVmonomerdisplay_PSSMlib/fastq/IVL_R2.fastq.gz (1567.8 MB)
+2026-12-01 22:23:24,345 | INFO | [FASTP] Starting QC + PE merge for IVL
+2026-12-01 22:23:24,345 | INFO | [FASTP] /home/h666/anaconda3/bin/fastp -i /home/h666/software/data/AAVmonomerdisplay_PSSMlib/fastq/IVL_R1.fastq.gz -I /home/h666/software/data/AAVmonomerdisplay_PSSMlib/fastq/IVL_R2.fastq.gz -o /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/IVL/IVL.unmerged_R1.fastq.gz -O /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/IVL/IVL.unmerged_R2.fastq.gz --merge --merged_out /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/IVL/IVL.merged.fastq.gz --disable_adapter_trimming --qualified_quality_phred 20 --unqualified_percent_limit 20 --n_base_limit 0 --length_required 80 --thread 12 --json /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/IVL/IVL.fastp.json --html /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/IVL/IVL.fastp.html --verbose
+2026-12-01 22:23:59,163 | INFO | [FASTP] Completed IVL in 0.58 min
+2026-12-01 22:23:59,164 | INFO | [JSON] Reading fastp report: /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/IVL/IVL.fastp.json
+2026-12-01 22:23:59,165 | INFO | [JSON] Standard JSON parsing successful
+2026-12-01 22:23:59,165 | INFO | [JSON] QC summary loaded: raw_reads=48,181,024, filtered_reads=11,923,690
+2026-12-01 22:23:59,165 | INFO | [QC] raw reads total (R1+R2)=48,181,024
+2026-12-01 22:23:59,165 | INFO | [QC] after-filter reads total (R1+R2)=11,923,690
+2026-12-01 22:23:59,165 | INFO | [MERGE] Counting merged reads and extracting peptide inserts from /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/IVL/IVL.merged.fastq.gz
+2026-12-01 22:24:08,176 | INFO | [PROGRESS] IVL: merged=100,000; insert_extracted=98,008; valid_in_frame=95,173; elapsed=0.2 min
+2026-12-01 22:24:16,479 | INFO | [PROGRESS] IVL: merged=200,000; insert_extracted=196,114; valid_in_frame=190,521; elapsed=0.3 min
+2026-12-01 22:24:25,402 | INFO | [PROGRESS] IVL: merged=300,000; insert_extracted=294,213; valid_in_frame=285,767; elapsed=0.4 min
+2026-12-01 22:24:34,327 | INFO | [PROGRESS] IVL: merged=400,000; insert_extracted=392,229; valid_in_frame=380,939; elapsed=0.6 min
+2026-12-01 22:24:42,747 | INFO | [PROGRESS] IVL: merged=500,000; insert_extracted=490,253; valid_in_frame=476,152; elapsed=0.7 min
+2026-12-01 22:24:51,545 | INFO | [PROGRESS] IVL: merged=600,000; insert_extracted=588,291; valid_in_frame=571,443; elapsed=0.9 min
+2026-12-01 22:24:59,964 | INFO | [PROGRESS] IVL: merged=700,000; insert_extracted=686,302; valid_in_frame=666,762; elapsed=1.0 min
+2026-12-01 22:25:08,880 | INFO | [PROGRESS] IVL: merged=800,000; insert_extracted=784,269; valid_in_frame=762,016; elapsed=1.2 min
+2026-12-01 22:25:17,398 | INFO | [PROGRESS] IVL: merged=900,000; insert_extracted=882,280; valid_in_frame=857,304; elapsed=1.3 min
+2026-12-01 22:25:26,229 | INFO | [PROGRESS] IVL: merged=1,000,000; insert_extracted=980,305; valid_in_frame=952,550; elapsed=1.5 min
+2026-12-01 22:25:35,235 | INFO | [PROGRESS] IVL: merged=1,100,000; insert_extracted=1,078,305; valid_in_frame=1,047,649; elapsed=1.6 min
+2026-12-01 22:25:43,510 | INFO | [PROGRESS] IVL: merged=1,200,000; insert_extracted=1,176,368; valid_in_frame=1,142,946; elapsed=1.7 min
+2026-12-01 22:25:52,282 | INFO | [PROGRESS] IVL: merged=1,300,000; insert_extracted=1,274,354; valid_in_frame=1,238,117; elapsed=1.9 min
+2026-12-01 22:26:00,823 | INFO | [PROGRESS] IVL: merged=1,400,000; insert_extracted=1,372,463; valid_in_frame=1,333,459; elapsed=2.0 min
+2026-12-01 22:26:09,655 | INFO | [PROGRESS] IVL: merged=1,500,000; insert_extracted=1,470,520; valid_in_frame=1,428,658; elapsed=2.2 min
+2026-12-01 22:26:18,089 | INFO | [PROGRESS] IVL: merged=1,600,000; insert_extracted=1,568,580; valid_in_frame=1,523,911; elapsed=2.3 min
+2026-12-01 22:26:26,785 | INFO | [PROGRESS] IVL: merged=1,700,000; insert_extracted=1,666,676; valid_in_frame=1,619,183; elapsed=2.5 min
+2026-12-01 22:26:35,881 | INFO | [PROGRESS] IVL: merged=1,800,000; insert_extracted=1,764,816; valid_in_frame=1,714,563; elapsed=2.6 min
+2026-12-01 22:26:44,171 | INFO | [PROGRESS] IVL: merged=1,900,000; insert_extracted=1,862,866; valid_in_frame=1,809,863; elapsed=2.8 min
+2026-12-01 22:26:52,963 | INFO | [PROGRESS] IVL: merged=2,000,000; insert_extracted=1,960,881; valid_in_frame=1,905,071; elapsed=2.9 min
+2026-12-01 22:27:01,255 | INFO | [PROGRESS] IVL: merged=2,100,000; insert_extracted=2,058,930; valid_in_frame=2,000,240; elapsed=3.0 min
+2026-12-01 22:27:10,529 | INFO | [PROGRESS] IVL: merged=2,200,000; insert_extracted=2,156,863; valid_in_frame=2,095,454; elapsed=3.2 min
+2026-12-01 22:27:19,343 | INFO | [PROGRESS] IVL: merged=2,300,000; insert_extracted=2,254,944; valid_in_frame=2,190,759; elapsed=3.3 min
+2026-12-01 22:27:27,622 | INFO | [PROGRESS] IVL: merged=2,400,000; insert_extracted=2,352,979; valid_in_frame=2,285,964; elapsed=3.5 min
+2026-12-01 22:27:36,460 | INFO | [PROGRESS] IVL: merged=2,500,000; insert_extracted=2,451,061; valid_in_frame=2,381,284; elapsed=3.6 min
+2026-12-01 22:27:44,758 | INFO | [PROGRESS] IVL: merged=2,600,000; insert_extracted=2,549,048; valid_in_frame=2,476,499; elapsed=3.8 min
+2026-12-01 22:27:53,597 | INFO | [PROGRESS] IVL: merged=2,700,000; insert_extracted=2,647,131; valid_in_frame=2,571,696; elapsed=3.9 min
+2026-12-01 22:28:02,379 | INFO | [PROGRESS] IVL: merged=2,800,000; insert_extracted=2,745,154; valid_in_frame=2,666,946; elapsed=4.1 min
+2026-12-01 22:28:11,238 | INFO | [PROGRESS] IVL: merged=2,900,000; insert_extracted=2,843,231; valid_in_frame=2,762,247; elapsed=4.2 min
+2026-12-01 22:28:20,088 | INFO | [PROGRESS] IVL: merged=3,000,000; insert_extracted=2,941,257; valid_in_frame=2,857,418; elapsed=4.3 min
+2026-12-01 22:28:28,418 | INFO | [PROGRESS] IVL: merged=3,100,000; insert_extracted=3,039,335; valid_in_frame=2,952,641; elapsed=4.5 min
+2026-12-01 22:28:37,252 | INFO | [PROGRESS] IVL: merged=3,200,000; insert_extracted=3,137,425; valid_in_frame=3,047,927; elapsed=4.6 min
+2026-12-01 22:28:45,757 | INFO | [PROGRESS] IVL: merged=3,300,000; insert_extracted=3,235,504; valid_in_frame=3,143,163; elapsed=4.8 min
+2026-12-01 22:28:54,597 | INFO | [PROGRESS] IVL: merged=3,400,000; insert_extracted=3,333,531; valid_in_frame=3,238,444; elapsed=4.9 min
+2026-12-01 22:29:02,919 | INFO | [PROGRESS] IVL: merged=3,500,000; insert_extracted=3,431,574; valid_in_frame=3,333,695; elapsed=5.1 min
+2026-12-01 22:29:12,386 | INFO | [PROGRESS] IVL: merged=3,600,000; insert_extracted=3,529,360; valid_in_frame=3,428,922; elapsed=5.2 min
+2026-12-01 22:29:21,406 | INFO | [PROGRESS] IVL: merged=3,700,000; insert_extracted=3,624,428; valid_in_frame=3,523,010; elapsed=5.4 min
+2026-12-01 22:29:29,889 | INFO | [PROGRESS] IVL: merged=3,800,000; insert_extracted=3,719,484; valid_in_frame=3,617,130; elapsed=5.5 min
+2026-12-01 22:29:38,856 | INFO | [PROGRESS] IVL: merged=3,900,000; insert_extracted=3,814,586; valid_in_frame=3,711,243; elapsed=5.7 min
+2026-12-01 22:29:47,328 | INFO | [PROGRESS] IVL: merged=4,000,000; insert_extracted=3,909,571; valid_in_frame=3,805,276; elapsed=5.8 min
+2026-12-01 22:29:56,255 | INFO | [PROGRESS] IVL: merged=4,100,000; insert_extracted=4,004,794; valid_in_frame=3,899,500; elapsed=6.0 min
+2026-12-01 22:30:05,267 | INFO | [PROGRESS] IVL: merged=4,200,000; insert_extracted=4,099,848; valid_in_frame=3,993,546; elapsed=6.1 min
+2026-12-01 22:30:13,740 | INFO | [PROGRESS] IVL: merged=4,300,000; insert_extracted=4,194,962; valid_in_frame=4,087,685; elapsed=6.2 min
+2026-12-01 22:30:22,815 | INFO | [PROGRESS] IVL: merged=4,400,000; insert_extracted=4,290,109; valid_in_frame=4,181,893; elapsed=6.4 min
+2026-12-01 22:30:31,293 | INFO | [PROGRESS] IVL: merged=4,500,000; insert_extracted=4,385,150; valid_in_frame=4,275,950; elapsed=6.5 min
+2026-12-01 22:30:41,065 | INFO | [PROGRESS] IVL: merged=4,600,000; insert_extracted=4,480,222; valid_in_frame=4,370,049; elapsed=6.7 min
+2026-12-01 22:30:50,078 | INFO | [PROGRESS] IVL: merged=4,700,000; insert_extracted=4,575,299; valid_in_frame=4,464,092; elapsed=6.8 min
+2026-12-01 22:30:58,531 | INFO | [PROGRESS] IVL: merged=4,800,000; insert_extracted=4,670,442; valid_in_frame=4,558,243; elapsed=7.0 min
+2026-12-01 22:31:07,509 | INFO | [PROGRESS] IVL: merged=4,900,000; insert_extracted=4,765,635; valid_in_frame=4,652,461; elapsed=7.1 min
+2026-12-01 22:31:15,958 | INFO | [PROGRESS] IVL: merged=5,000,000; insert_extracted=4,860,736; valid_in_frame=4,746,565; elapsed=7.3 min
+2026-12-01 22:31:25,004 | INFO | [PROGRESS] IVL: merged=5,100,000; insert_extracted=4,955,785; valid_in_frame=4,840,643; elapsed=7.4 min
+2026-12-01 22:31:33,917 | INFO | [PROGRESS] IVL: merged=5,200,000; insert_extracted=5,050,926; valid_in_frame=4,934,834; elapsed=7.6 min
+2026-12-01 22:31:51,450 | INFO | [PROGRESS] IVL: merged=5,400,000; insert_extracted=5,241,293; valid_in_frame=5,123,285; elapsed=7.9 min
+2026-12-01 22:31:59,933 | INFO | [PROGRESS] IVL: merged=5,500,000; insert_extracted=5,336,464; valid_in_frame=5,217,516; elapsed=8.0 min
+2026-12-01 22:32:08,942 | INFO | [PROGRESS] IVL: merged=5,600,000; insert_extracted=5,431,631; valid_in_frame=5,311,700; elapsed=8.2 min
+2026-12-01 22:32:17,392 | INFO | [PROGRESS] IVL: merged=5,700,000; insert_extracted=5,526,790; valid_in_frame=5,405,880; elapsed=8.3 min
+2026-12-01 22:32:26,392 | INFO | [PROGRESS] IVL: merged=5,800,000; insert_extracted=5,621,963; valid_in_frame=5,499,982; elapsed=8.5 min
+2026-12-01 22:32:35,396 | INFO | [PROGRESS] IVL: merged=5,900,000; insert_extracted=5,717,079; valid_in_frame=5,594,097; elapsed=8.6 min
+2026-12-01 22:32:44,802 | INFO | [PROGRESS] IVL: merged=6,000,000; insert_extracted=5,812,185; valid_in_frame=5,688,246; elapsed=8.8 min
+2026-12-01 22:32:53,834 | INFO | [PROGRESS] IVL: merged=6,100,000; insert_extracted=5,907,245; valid_in_frame=5,782,286; elapsed=8.9 min
+2026-12-01 22:33:02,307 | INFO | [PROGRESS] IVL: merged=6,200,000; insert_extracted=6,002,325; valid_in_frame=5,876,390; elapsed=9.1 min
+2026-12-01 22:33:11,237 | INFO | [PROGRESS] IVL: merged=6,300,000; insert_extracted=6,099,519; valid_in_frame=5,971,238; elapsed=9.2 min
+2026-12-01 22:33:20,185 | INFO | [PROGRESS] IVL: merged=6,400,000; insert_extracted=6,197,634; valid_in_frame=6,066,663; elapsed=9.4 min
+2026-12-01 22:33:28,581 | INFO | [PROGRESS] IVL: merged=6,500,000; insert_extracted=6,295,676; valid_in_frame=6,161,955; elapsed=9.5 min
+2026-12-01 22:33:37,541 | INFO | [PROGRESS] IVL: merged=6,600,000; insert_extracted=6,393,671; valid_in_frame=6,257,220; elapsed=9.6 min
+2026-12-01 22:33:45,859 | INFO | [PROGRESS] IVL: merged=6,700,000; insert_extracted=6,491,723; valid_in_frame=6,352,470; elapsed=9.8 min
+2026-12-01 22:33:54,690 | INFO | [PROGRESS] IVL: merged=6,800,000; insert_extracted=6,589,848; valid_in_frame=6,447,749; elapsed=9.9 min
+2026-12-01 22:34:03,015 | INFO | [PROGRESS] IVL: merged=6,900,000; insert_extracted=6,687,929; valid_in_frame=6,543,046; elapsed=10.1 min
+2026-12-01 22:34:11,853 | INFO | [PROGRESS] IVL: merged=7,000,000; insert_extracted=6,785,979; valid_in_frame=6,638,155; elapsed=10.2 min
+2026-12-01 22:34:20,697 | INFO | [PROGRESS] IVL: merged=7,100,000; insert_extracted=6,884,065; valid_in_frame=6,733,536; elapsed=10.4 min
+2026-12-01 22:34:29,504 | INFO | [PROGRESS] IVL: merged=7,200,000; insert_extracted=6,982,076; valid_in_frame=6,828,790; elapsed=10.5 min
+2026-12-01 22:34:38,349 | INFO | [PROGRESS] IVL: merged=7,300,000; insert_extracted=7,080,171; valid_in_frame=6,923,995; elapsed=10.7 min
+2026-12-01 22:34:46,654 | INFO | [PROGRESS] IVL: merged=7,400,000; insert_extracted=7,178,197; valid_in_frame=7,019,170; elapsed=10.8 min
+2026-12-01 22:34:55,490 | INFO | [PROGRESS] IVL: merged=7,500,000; insert_extracted=7,276,304; valid_in_frame=7,114,548; elapsed=10.9 min
+2026-12-01 22:35:04,301 | INFO | [PROGRESS] IVL: merged=7,600,000; insert_extracted=7,374,349; valid_in_frame=7,209,864; elapsed=11.1 min
+2026-12-01 22:35:12,604 | INFO | [PROGRESS] IVL: merged=7,700,000; insert_extracted=7,472,388; valid_in_frame=7,305,139; elapsed=11.2 min
+2026-12-01 22:35:22,600 | INFO | [PROGRESS] IVL: merged=7,800,000; insert_extracted=7,570,392; valid_in_frame=7,400,308; elapsed=11.4 min
+2026-12-01 22:35:30,884 | INFO | [PROGRESS] IVL: merged=7,900,000; insert_extracted=7,668,397; valid_in_frame=7,495,434; elapsed=11.5 min
+2026-12-01 22:35:39,746 | INFO | [PROGRESS] IVL: merged=8,000,000; insert_extracted=7,766,371; valid_in_frame=7,590,578; elapsed=11.7 min
+2026-12-01 22:35:48,012 | INFO | [PROGRESS] IVL: merged=8,100,000; insert_extracted=7,864,428; valid_in_frame=7,685,825; elapsed=11.8 min
+2026-12-01 22:35:56,810 | INFO | [PROGRESS] IVL: merged=8,200,000; insert_extracted=7,962,564; valid_in_frame=7,781,127; elapsed=12.0 min
+2026-12-01 22:36:05,553 | INFO | [PROGRESS] IVL: merged=8,300,000; insert_extracted=8,060,672; valid_in_frame=7,876,432; elapsed=12.1 min
+2026-12-01 22:36:13,830 | INFO | [PROGRESS] IVL: merged=8,400,000; insert_extracted=8,158,781; valid_in_frame=7,971,747; elapsed=12.2 min
+2026-12-01 22:36:22,616 | INFO | [PROGRESS] IVL: merged=8,500,000; insert_extracted=8,256,900; valid_in_frame=8,067,025; elapsed=12.4 min
+2026-12-01 22:36:30,879 | INFO | [PROGRESS] IVL: merged=8,600,000; insert_extracted=8,354,951; valid_in_frame=8,162,276; elapsed=12.5 min
+2026-12-01 22:36:39,739 | INFO | [PROGRESS] IVL: merged=8,700,000; insert_extracted=8,453,017; valid_in_frame=8,257,528; elapsed=12.7 min
+2026-12-01 22:36:48,028 | INFO | [PROGRESS] IVL: merged=8,800,000; insert_extracted=8,550,988; valid_in_frame=8,352,683; elapsed=12.8 min
+2026-12-01 22:36:56,859 | INFO | [PROGRESS] IVL: merged=8,900,000; insert_extracted=8,649,057; valid_in_frame=8,447,928; elapsed=13.0 min
+2026-12-01 22:37:05,690 | INFO | [PROGRESS] IVL: merged=9,000,000; insert_extracted=8,747,090; valid_in_frame=8,543,087; elapsed=13.1 min
+2026-12-01 22:37:22,837 | INFO | [PROGRESS] IVL: merged=9,200,000; insert_extracted=8,943,110; valid_in_frame=8,733,525; elapsed=13.4 min
+2026-12-01 22:37:31,102 | INFO | [PROGRESS] IVL: merged=9,300,000; insert_extracted=9,041,143; valid_in_frame=8,828,732; elapsed=13.5 min
+2026-12-01 22:37:39,962 | INFO | [PROGRESS] IVL: merged=9,400,000; insert_extracted=9,139,160; valid_in_frame=8,923,982; elapsed=13.7 min
+2026-12-01 22:37:48,355 | INFO | [PROGRESS] IVL: merged=9,500,000; insert_extracted=9,237,220; valid_in_frame=9,019,230; elapsed=13.8 min
+2026-12-01 22:37:56,986 | INFO | [PROGRESS] IVL: merged=9,600,000; insert_extracted=9,335,288; valid_in_frame=9,114,472; elapsed=14.0 min
+2026-12-01 22:38:05,865 | INFO | [PROGRESS] IVL: merged=9,700,000; insert_extracted=9,433,323; valid_in_frame=9,209,707; elapsed=14.1 min
+2026-12-01 22:38:14,176 | INFO | [PROGRESS] IVL: merged=9,800,000; insert_extracted=9,531,403; valid_in_frame=9,305,010; elapsed=14.3 min
+2026-12-01 22:38:23,040 | INFO | [PROGRESS] IVL: merged=9,900,000; insert_extracted=9,629,446; valid_in_frame=9,400,240; elapsed=14.4 min
+2026-12-01 22:38:31,312 | INFO | [PROGRESS] IVL: merged=10,000,000; insert_extracted=9,727,501; valid_in_frame=9,495,496; elapsed=14.5 min
+2026-12-01 22:38:40,145 | INFO | [PROGRESS] IVL: merged=10,100,000; insert_extracted=9,825,524; valid_in_frame=9,590,807; elapsed=14.7 min
+2026-12-01 22:38:48,771 | INFO | [PROGRESS] IVL: merged=10,200,000; insert_extracted=9,923,523; valid_in_frame=9,686,041; elapsed=14.8 min
+2026-12-01 22:38:58,700 | INFO | [PROGRESS] IVL: merged=10,300,000; insert_extracted=10,021,551; valid_in_frame=9,781,298; elapsed=15.0 min
+2026-12-01 22:39:07,594 | INFO | [PROGRESS] IVL: merged=10,400,000; insert_extracted=10,119,652; valid_in_frame=9,876,636; elapsed=15.1 min
+2026-12-01 22:39:15,875 | INFO | [PROGRESS] IVL: merged=10,500,000; insert_extracted=10,217,653; valid_in_frame=9,971,911; elapsed=15.3 min
+2026-12-01 22:39:24,771 | INFO | [PROGRESS] IVL: merged=10,600,000; insert_extracted=10,315,679; valid_in_frame=10,067,150; elapsed=15.4 min
+2026-12-01 22:39:33,090 | INFO | [PROGRESS] IVL: merged=10,700,000; insert_extracted=10,413,682; valid_in_frame=10,162,297; elapsed=15.6 min
+2026-12-01 22:39:41,942 | INFO | [PROGRESS] IVL: merged=10,800,000; insert_extracted=10,511,706; valid_in_frame=10,257,533; elapsed=15.7 min
+2026-12-01 22:39:50,737 | INFO | [PROGRESS] IVL: merged=10,900,000; insert_extracted=10,609,858; valid_in_frame=10,352,868; elapsed=15.9 min
+2026-12-01 22:39:59,004 | INFO | [PROGRESS] IVL: merged=11,000,000; insert_extracted=10,707,898; valid_in_frame=10,448,090; elapsed=16.0 min
+2026-12-01 22:40:07,864 | INFO | [PROGRESS] IVL: merged=11,100,000; insert_extracted=10,805,993; valid_in_frame=10,543,328; elapsed=16.1 min
+2026-12-01 22:40:16,188 | INFO | [PROGRESS] IVL: merged=11,200,000; insert_extracted=10,904,083; valid_in_frame=10,638,737; elapsed=16.3 min
+2026-12-01 22:40:25,016 | INFO | [PROGRESS] IVL: merged=11,300,000; insert_extracted=11,002,154; valid_in_frame=10,733,986; elapsed=16.4 min
+2026-12-01 22:40:33,388 | INFO | [PROGRESS] IVL: merged=11,400,000; insert_extracted=11,100,247; valid_in_frame=10,829,275; elapsed=16.6 min
+2026-12-01 22:40:42,069 | INFO | [PROGRESS] IVL: merged=11,500,000; insert_extracted=11,198,371; valid_in_frame=10,924,639; elapsed=16.7 min
+2026-12-01 22:40:50,891 | INFO | [PROGRESS] IVL: merged=11,600,000; insert_extracted=11,296,426; valid_in_frame=11,019,876; elapsed=16.9 min
+2026-12-01 22:40:59,151 | INFO | [PROGRESS] IVL: merged=11,700,000; insert_extracted=11,394,625; valid_in_frame=11,115,177; elapsed=17.0 min
+2026-12-01 22:41:07,935 | INFO | [PROGRESS] IVL: merged=11,800,000; insert_extracted=11,492,761; valid_in_frame=11,210,572; elapsed=17.1 min
+2026-12-01 22:41:16,194 | INFO | [PROGRESS] IVL: merged=11,900,000; insert_extracted=11,590,863; valid_in_frame=11,305,841; elapsed=17.3 min
+2026-12-01 22:41:18,146 | INFO | [DONE] IVL: merged reads=11,923,690
+2026-12-01 22:41:18,146 | INFO | [DONE] IVL: anchor extracted=11,614,130
+2026-12-01 22:41:18,146 | INFO | [DONE] IVL: in-frame valid inserts=11,328,413
+2026-12-01 22:41:18,146 | INFO | [DONE] IVL: unique translated peptides=8,406,538
+2026-12-01 22:42:25,845 | INFO | [SAVE] Writing IVL peptide counts: 8,406,538 rows -> /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/IVL/IVL_peptide_counts.csv.gz
+2026-12-01 22:44:14,224 | INFO | [SAVE] Completed IVL peptide counts: 119.3 MB
+2026-12-01 22:50:13,301 | INFO | [PLOT] Completed plots for IVL
+2026-12-01 22:50:13,306 | INFO | [SAVE] Writing IVL ambiguous peptide matches: 1 rows -> /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/IVL/IVL_ambiguous_matches.csv.gz
+2026-12-01 22:50:13,307 | INFO | [SAVE] Completed IVL ambiguous peptide matches: 0.0 MB
+2026-12-01 22:50:13,488 | INFO | [SAVE] Summary workbook: /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/IVL/IVL_analysis.xlsx
+2026-12-01 22:50:13,488 | INFO | [MAIN] Finished IVL (2/8)
+2026-12-01 22:50:15,392 | INFO | [MEMORY] Released per-sample objects after IVL
+2026-12-01 22:50:15,392 | INFO | [MAIN] Sample 3/8: IVLC
+2026-12-01 22:50:15,392 | INFO | [PROCESS] No complete saved table set for IVLC; processing FASTQ.
+2026-12-01 22:50:15,392 | INFO | ==============================================================================
+2026-12-01 22:50:15,392 | INFO | [SAMPLE] START IVLC
+2026-12-01 22:50:15,392 | INFO | ==============================================================================
+2026-12-01 22:50:15,392 | INFO | [INPUT] R1=/home/h666/software/data/AAVmonomerdisplay_PSSMlib/fastq/IVLC_R1.fastq.gz (2977.8 MB)
+2026-12-01 22:50:15,392 | INFO | [INPUT] R2=/home/h666/software/data/AAVmonomerdisplay_PSSMlib/fastq/IVLC_R2.fastq.gz (3378.8 MB)
+2026-12-01 22:50:15,392 | INFO | [FASTP] Starting QC + PE merge for IVLC
+2026-12-01 22:50:15,392 | INFO | [FASTP] /home/h666/anaconda3/bin/fastp -i /home/h666/software/data/AAVmonomerdisplay_PSSMlib/fastq/IVLC_R1.fastq.gz -I /home/h666/software/data/AAVmonomerdisplay_PSSMlib/fastq/IVLC_R2.fastq.gz -o /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/IVLC/IVLC.unmerged_R1.fastq.gz -O /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/IVLC/IVLC.unmerged_R2.fastq.gz --merge --merged_out /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/IVLC/IVLC.merged.fastq.gz --disable_adapter_trimming --qualified_quality_phred 20 --unqualified_percent_limit 20 --n_base_limit 0 --length_required 80 --thread 12 --json /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/IVLC/IVLC.fastp.json --html /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/IVLC/IVLC.fastp.html --verbose
+2026-12-01 22:50:52,159 | INFO | [FASTP] Completed IVLC in 0.61 min
+2026-12-01 22:50:52,159 | INFO | [JSON] Reading fastp report: /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/IVLC/IVLC.fastp.json
+2026-12-01 22:50:52,160 | INFO | [JSON] Standard JSON parsing successful
+2026-12-01 22:50:52,160 | INFO | [JSON] QC summary loaded: raw_reads=53,555,146, filtered_reads=22,895,057
+2026-12-01 22:50:52,160 | INFO | [QC] raw reads total (R1+R2)=53,555,146
+2026-12-01 22:50:52,160 | INFO | [QC] after-filter reads total (R1+R2)=22,895,057
+2026-12-01 22:50:52,161 | INFO | [MERGE] Counting merged reads and extracting peptide inserts from /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/IVLC/IVLC.merged.fastq.gz
+2026-12-01 22:51:01,150 | INFO | [PROGRESS] IVLC: merged=100,000; insert_extracted=98,103; valid_in_frame=95,403; elapsed=0.1 min
+2026-12-01 22:51:09,450 | INFO | [PROGRESS] IVLC: merged=200,000; insert_extracted=196,105; valid_in_frame=190,591; elapsed=0.3 min
+2026-12-01 22:51:18,339 | INFO | [PROGRESS] IVLC: merged=300,000; insert_extracted=294,091; valid_in_frame=285,739; elapsed=0.4 min
+2026-12-01 22:51:26,690 | INFO | [PROGRESS] IVLC: merged=400,000; insert_extracted=392,080; valid_in_frame=380,996; elapsed=0.6 min
+2026-12-01 22:51:35,465 | INFO | [PROGRESS] IVLC: merged=500,000; insert_extracted=490,169; valid_in_frame=476,345; elapsed=0.7 min
+2026-12-01 22:51:44,365 | INFO | [PROGRESS] IVLC: merged=600,000; insert_extracted=588,208; valid_in_frame=571,623; elapsed=0.9 min
+2026-12-01 22:52:01,465 | INFO | [PROGRESS] IVLC: merged=800,000; insert_extracted=784,361; valid_in_frame=762,198; elapsed=1.2 min
+2026-12-01 22:52:09,763 | INFO | [PROGRESS] IVLC: merged=900,000; insert_extracted=882,416; valid_in_frame=857,502; elapsed=1.3 min
+2026-12-01 22:52:18,759 | INFO | [PROGRESS] IVLC: merged=1,000,000; insert_extracted=980,397; valid_in_frame=952,687; elapsed=1.4 min
+2026-12-01 22:52:27,095 | INFO | [PROGRESS] IVLC: merged=1,100,000; insert_extracted=1,078,512; valid_in_frame=1,048,022; elapsed=1.6 min
+2026-12-01 22:52:35,930 | INFO | [PROGRESS] IVLC: merged=1,200,000; insert_extracted=1,176,584; valid_in_frame=1,143,276; elapsed=1.7 min
+2026-12-01 22:52:44,919 | INFO | [PROGRESS] IVLC: merged=1,300,000; insert_extracted=1,274,718; valid_in_frame=1,238,683; elapsed=1.9 min
+2026-12-01 22:52:53,177 | INFO | [PROGRESS] IVLC: merged=1,400,000; insert_extracted=1,372,773; valid_in_frame=1,333,948; elapsed=2.0 min
+2026-12-01 22:53:10,189 | INFO | [PROGRESS] IVLC: merged=1,600,000; insert_extracted=1,568,835; valid_in_frame=1,524,567; elapsed=2.3 min
+2026-12-01 22:53:19,216 | INFO | [PROGRESS] IVLC: merged=1,700,000; insert_extracted=1,666,923; valid_in_frame=1,619,899; elapsed=2.5 min
+2026-12-01 22:53:27,529 | INFO | [PROGRESS] IVLC: merged=1,800,000; insert_extracted=1,764,930; valid_in_frame=1,715,185; elapsed=2.6 min
+2026-12-01 22:53:36,369 | INFO | [PROGRESS] IVLC: merged=1,900,000; insert_extracted=1,862,903; valid_in_frame=1,810,448; elapsed=2.7 min
+2026-12-01 22:54:01,826 | INFO | [PROGRESS] IVLC: merged=2,200,000; insert_extracted=2,156,995; valid_in_frame=2,096,163; elapsed=3.2 min
+2026-12-01 22:54:10,368 | INFO | [PROGRESS] IVLC: merged=2,300,000; insert_extracted=2,255,047; valid_in_frame=2,191,371; elapsed=3.3 min
+2026-12-01 22:54:19,137 | INFO | [PROGRESS] IVLC: merged=2,400,000; insert_extracted=2,353,099; valid_in_frame=2,286,671; elapsed=3.4 min
+2026-12-01 22:54:27,358 | INFO | [PROGRESS] IVLC: merged=2,500,000; insert_extracted=2,451,168; valid_in_frame=2,381,983; elapsed=3.6 min
+2026-12-01 22:54:36,121 | INFO | [PROGRESS] IVLC: merged=2,600,000; insert_extracted=2,549,186; valid_in_frame=2,477,243; elapsed=3.7 min
+2026-12-01 22:54:44,875 | INFO | [PROGRESS] IVLC: merged=2,700,000; insert_extracted=2,647,293; valid_in_frame=2,572,614; elapsed=3.9 min
+2026-12-01 22:54:53,085 | INFO | [PROGRESS] IVLC: merged=2,800,000; insert_extracted=2,745,382; valid_in_frame=2,667,956; elapsed=4.0 min
+2026-12-01 22:55:01,857 | INFO | [PROGRESS] IVLC: merged=2,900,000; insert_extracted=2,843,456; valid_in_frame=2,763,221; elapsed=4.2 min
+2026-12-01 22:55:10,057 | INFO | [PROGRESS] IVLC: merged=3,000,000; insert_extracted=2,941,553; valid_in_frame=2,858,633; elapsed=4.3 min
+2026-12-01 22:55:18,822 | INFO | [PROGRESS] IVLC: merged=3,100,000; insert_extracted=3,039,670; valid_in_frame=2,954,030; elapsed=4.4 min
+2026-12-01 22:55:27,043 | INFO | [PROGRESS] IVLC: merged=3,200,000; insert_extracted=3,137,656; valid_in_frame=3,049,206; elapsed=4.6 min
+2026-12-01 22:55:36,198 | INFO | [PROGRESS] IVLC: merged=3,300,000; insert_extracted=3,235,748; valid_in_frame=3,144,561; elapsed=4.7 min
+2026-12-01 22:55:44,967 | INFO | [PROGRESS] IVLC: merged=3,400,000; insert_extracted=3,333,818; valid_in_frame=3,239,872; elapsed=4.9 min
+2026-12-01 22:55:53,188 | INFO | [PROGRESS] IVLC: merged=3,500,000; insert_extracted=3,431,857; valid_in_frame=3,335,126; elapsed=5.0 min
+2026-12-01 22:56:01,982 | INFO | [PROGRESS] IVLC: merged=3,600,000; insert_extracted=3,529,877; valid_in_frame=3,430,349; elapsed=5.2 min
+2026-12-01 22:56:10,209 | INFO | [PROGRESS] IVLC: merged=3,700,000; insert_extracted=3,627,902; valid_in_frame=3,525,572; elapsed=5.3 min
+2026-12-01 22:56:18,944 | INFO | [PROGRESS] IVLC: merged=3,800,000; insert_extracted=3,725,960; valid_in_frame=3,620,814; elapsed=5.4 min
+2026-12-01 22:56:27,168 | INFO | [PROGRESS] IVLC: merged=3,900,000; insert_extracted=3,823,968; valid_in_frame=3,716,129; elapsed=5.6 min
+2026-12-01 22:56:35,931 | INFO | [PROGRESS] IVLC: merged=4,000,000; insert_extracted=3,922,019; valid_in_frame=3,811,503; elapsed=5.7 min
+2026-12-01 22:56:44,735 | INFO | [PROGRESS] IVLC: merged=4,100,000; insert_extracted=4,020,113; valid_in_frame=3,906,848; elapsed=5.9 min
+2026-12-01 22:56:52,943 | INFO | [PROGRESS] IVLC: merged=4,200,000; insert_extracted=4,118,151; valid_in_frame=4,002,090; elapsed=6.0 min
+2026-12-01 22:57:01,723 | INFO | [PROGRESS] IVLC: merged=4,300,000; insert_extracted=4,216,144; valid_in_frame=4,097,231; elapsed=6.2 min
+2026-12-01 22:57:09,949 | INFO | [PROGRESS] IVLC: merged=4,400,000; insert_extracted=4,314,230; valid_in_frame=4,192,504; elapsed=6.3 min
+2026-12-01 22:57:18,670 | INFO | [PROGRESS] IVLC: merged=4,500,000; insert_extracted=4,412,280; valid_in_frame=4,287,668; elapsed=6.4 min
+2026-12-01 22:57:26,907 | INFO | [PROGRESS] IVLC: merged=4,600,000; insert_extracted=4,510,333; valid_in_frame=4,383,001; elapsed=6.6 min
+2026-12-01 22:57:44,384 | INFO | [PROGRESS] IVLC: merged=4,800,000; insert_extracted=4,706,372; valid_in_frame=4,573,608; elapsed=6.9 min
+2026-12-01 22:57:52,606 | INFO | [PROGRESS] IVLC: merged=4,900,000; insert_extracted=4,804,386; valid_in_frame=4,668,883; elapsed=7.0 min
+2026-12-01 22:58:01,375 | INFO | [PROGRESS] IVLC: merged=5,000,000; insert_extracted=4,902,472; valid_in_frame=4,764,185; elapsed=7.2 min
+2026-12-01 22:58:09,603 | INFO | [PROGRESS] IVLC: merged=5,100,000; insert_extracted=5,000,483; valid_in_frame=4,859,391; elapsed=7.3 min
+2026-12-01 22:58:18,289 | INFO | [PROGRESS] IVLC: merged=5,200,000; insert_extracted=5,098,571; valid_in_frame=4,954,682; elapsed=7.4 min
+2026-12-01 22:58:26,520 | INFO | [PROGRESS] IVLC: merged=5,300,000; insert_extracted=5,196,644; valid_in_frame=5,050,065; elapsed=7.6 min
+2026-12-01 22:58:35,274 | INFO | [PROGRESS] IVLC: merged=5,400,000; insert_extracted=5,294,763; valid_in_frame=5,145,428; elapsed=7.7 min
+2026-12-01 22:58:43,945 | INFO | [PROGRESS] IVLC: merged=5,500,000; insert_extracted=5,392,811; valid_in_frame=5,240,733; elapsed=7.9 min
+2026-12-01 22:58:52,195 | INFO | [PROGRESS] IVLC: merged=5,600,000; insert_extracted=5,490,863; valid_in_frame=5,336,081; elapsed=8.0 min
+2026-12-01 22:59:00,932 | INFO | [PROGRESS] IVLC: merged=5,700,000; insert_extracted=5,588,935; valid_in_frame=5,431,367; elapsed=8.1 min
+2026-12-01 22:59:09,146 | INFO | [PROGRESS] IVLC: merged=5,800,000; insert_extracted=5,687,032; valid_in_frame=5,526,774; elapsed=8.3 min
+2026-12-01 22:59:17,900 | INFO | [PROGRESS] IVLC: merged=5,900,000; insert_extracted=5,785,075; valid_in_frame=5,622,000; elapsed=8.4 min
+2026-12-01 22:59:26,106 | INFO | [PROGRESS] IVLC: merged=6,000,000; insert_extracted=5,883,067; valid_in_frame=5,717,257; elapsed=8.6 min
+2026-12-01 22:59:42,998 | INFO | [PROGRESS] IVLC: merged=6,200,000; insert_extracted=6,079,157; valid_in_frame=5,907,776; elapsed=8.8 min
+2026-12-01 22:59:51,213 | INFO | [PROGRESS] IVLC: merged=6,300,000; insert_extracted=6,177,197; valid_in_frame=6,002,983; elapsed=9.0 min
+2026-12-01 23:00:00,094 | INFO | [PROGRESS] IVLC: merged=6,400,000; insert_extracted=6,275,321; valid_in_frame=6,098,338; elapsed=9.1 min
+2026-12-01 23:00:08,287 | INFO | [PROGRESS] IVLC: merged=6,500,000; insert_extracted=6,373,386; valid_in_frame=6,193,553; elapsed=9.3 min
+2026-12-01 23:00:17,000 | INFO | [PROGRESS] IVLC: merged=6,600,000; insert_extracted=6,471,483; valid_in_frame=6,288,904; elapsed=9.4 min
+2026-12-01 23:00:25,180 | INFO | [PROGRESS] IVLC: merged=6,700,000; insert_extracted=6,569,571; valid_in_frame=6,384,188; elapsed=9.6 min
+2026-12-01 23:00:33,946 | INFO | [PROGRESS] IVLC: merged=6,800,000; insert_extracted=6,667,594; valid_in_frame=6,479,487; elapsed=9.7 min
+2026-12-01 23:00:42,128 | INFO | [PROGRESS] IVLC: merged=6,900,000; insert_extracted=6,765,638; valid_in_frame=6,574,756; elapsed=9.8 min
+2026-12-01 23:00:50,852 | INFO | [PROGRESS] IVLC: merged=7,000,000; insert_extracted=6,863,666; valid_in_frame=6,670,111; elapsed=10.0 min
+2026-12-01 23:00:59,516 | INFO | [PROGRESS] IVLC: merged=7,100,000; insert_extracted=6,961,723; valid_in_frame=6,765,454; elapsed=10.1 min
+2026-12-01 23:01:07,709 | INFO | [PROGRESS] IVLC: merged=7,200,000; insert_extracted=7,059,800; valid_in_frame=6,860,801; elapsed=10.3 min
+2026-12-01 23:01:16,480 | INFO | [PROGRESS] IVLC: merged=7,300,000; insert_extracted=7,157,785; valid_in_frame=6,955,957; elapsed=10.4 min
+2026-12-01 23:01:24,669 | INFO | [PROGRESS] IVLC: merged=7,400,000; insert_extracted=7,255,855; valid_in_frame=7,051,213; elapsed=10.5 min
+2026-12-01 23:01:33,404 | INFO | [PROGRESS] IVLC: merged=7,500,000; insert_extracted=7,353,886; valid_in_frame=7,146,470; elapsed=10.7 min
+2026-12-01 23:01:41,611 | INFO | [PROGRESS] IVLC: merged=7,600,000; insert_extracted=7,451,897; valid_in_frame=7,241,633; elapsed=10.8 min
+2026-12-01 23:01:50,351 | INFO | [PROGRESS] IVLC: merged=7,700,000; insert_extracted=7,549,926; valid_in_frame=7,336,959; elapsed=11.0 min
+2026-12-01 23:01:59,139 | INFO | [PROGRESS] IVLC: merged=7,800,000; insert_extracted=7,648,003; valid_in_frame=7,432,239; elapsed=11.1 min
+2026-12-01 23:02:07,951 | INFO | [PROGRESS] IVLC: merged=7,900,000; insert_extracted=7,746,081; valid_in_frame=7,527,505; elapsed=11.3 min
+2026-12-01 23:02:16,626 | INFO | [PROGRESS] IVLC: merged=8,000,000; insert_extracted=7,844,173; valid_in_frame=7,622,786; elapsed=11.4 min
+2026-12-01 23:02:24,823 | INFO | [PROGRESS] IVLC: merged=8,100,000; insert_extracted=7,942,248; valid_in_frame=7,718,071; elapsed=11.5 min
+2026-12-01 23:02:33,569 | INFO | [PROGRESS] IVLC: merged=8,200,000; insert_extracted=8,040,346; valid_in_frame=7,813,490; elapsed=11.7 min
+2026-12-01 23:02:41,753 | INFO | [PROGRESS] IVLC: merged=8,300,000; insert_extracted=8,138,374; valid_in_frame=7,908,702; elapsed=11.8 min
+2026-12-01 23:02:50,545 | INFO | [PROGRESS] IVLC: merged=8,400,000; insert_extracted=8,236,429; valid_in_frame=8,004,066; elapsed=12.0 min
+2026-12-01 23:02:59,277 | INFO | [PROGRESS] IVLC: merged=8,500,000; insert_extracted=8,334,566; valid_in_frame=8,099,396; elapsed=12.1 min
+2026-12-01 23:03:07,464 | INFO | [PROGRESS] IVLC: merged=8,600,000; insert_extracted=8,432,635; valid_in_frame=8,194,799; elapsed=12.3 min
+2026-12-01 23:03:16,199 | INFO | [PROGRESS] IVLC: merged=8,700,000; insert_extracted=8,530,720; valid_in_frame=8,290,053; elapsed=12.4 min
+2026-12-01 23:03:24,422 | INFO | [PROGRESS] IVLC: merged=8,800,000; insert_extracted=8,628,719; valid_in_frame=8,385,325; elapsed=12.5 min
+2026-12-01 23:03:33,161 | INFO | [PROGRESS] IVLC: merged=8,900,000; insert_extracted=8,726,683; valid_in_frame=8,480,502; elapsed=12.7 min
+2026-12-01 23:03:41,328 | INFO | [PROGRESS] IVLC: merged=9,000,000; insert_extracted=8,824,781; valid_in_frame=8,575,842; elapsed=12.8 min
+2026-12-01 23:03:50,069 | INFO | [PROGRESS] IVLC: merged=9,100,000; insert_extracted=8,922,754; valid_in_frame=8,670,962; elapsed=13.0 min
+2026-12-01 23:04:07,015 | INFO | [PROGRESS] IVLC: merged=9,300,000; insert_extracted=9,118,813; valid_in_frame=8,861,493; elapsed=13.2 min
+2026-12-01 23:04:15,786 | INFO | [PROGRESS] IVLC: merged=9,400,000; insert_extracted=9,216,807; valid_in_frame=8,956,746; elapsed=13.4 min
+2026-12-01 23:04:23,968 | INFO | [PROGRESS] IVLC: merged=9,500,000; insert_extracted=9,314,864; valid_in_frame=9,052,079; elapsed=13.5 min
+2026-12-01 23:04:32,777 | INFO | [PROGRESS] IVLC: merged=9,600,000; insert_extracted=9,412,857; valid_in_frame=9,147,253; elapsed=13.7 min
+2026-12-01 23:04:40,985 | INFO | [PROGRESS] IVLC: merged=9,700,000; insert_extracted=9,510,878; valid_in_frame=9,242,458; elapsed=13.8 min
+2026-12-01 23:04:49,724 | INFO | [PROGRESS] IVLC: merged=9,800,000; insert_extracted=9,608,930; valid_in_frame=9,337,754; elapsed=14.0 min
+2026-12-01 23:04:57,948 | INFO | [PROGRESS] IVLC: merged=9,900,000; insert_extracted=9,706,974; valid_in_frame=9,433,059; elapsed=14.1 min
+2026-12-01 23:05:06,677 | INFO | [PROGRESS] IVLC: merged=10,000,000; insert_extracted=9,805,077; valid_in_frame=9,528,300; elapsed=14.2 min
+2026-12-01 23:05:23,686 | INFO | [PROGRESS] IVLC: merged=10,200,000; insert_extracted=10,001,113; valid_in_frame=9,718,780; elapsed=14.5 min
+2026-12-01 23:05:32,390 | INFO | [PROGRESS] IVLC: merged=10,300,000; insert_extracted=10,099,224; valid_in_frame=9,813,995; elapsed=14.7 min
+2026-12-01 23:05:40,565 | INFO | [PROGRESS] IVLC: merged=10,400,000; insert_extracted=10,197,317; valid_in_frame=9,909,301; elapsed=14.8 min
+2026-12-01 23:05:49,308 | INFO | [PROGRESS] IVLC: merged=10,500,000; insert_extracted=10,295,391; valid_in_frame=10,004,583; elapsed=15.0 min
+2026-12-01 23:05:57,493 | INFO | [PROGRESS] IVLC: merged=10,600,000; insert_extracted=10,393,417; valid_in_frame=10,099,840; elapsed=15.1 min
+2026-12-01 23:06:06,195 | INFO | [PROGRESS] IVLC: merged=10,700,000; insert_extracted=10,491,440; valid_in_frame=10,195,144; elapsed=15.2 min
+2026-12-01 23:06:14,901 | INFO | [PROGRESS] IVLC: merged=10,800,000; insert_extracted=10,589,399; valid_in_frame=10,290,369; elapsed=15.4 min
+2026-12-01 23:06:23,076 | INFO | [PROGRESS] IVLC: merged=10,900,000; insert_extracted=10,687,444; valid_in_frame=10,385,680; elapsed=15.5 min
+2026-12-01 23:06:31,746 | INFO | [PROGRESS] IVLC: merged=11,000,000; insert_extracted=10,785,489; valid_in_frame=10,481,017; elapsed=15.7 min
+2026-12-01 23:06:39,944 | INFO | [PROGRESS] IVLC: merged=11,100,000; insert_extracted=10,883,492; valid_in_frame=10,576,269; elapsed=15.8 min
+2026-12-01 23:06:48,773 | INFO | [PROGRESS] IVLC: merged=11,200,000; insert_extracted=10,981,543; valid_in_frame=10,671,492; elapsed=15.9 min
+2026-12-01 23:06:56,953 | INFO | [PROGRESS] IVLC: merged=11,300,000; insert_extracted=11,079,616; valid_in_frame=10,766,822; elapsed=16.1 min
+2026-12-01 23:07:05,661 | INFO | [PROGRESS] IVLC: merged=11,400,000; insert_extracted=11,177,682; valid_in_frame=10,862,124; elapsed=16.2 min
+2026-12-01 23:07:14,360 | INFO | [PROGRESS] IVLC: merged=11,500,000; insert_extracted=11,275,755; valid_in_frame=10,957,342; elapsed=16.4 min
+2026-12-01 23:07:22,527 | INFO | [PROGRESS] IVLC: merged=11,600,000; insert_extracted=11,373,815; valid_in_frame=11,052,510; elapsed=16.5 min
+2026-12-01 23:07:31,274 | INFO | [PROGRESS] IVLC: merged=11,700,000; insert_extracted=11,471,864; valid_in_frame=11,147,687; elapsed=16.7 min
+2026-12-01 23:07:39,455 | INFO | [PROGRESS] IVLC: merged=11,800,000; insert_extracted=11,569,927; valid_in_frame=11,243,028; elapsed=16.8 min
+2026-12-01 23:07:48,135 | INFO | [PROGRESS] IVLC: merged=11,900,000; insert_extracted=11,667,975; valid_in_frame=11,338,256; elapsed=16.9 min
+2026-12-01 23:07:56,311 | INFO | [PROGRESS] IVLC: merged=12,000,000; insert_extracted=11,766,093; valid_in_frame=11,433,580; elapsed=17.1 min
+2026-12-01 23:08:05,060 | INFO | [PROGRESS] IVLC: merged=12,100,000; insert_extracted=11,864,165; valid_in_frame=11,528,919; elapsed=17.2 min
+2026-12-01 23:08:13,369 | INFO | [PROGRESS] IVLC: merged=12,200,000; insert_extracted=11,962,213; valid_in_frame=11,624,211; elapsed=17.4 min
+2026-12-01 23:08:21,980 | INFO | [PROGRESS] IVLC: merged=12,300,000; insert_extracted=12,060,293; valid_in_frame=11,719,568; elapsed=17.5 min
+2026-12-01 23:08:38,862 | INFO | [PROGRESS] IVLC: merged=12,500,000; insert_extracted=12,256,326; valid_in_frame=11,909,988; elapsed=17.8 min
+2026-12-01 23:08:47,563 | INFO | [PROGRESS] IVLC: merged=12,600,000; insert_extracted=12,354,387; valid_in_frame=12,005,301; elapsed=17.9 min
+2026-12-01 23:08:55,740 | INFO | [PROGRESS] IVLC: merged=12,700,000; insert_extracted=12,452,503; valid_in_frame=12,100,599; elapsed=18.1 min
+2026-12-01 23:09:04,453 | INFO | [PROGRESS] IVLC: merged=12,800,000; insert_extracted=12,550,718; valid_in_frame=12,196,000; elapsed=18.2 min
+2026-12-01 23:09:12,623 | INFO | [PROGRESS] IVLC: merged=12,900,000; insert_extracted=12,648,754; valid_in_frame=12,291,331; elapsed=18.3 min
+2026-12-01 23:09:21,328 | INFO | [PROGRESS] IVLC: merged=13,000,000; insert_extracted=12,746,789; valid_in_frame=12,386,610; elapsed=18.5 min
+2026-12-01 23:09:30,006 | INFO | [PROGRESS] IVLC: merged=13,100,000; insert_extracted=12,844,870; valid_in_frame=12,482,006; elapsed=18.6 min
+2026-12-01 23:09:38,177 | INFO | [PROGRESS] IVLC: merged=13,200,000; insert_extracted=12,942,911; valid_in_frame=12,577,303; elapsed=18.8 min
+2026-12-01 23:09:46,908 | INFO | [PROGRESS] IVLC: merged=13,300,000; insert_extracted=13,041,067; valid_in_frame=12,672,724; elapsed=18.9 min
+2026-12-01 23:09:55,082 | INFO | [PROGRESS] IVLC: merged=13,400,000; insert_extracted=13,139,133; valid_in_frame=12,768,087; elapsed=19.0 min
+2026-12-01 23:10:03,777 | INFO | [PROGRESS] IVLC: merged=13,500,000; insert_extracted=13,237,210; valid_in_frame=12,863,419; elapsed=19.2 min
+2026-12-01 23:10:11,943 | INFO | [PROGRESS] IVLC: merged=13,600,000; insert_extracted=13,335,263; valid_in_frame=12,958,799; elapsed=19.3 min
+2026-12-01 23:10:20,653 | INFO | [PROGRESS] IVLC: merged=13,700,000; insert_extracted=13,433,338; valid_in_frame=13,054,037; elapsed=19.5 min
+2026-12-01 23:10:29,322 | INFO | [PROGRESS] IVLC: merged=13,800,000; insert_extracted=13,531,394; valid_in_frame=13,149,300; elapsed=19.6 min
+2026-12-01 23:10:37,532 | INFO | [PROGRESS] IVLC: merged=13,900,000; insert_extracted=13,629,384; valid_in_frame=13,244,498; elapsed=19.8 min
+2026-12-01 23:10:46,232 | INFO | [PROGRESS] IVLC: merged=14,000,000; insert_extracted=13,727,397; valid_in_frame=13,339,729; elapsed=19.9 min
+2026-12-01 23:10:54,379 | INFO | [PROGRESS] IVLC: merged=14,100,000; insert_extracted=13,825,501; valid_in_frame=13,435,017; elapsed=20.0 min
+2026-12-01 23:11:03,073 | INFO | [PROGRESS] IVLC: merged=14,200,000; insert_extracted=13,923,601; valid_in_frame=13,530,319; elapsed=20.2 min
+2026-12-01 23:11:11,237 | INFO | [PROGRESS] IVLC: merged=14,300,000; insert_extracted=14,021,679; valid_in_frame=13,625,633; elapsed=20.3 min
+2026-12-01 23:11:19,949 | INFO | [PROGRESS] IVLC: merged=14,400,000; insert_extracted=14,119,721; valid_in_frame=13,720,838; elapsed=20.5 min
+2026-12-01 23:11:28,149 | INFO | [PROGRESS] IVLC: merged=14,500,000; insert_extracted=14,217,792; valid_in_frame=13,816,199; elapsed=20.6 min
+2026-12-01 23:11:36,847 | INFO | [PROGRESS] IVLC: merged=14,600,000; insert_extracted=14,315,902; valid_in_frame=13,911,497; elapsed=20.7 min
+2026-12-01 23:11:45,567 | INFO | [PROGRESS] IVLC: merged=14,700,000; insert_extracted=14,414,034; valid_in_frame=14,006,991; elapsed=20.9 min
+2026-12-01 23:12:10,642 | INFO | [PROGRESS] IVLC: merged=15,000,000; insert_extracted=14,708,245; valid_in_frame=14,292,969; elapsed=21.3 min
+2026-12-01 23:12:19,324 | INFO | [PROGRESS] IVLC: merged=15,100,000; insert_extracted=14,806,340; valid_in_frame=14,388,197; elapsed=21.5 min
+2026-12-01 23:12:28,252 | INFO | [PROGRESS] IVLC: merged=15,200,000; insert_extracted=14,904,388; valid_in_frame=14,483,426; elapsed=21.6 min
+2026-12-01 23:12:36,927 | INFO | [PROGRESS] IVLC: merged=15,300,000; insert_extracted=15,002,421; valid_in_frame=14,578,817; elapsed=21.7 min
+2026-12-01 23:12:45,620 | INFO | [PROGRESS] IVLC: merged=15,400,000; insert_extracted=15,100,525; valid_in_frame=14,674,155; elapsed=21.9 min
+2026-12-01 23:12:53,854 | INFO | [PROGRESS] IVLC: merged=15,500,000; insert_extracted=15,198,671; valid_in_frame=14,769,505; elapsed=22.0 min
+2026-12-01 23:13:02,604 | INFO | [PROGRESS] IVLC: merged=15,600,000; insert_extracted=15,296,743; valid_in_frame=14,864,799; elapsed=22.2 min
+2026-12-01 23:13:10,791 | INFO | [PROGRESS] IVLC: merged=15,700,000; insert_extracted=15,394,800; valid_in_frame=14,959,998; elapsed=22.3 min
+2026-12-01 23:13:19,615 | INFO | [PROGRESS] IVLC: merged=15,800,000; insert_extracted=15,492,798; valid_in_frame=15,055,150; elapsed=22.5 min
+2026-12-01 23:13:27,808 | INFO | [PROGRESS] IVLC: merged=15,900,000; insert_extracted=15,590,887; valid_in_frame=15,150,543; elapsed=22.6 min
+2026-12-01 23:13:36,552 | INFO | [PROGRESS] IVLC: merged=16,000,000; insert_extracted=15,688,984; valid_in_frame=15,245,863; elapsed=22.7 min
+2026-12-01 23:13:53,406 | INFO | [PROGRESS] IVLC: merged=16,200,000; insert_extracted=15,884,960; valid_in_frame=15,436,393; elapsed=23.0 min
+2026-12-01 23:14:02,124 | INFO | [PROGRESS] IVLC: merged=16,300,000; insert_extracted=15,983,030; valid_in_frame=15,531,702; elapsed=23.2 min
+2026-12-01 23:14:10,310 | INFO | [PROGRESS] IVLC: merged=16,400,000; insert_extracted=16,081,002; valid_in_frame=15,626,919; elapsed=23.3 min
+2026-12-01 23:14:19,076 | INFO | [PROGRESS] IVLC: merged=16,500,000; insert_extracted=16,179,037; valid_in_frame=15,722,199; elapsed=23.4 min
+2026-12-01 23:14:27,253 | INFO | [PROGRESS] IVLC: merged=16,600,000; insert_extracted=16,277,099; valid_in_frame=15,817,449; elapsed=23.6 min
+2026-12-01 23:14:35,983 | INFO | [PROGRESS] IVLC: merged=16,700,000; insert_extracted=16,375,166; valid_in_frame=15,912,816; elapsed=23.7 min
+2026-12-01 23:14:44,743 | INFO | [PROGRESS] IVLC: merged=16,800,000; insert_extracted=16,473,140; valid_in_frame=16,008,039; elapsed=23.9 min
+2026-12-01 23:14:52,943 | INFO | [PROGRESS] IVLC: merged=16,900,000; insert_extracted=16,571,245; valid_in_frame=16,103,375; elapsed=24.0 min
+2026-12-01 23:15:01,733 | INFO | [PROGRESS] IVLC: merged=17,000,000; insert_extracted=16,669,260; valid_in_frame=16,198,658; elapsed=24.2 min
+2026-12-01 23:15:09,962 | INFO | [PROGRESS] IVLC: merged=17,100,000; insert_extracted=16,767,319; valid_in_frame=16,293,925; elapsed=24.3 min
+2026-12-01 23:15:18,739 | INFO | [PROGRESS] IVLC: merged=17,200,000; insert_extracted=16,865,365; valid_in_frame=16,389,188; elapsed=24.4 min
+2026-12-01 23:15:26,920 | INFO | [PROGRESS] IVLC: merged=17,300,000; insert_extracted=16,963,416; valid_in_frame=16,484,522; elapsed=24.6 min
+2026-12-01 23:15:44,022 | INFO | [PROGRESS] IVLC: merged=17,500,000; insert_extracted=17,159,358; valid_in_frame=16,674,886; elapsed=24.9 min
+2026-12-01 23:15:52,216 | INFO | [PROGRESS] IVLC: merged=17,600,000; insert_extracted=17,257,455; valid_in_frame=16,770,278; elapsed=25.0 min
+2026-12-01 23:16:00,949 | INFO | [PROGRESS] IVLC: merged=17,700,000; insert_extracted=17,355,544; valid_in_frame=16,865,571; elapsed=25.1 min
+2026-12-01 23:16:09,147 | INFO | [PROGRESS] IVLC: merged=17,800,000; insert_extracted=17,453,693; valid_in_frame=16,961,005; elapsed=25.3 min
+2026-12-01 23:16:17,845 | INFO | [PROGRESS] IVLC: merged=17,900,000; insert_extracted=17,551,768; valid_in_frame=17,056,328; elapsed=25.4 min
+2026-12-01 23:16:26,056 | INFO | [PROGRESS] IVLC: merged=18,000,000; insert_extracted=17,649,731; valid_in_frame=17,151,623; elapsed=25.6 min
+2026-12-01 23:16:34,818 | INFO | [PROGRESS] IVLC: merged=18,100,000; insert_extracted=17,747,693; valid_in_frame=17,246,863; elapsed=25.7 min
+2026-12-01 23:16:43,050 | INFO | [PROGRESS] IVLC: merged=18,200,000; insert_extracted=17,845,743; valid_in_frame=17,342,183; elapsed=25.8 min
+2026-12-01 23:16:51,840 | INFO | [PROGRESS] IVLC: merged=18,300,000; insert_extracted=17,943,747; valid_in_frame=17,437,430; elapsed=26.0 min
+2026-12-01 23:17:00,605 | INFO | [PROGRESS] IVLC: merged=18,400,000; insert_extracted=18,041,776; valid_in_frame=17,532,635; elapsed=26.1 min
+2026-12-01 23:17:08,833 | INFO | [PROGRESS] IVLC: merged=18,500,000; insert_extracted=18,139,848; valid_in_frame=17,628,024; elapsed=26.3 min
+2026-12-01 23:17:17,548 | INFO | [PROGRESS] IVLC: merged=18,600,000; insert_extracted=18,237,846; valid_in_frame=17,723,298; elapsed=26.4 min
+2026-12-01 23:17:25,794 | INFO | [PROGRESS] IVLC: merged=18,700,000; insert_extracted=18,335,786; valid_in_frame=17,818,490; elapsed=26.6 min
+2026-12-01 23:17:34,559 | INFO | [PROGRESS] IVLC: merged=18,800,000; insert_extracted=18,433,806; valid_in_frame=17,913,810; elapsed=26.7 min
+2026-12-01 23:17:42,758 | INFO | [PROGRESS] IVLC: merged=18,900,000; insert_extracted=18,531,848; valid_in_frame=18,009,098; elapsed=26.8 min
+2026-12-01 23:17:59,704 | INFO | [PROGRESS] IVLC: merged=19,100,000; insert_extracted=18,727,928; valid_in_frame=18,199,759; elapsed=27.1 min
+2026-12-01 23:18:07,917 | INFO | [PROGRESS] IVLC: merged=19,200,000; insert_extracted=18,825,913; valid_in_frame=18,295,001; elapsed=27.3 min
+2026-12-01 23:18:16,711 | INFO | [PROGRESS] IVLC: merged=19,300,000; insert_extracted=18,923,902; valid_in_frame=18,390,175; elapsed=27.4 min
+2026-12-01 23:18:24,939 | INFO | [PROGRESS] IVLC: merged=19,400,000; insert_extracted=19,021,937; valid_in_frame=18,485,313; elapsed=27.5 min
+2026-12-01 23:18:33,776 | INFO | [PROGRESS] IVLC: merged=19,500,000; insert_extracted=19,120,017; valid_in_frame=18,580,508; elapsed=27.7 min
+2026-12-01 23:18:42,019 | INFO | [PROGRESS] IVLC: merged=19,600,000; insert_extracted=19,218,063; valid_in_frame=18,675,789; elapsed=27.8 min
+2026-12-01 23:18:50,879 | INFO | [PROGRESS] IVLC: merged=19,700,000; insert_extracted=19,316,024; valid_in_frame=18,771,055; elapsed=28.0 min
+2026-12-01 23:18:59,685 | INFO | [PROGRESS] IVLC: merged=19,800,000; insert_extracted=19,414,124; valid_in_frame=18,866,372; elapsed=28.1 min
+2026-12-01 23:19:07,940 | INFO | [PROGRESS] IVLC: merged=19,900,000; insert_extracted=19,512,129; valid_in_frame=18,961,588; elapsed=28.3 min
+2026-12-01 23:19:25,045 | INFO | [PROGRESS] IVLC: merged=20,100,000; insert_extracted=19,708,167; valid_in_frame=19,152,048; elapsed=28.5 min
+2026-12-01 23:19:33,867 | INFO | [PROGRESS] IVLC: merged=20,200,000; insert_extracted=19,806,056; valid_in_frame=19,247,205; elapsed=28.7 min
+2026-12-01 23:19:42,071 | INFO | [PROGRESS] IVLC: merged=20,300,000; insert_extracted=19,904,050; valid_in_frame=19,342,461; elapsed=28.8 min
+2026-12-01 23:19:50,799 | INFO | [PROGRESS] IVLC: merged=20,400,000; insert_extracted=20,002,136; valid_in_frame=19,437,687; elapsed=29.0 min
+2026-12-01 23:19:59,546 | INFO | [PROGRESS] IVLC: merged=20,500,000; insert_extracted=20,100,200; valid_in_frame=19,532,975; elapsed=29.1 min
+2026-12-01 23:20:07,734 | INFO | [PROGRESS] IVLC: merged=20,600,000; insert_extracted=20,198,268; valid_in_frame=19,628,211; elapsed=29.3 min
+2026-12-01 23:20:16,473 | INFO | [PROGRESS] IVLC: merged=20,700,000; insert_extracted=20,296,320; valid_in_frame=19,723,472; elapsed=29.4 min
+2026-12-01 23:20:24,644 | INFO | [PROGRESS] IVLC: merged=20,800,000; insert_extracted=20,394,417; valid_in_frame=19,818,771; elapsed=29.5 min
+2026-12-01 23:20:33,318 | INFO | [PROGRESS] IVLC: merged=20,900,000; insert_extracted=20,492,436; valid_in_frame=19,914,008; elapsed=29.7 min
+2026-12-01 23:20:41,613 | INFO | [PROGRESS] IVLC: merged=21,000,000; insert_extracted=20,590,493; valid_in_frame=20,009,274; elapsed=29.8 min
+2026-12-01 23:20:50,353 | INFO | [PROGRESS] IVLC: merged=21,100,000; insert_extracted=20,688,566; valid_in_frame=20,104,487; elapsed=30.0 min
+2026-12-01 23:20:58,682 | INFO | [PROGRESS] IVLC: merged=21,200,000; insert_extracted=20,786,623; valid_in_frame=20,199,785; elapsed=30.1 min
+2026-12-01 23:21:07,269 | INFO | [PROGRESS] IVLC: merged=21,300,000; insert_extracted=20,884,704; valid_in_frame=20,295,137; elapsed=30.3 min
+2026-12-01 23:21:16,054 | INFO | [PROGRESS] IVLC: merged=21,400,000; insert_extracted=20,982,801; valid_in_frame=20,390,560; elapsed=30.4 min
+2026-12-01 23:21:24,258 | INFO | [PROGRESS] IVLC: merged=21,500,000; insert_extracted=21,080,899; valid_in_frame=20,485,952; elapsed=30.5 min
+2026-12-01 23:21:32,994 | INFO | [PROGRESS] IVLC: merged=21,600,000; insert_extracted=21,178,948; valid_in_frame=20,581,227; elapsed=30.7 min
+2026-12-01 23:21:41,171 | INFO | [PROGRESS] IVLC: merged=21,700,000; insert_extracted=21,276,980; valid_in_frame=20,676,437; elapsed=30.8 min
+2026-12-01 23:21:49,898 | INFO | [PROGRESS] IVLC: merged=21,800,000; insert_extracted=21,375,059; valid_in_frame=20,771,779; elapsed=31.0 min
+2026-12-01 23:21:58,056 | INFO | [PROGRESS] IVLC: merged=21,900,000; insert_extracted=21,473,097; valid_in_frame=20,867,093; elapsed=31.1 min
+2026-12-01 23:22:06,769 | INFO | [PROGRESS] IVLC: merged=22,000,000; insert_extracted=21,571,181; valid_in_frame=20,962,407; elapsed=31.2 min
+2026-12-01 23:22:15,580 | INFO | [PROGRESS] IVLC: merged=22,100,000; insert_extracted=21,668,385; valid_in_frame=21,057,365; elapsed=31.4 min
+2026-12-01 23:22:23,910 | INFO | [PROGRESS] IVLC: merged=22,200,000; insert_extracted=21,763,650; valid_in_frame=21,151,649; elapsed=31.5 min
+2026-12-01 23:22:32,789 | INFO | [PROGRESS] IVLC: merged=22,300,000; insert_extracted=21,858,727; valid_in_frame=21,245,721; elapsed=31.7 min
+2026-12-01 23:22:41,130 | INFO | [PROGRESS] IVLC: merged=22,400,000; insert_extracted=21,953,838; valid_in_frame=21,339,906; elapsed=31.8 min
+2026-12-01 23:22:50,002 | INFO | [PROGRESS] IVLC: merged=22,500,000; insert_extracted=22,049,018; valid_in_frame=21,434,182; elapsed=32.0 min
+2026-12-01 23:22:58,345 | INFO | [PROGRESS] IVLC: merged=22,600,000; insert_extracted=22,144,143; valid_in_frame=21,528,306; elapsed=32.1 min
+2026-12-01 23:23:07,215 | INFO | [PROGRESS] IVLC: merged=22,700,000; insert_extracted=22,239,169; valid_in_frame=21,622,306; elapsed=32.3 min
+2026-12-01 23:23:16,057 | INFO | [PROGRESS] IVLC: merged=22,800,000; insert_extracted=22,334,418; valid_in_frame=21,716,616; elapsed=32.4 min
+2026-12-01 23:23:23,996 | INFO | [DONE] IVLC: merged reads=22,895,057
+2026-12-01 23:23:23,996 | INFO | [DONE] IVLC: anchor extracted=22,424,944
+2026-12-01 23:23:23,996 | INFO | [DONE] IVLC: in-frame valid inserts=21,806,252
+2026-12-01 23:23:23,996 | INFO | [DONE] IVLC: unique translated peptides=4,447,944
+2026-12-01 23:23:55,779 | INFO | [SAVE] Writing IVLC peptide counts: 4,447,944 rows -> /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/IVLC/IVLC_peptide_counts.csv.gz
+2026-12-01 23:24:57,246 | INFO | [SAVE] Completed IVLC peptide counts: 71.3 MB
+2026-12-01 23:28:08,647 | INFO | [PLOT] Completed plots for IVLC
+2026-12-01 23:28:08,648 | INFO | [SAVE] Writing IVLC ambiguous peptide matches: 1 rows -> /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/IVLC/IVLC_ambiguous_matches.csv.gz
+2026-12-01 23:28:08,649 | INFO | [SAVE] Completed IVLC ambiguous peptide matches: 0.0 MB
+2026-12-01 23:28:08,782 | INFO | [SAVE] Summary workbook: /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/IVLC/IVLC_analysis.xlsx
+2026-12-01 23:28:08,782 | INFO | [MAIN] Finished IVLC (3/8)
+2026-12-01 23:28:09,577 | INFO | [MEMORY] Released per-sample objects after IVLC
+2026-12-01 23:28:09,577 | INFO | [MAIN] Sample 4/8: IVRAN
+2026-12-01 23:28:09,577 | INFO | [PROCESS] No complete saved table set for IVRAN; processing FASTQ.
+2026-12-01 23:28:09,577 | INFO | ==============================================================================
+2026-12-01 23:28:09,577 | INFO | [SAMPLE] START IVRAN
+2026-12-01 23:28:09,577 | INFO | ==============================================================================
+2026-12-01 23:28:09,577 | INFO | [INPUT] R1=/home/h666/software/data/AAVmonomerdisplay_PSSMlib/fastq/IVRAN_R1.fastq.gz (3116.1 MB)
+2026-12-01 23:28:09,577 | INFO | [INPUT] R2=/home/h666/software/data/AAVmonomerdisplay_PSSMlib/fastq/IVRAN_R2.fastq.gz (3544.7 MB)
+2026-12-01 23:28:09,577 | INFO | [FASTP] Starting QC + PE merge for IVRAN
+2026-12-01 23:28:09,577 | INFO | [FASTP] /home/h666/anaconda3/bin/fastp -i /home/h666/software/data/AAVmonomerdisplay_PSSMlib/fastq/IVRAN_R1.fastq.gz -I /home/h666/software/data/AAVmonomerdisplay_PSSMlib/fastq/IVRAN_R2.fastq.gz -o /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/IVRAN/IVRAN.unmerged_R1.fastq.gz -O /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/IVRAN/IVRAN.unmerged_R2.fastq.gz --merge --merged_out /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/IVRAN/IVRAN.merged.fastq.gz --disable_adapter_trimming --qualified_quality_phred 20 --unqualified_percent_limit 20 --n_base_limit 0 --length_required 80 --thread 12 --json /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/IVRAN/IVRAN.fastp.json --html /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/IVRAN/IVRAN.fastp.html --verbose
+2026-12-01 23:28:28,628 | INFO | [FASTP] Completed IVRAN in 0.32 min
+2026-12-01 23:28:28,628 | INFO | [JSON] Reading fastp report: /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/IVRAN/IVRAN.fastp.json
+2026-12-01 23:28:28,630 | INFO | [JSON] Standard JSON parsing successful
+2026-12-01 23:28:28,630 | INFO | [JSON] QC summary loaded: raw_reads=28,228,438, filtered_reads=14,031,893
+2026-12-01 23:28:28,630 | INFO | [QC] raw reads total (R1+R2)=28,228,438
+2026-12-01 23:28:28,630 | INFO | [QC] after-filter reads total (R1+R2)=14,031,893
+2026-12-01 23:28:28,630 | INFO | [MERGE] Counting merged reads and extracting peptide inserts from /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/IVRAN/IVRAN.merged.fastq.gz
+2026-12-01 23:28:37,411 | INFO | [PROGRESS] IVRAN: merged=100,000; insert_extracted=97,967; valid_in_frame=95,224; elapsed=0.1 min
+2026-12-01 23:28:54,621 | INFO | [PROGRESS] IVRAN: merged=300,000; insert_extracted=293,957; valid_in_frame=285,680; elapsed=0.4 min
+2026-12-01 23:29:03,487 | INFO | [PROGRESS] IVRAN: merged=400,000; insert_extracted=391,976; valid_in_frame=380,843; elapsed=0.6 min
+2026-12-01 23:29:11,821 | INFO | [PROGRESS] IVRAN: merged=500,000; insert_extracted=489,963; valid_in_frame=476,084; elapsed=0.7 min
+2026-12-01 23:29:20,574 | INFO | [PROGRESS] IVRAN: merged=600,000; insert_extracted=587,904; valid_in_frame=571,315; elapsed=0.9 min
+2026-12-01 23:29:29,388 | INFO | [PROGRESS] IVRAN: merged=700,000; insert_extracted=685,973; valid_in_frame=666,641; elapsed=1.0 min
+2026-12-01 23:29:37,926 | INFO | [PROGRESS] IVRAN: merged=800,000; insert_extracted=783,905; valid_in_frame=761,888; elapsed=1.2 min
+2026-12-01 23:29:46,672 | INFO | [PROGRESS] IVRAN: merged=900,000; insert_extracted=881,894; valid_in_frame=857,130; elapsed=1.3 min
+2026-12-01 23:29:54,904 | INFO | [PROGRESS] IVRAN: merged=1,000,000; insert_extracted=979,932; valid_in_frame=952,454; elapsed=1.4 min
+2026-12-01 23:30:03,930 | INFO | [PROGRESS] IVRAN: merged=1,100,000; insert_extracted=1,077,949; valid_in_frame=1,047,714; elapsed=1.6 min
+2026-12-01 23:30:12,253 | INFO | [PROGRESS] IVRAN: merged=1,200,000; insert_extracted=1,175,960; valid_in_frame=1,143,065; elapsed=1.7 min
+2026-12-01 23:30:21,287 | INFO | [PROGRESS] IVRAN: merged=1,300,000; insert_extracted=1,273,935; valid_in_frame=1,238,375; elapsed=1.9 min
+2026-12-01 23:30:30,044 | INFO | [PROGRESS] IVRAN: merged=1,400,000; insert_extracted=1,372,048; valid_in_frame=1,333,726; elapsed=2.0 min
+2026-12-01 23:30:38,363 | INFO | [PROGRESS] IVRAN: merged=1,500,000; insert_extracted=1,470,024; valid_in_frame=1,428,981; elapsed=2.2 min
+2026-12-01 23:30:47,117 | INFO | [PROGRESS] IVRAN: merged=1,600,000; insert_extracted=1,567,995; valid_in_frame=1,524,233; elapsed=2.3 min
+2026-12-01 23:30:55,665 | INFO | [PROGRESS] IVRAN: merged=1,700,000; insert_extracted=1,666,120; valid_in_frame=1,619,631; elapsed=2.5 min
+2026-12-01 23:31:04,438 | INFO | [PROGRESS] IVRAN: merged=1,800,000; insert_extracted=1,764,123; valid_in_frame=1,714,903; elapsed=2.6 min
+2026-12-01 23:31:12,681 | INFO | [PROGRESS] IVRAN: merged=1,900,000; insert_extracted=1,862,135; valid_in_frame=1,810,259; elapsed=2.7 min
+2026-12-01 23:31:21,554 | INFO | [PROGRESS] IVRAN: merged=2,000,000; insert_extracted=1,960,021; valid_in_frame=1,905,475; elapsed=2.9 min
+2026-12-01 23:31:30,778 | INFO | [PROGRESS] IVRAN: merged=2,100,000; insert_extracted=2,058,042; valid_in_frame=2,000,706; elapsed=3.0 min
+2026-12-01 23:31:39,090 | INFO | [PROGRESS] IVRAN: merged=2,200,000; insert_extracted=2,155,996; valid_in_frame=2,095,991; elapsed=3.2 min
+2026-12-01 23:31:48,044 | INFO | [PROGRESS] IVRAN: merged=2,300,000; insert_extracted=2,253,919; valid_in_frame=2,191,137; elapsed=3.3 min
+2026-12-01 23:31:56,287 | INFO | [PROGRESS] IVRAN: merged=2,400,000; insert_extracted=2,351,859; valid_in_frame=2,286,479; elapsed=3.5 min
+2026-12-01 23:32:05,087 | INFO | [PROGRESS] IVRAN: merged=2,500,000; insert_extracted=2,449,896; valid_in_frame=2,381,697; elapsed=3.6 min
+2026-12-01 23:32:13,343 | INFO | [PROGRESS] IVRAN: merged=2,600,000; insert_extracted=2,548,033; valid_in_frame=2,477,045; elapsed=3.7 min
+2026-12-01 23:32:22,620 | INFO | [PROGRESS] IVRAN: merged=2,700,000; insert_extracted=2,645,980; valid_in_frame=2,572,348; elapsed=3.9 min
+2026-12-01 23:32:31,419 | INFO | [PROGRESS] IVRAN: merged=2,800,000; insert_extracted=2,743,964; valid_in_frame=2,667,641; elapsed=4.0 min
+2026-12-01 23:32:39,672 | INFO | [PROGRESS] IVRAN: merged=2,900,000; insert_extracted=2,841,930; valid_in_frame=2,762,889; elapsed=4.2 min
+2026-12-01 23:32:48,626 | INFO | [PROGRESS] IVRAN: merged=3,000,000; insert_extracted=2,939,979; valid_in_frame=2,858,225; elapsed=4.3 min
+2026-12-01 23:32:56,868 | INFO | [PROGRESS] IVRAN: merged=3,100,000; insert_extracted=3,038,007; valid_in_frame=2,953,593; elapsed=4.5 min
+2026-12-01 23:33:05,632 | INFO | [PROGRESS] IVRAN: merged=3,200,000; insert_extracted=3,136,054; valid_in_frame=3,048,947; elapsed=4.6 min
+2026-12-01 23:33:14,948 | INFO | [PROGRESS] IVRAN: merged=3,300,000; insert_extracted=3,234,035; valid_in_frame=3,144,263; elapsed=4.8 min
+2026-12-01 23:33:23,197 | INFO | [PROGRESS] IVRAN: merged=3,400,000; insert_extracted=3,332,050; valid_in_frame=3,239,504; elapsed=4.9 min
+2026-12-01 23:33:32,015 | INFO | [PROGRESS] IVRAN: merged=3,500,000; insert_extracted=3,430,099; valid_in_frame=3,334,749; elapsed=5.1 min
+2026-12-01 23:33:40,269 | INFO | [PROGRESS] IVRAN: merged=3,600,000; insert_extracted=3,528,091; valid_in_frame=3,430,139; elapsed=5.2 min
+2026-12-01 23:33:49,058 | INFO | [PROGRESS] IVRAN: merged=3,700,000; insert_extracted=3,626,179; valid_in_frame=3,525,516; elapsed=5.3 min
+2026-12-01 23:33:57,312 | INFO | [PROGRESS] IVRAN: merged=3,800,000; insert_extracted=3,724,205; valid_in_frame=3,620,810; elapsed=5.5 min
+2026-12-01 23:34:06,090 | INFO | [PROGRESS] IVRAN: merged=3,900,000; insert_extracted=3,822,210; valid_in_frame=3,716,152; elapsed=5.6 min
+2026-12-01 23:34:14,913 | INFO | [PROGRESS] IVRAN: merged=4,000,000; insert_extracted=3,920,259; valid_in_frame=3,811,415; elapsed=5.8 min
+2026-12-01 23:34:23,185 | INFO | [PROGRESS] IVRAN: merged=4,100,000; insert_extracted=4,018,288; valid_in_frame=3,906,673; elapsed=5.9 min
+2026-12-01 23:34:32,750 | INFO | [PROGRESS] IVRAN: merged=4,200,000; insert_extracted=4,116,284; valid_in_frame=4,001,947; elapsed=6.1 min
+2026-12-01 23:34:41,001 | INFO | [PROGRESS] IVRAN: merged=4,300,000; insert_extracted=4,214,337; valid_in_frame=4,097,355; elapsed=6.2 min
+2026-12-01 23:34:49,739 | INFO | [PROGRESS] IVRAN: merged=4,400,000; insert_extracted=4,312,367; valid_in_frame=4,192,708; elapsed=6.4 min
+2026-12-01 23:34:57,965 | INFO | [PROGRESS] IVRAN: merged=4,500,000; insert_extracted=4,410,445; valid_in_frame=4,287,943; elapsed=6.5 min
+2026-12-01 23:35:06,728 | INFO | [PROGRESS] IVRAN: merged=4,600,000; insert_extracted=4,508,470; valid_in_frame=4,383,295; elapsed=6.6 min
+2026-12-01 23:35:15,520 | INFO | [PROGRESS] IVRAN: merged=4,700,000; insert_extracted=4,606,551; valid_in_frame=4,478,582; elapsed=6.8 min
+2026-12-01 23:35:23,776 | INFO | [PROGRESS] IVRAN: merged=4,800,000; insert_extracted=4,704,544; valid_in_frame=4,573,799; elapsed=6.9 min
+2026-12-01 23:35:32,537 | INFO | [PROGRESS] IVRAN: merged=4,900,000; insert_extracted=4,802,593; valid_in_frame=4,669,077; elapsed=7.1 min
+2026-12-01 23:35:40,788 | INFO | [PROGRESS] IVRAN: merged=5,000,000; insert_extracted=4,900,631; valid_in_frame=4,764,348; elapsed=7.2 min
+2026-12-01 23:35:49,616 | INFO | [PROGRESS] IVRAN: merged=5,100,000; insert_extracted=4,998,597; valid_in_frame=4,859,511; elapsed=7.3 min
+2026-12-01 23:35:57,871 | INFO | [PROGRESS] IVRAN: merged=5,200,000; insert_extracted=5,096,536; valid_in_frame=4,954,773; elapsed=7.5 min
+2026-12-01 23:36:07,499 | INFO | [PROGRESS] IVRAN: merged=5,300,000; insert_extracted=5,194,527; valid_in_frame=5,049,981; elapsed=7.6 min
+2026-12-01 23:36:16,266 | INFO | [PROGRESS] IVRAN: merged=5,400,000; insert_extracted=5,292,542; valid_in_frame=5,145,251; elapsed=7.8 min
+2026-12-01 23:36:24,527 | INFO | [PROGRESS] IVRAN: merged=5,500,000; insert_extracted=5,390,504; valid_in_frame=5,240,452; elapsed=7.9 min
+2026-12-01 23:36:33,355 | INFO | [PROGRESS] IVRAN: merged=5,600,000; insert_extracted=5,488,544; valid_in_frame=5,335,754; elapsed=8.1 min
+2026-12-01 23:36:41,633 | INFO | [PROGRESS] IVRAN: merged=5,700,000; insert_extracted=5,586,548; valid_in_frame=5,431,053; elapsed=8.2 min
+2026-12-01 23:36:50,453 | INFO | [PROGRESS] IVRAN: merged=5,800,000; insert_extracted=5,684,510; valid_in_frame=5,526,313; elapsed=8.4 min
+2026-12-01 23:36:58,756 | INFO | [PROGRESS] IVRAN: merged=5,900,000; insert_extracted=5,782,529; valid_in_frame=5,621,602; elapsed=8.5 min
+2026-12-01 23:37:07,490 | INFO | [PROGRESS] IVRAN: merged=6,000,000; insert_extracted=5,880,541; valid_in_frame=5,716,868; elapsed=8.6 min
+2026-12-01 23:37:16,690 | INFO | [PROGRESS] IVRAN: merged=6,100,000; insert_extracted=5,978,508; valid_in_frame=5,812,100; elapsed=8.8 min
+2026-12-01 23:37:24,931 | INFO | [PROGRESS] IVRAN: merged=6,200,000; insert_extracted=6,076,529; valid_in_frame=5,907,491; elapsed=8.9 min
+2026-12-01 23:37:33,755 | INFO | [PROGRESS] IVRAN: merged=6,300,000; insert_extracted=6,174,536; valid_in_frame=6,002,811; elapsed=9.1 min
+2026-12-01 23:37:42,017 | INFO | [PROGRESS] IVRAN: merged=6,400,000; insert_extracted=6,272,592; valid_in_frame=6,098,011; elapsed=9.2 min
+2026-12-01 23:37:50,796 | INFO | [PROGRESS] IVRAN: merged=6,500,000; insert_extracted=6,370,679; valid_in_frame=6,193,433; elapsed=9.4 min
+2026-12-01 23:38:00,800 | INFO | [PROGRESS] IVRAN: merged=6,600,000; insert_extracted=6,468,777; valid_in_frame=6,288,806; elapsed=9.5 min
+2026-12-01 23:38:09,032 | INFO | [PROGRESS] IVRAN: merged=6,700,000; insert_extracted=6,566,859; valid_in_frame=6,384,221; elapsed=9.7 min
+2026-12-01 23:38:26,062 | INFO | [PROGRESS] IVRAN: merged=6,900,000; insert_extracted=6,762,924; valid_in_frame=6,574,874; elapsed=10.0 min
+2026-12-01 23:38:34,873 | INFO | [PROGRESS] IVRAN: merged=7,000,000; insert_extracted=6,860,923; valid_in_frame=6,670,261; elapsed=10.1 min
+2026-12-01 23:38:43,096 | INFO | [PROGRESS] IVRAN: merged=7,100,000; insert_extracted=6,959,038; valid_in_frame=6,765,703; elapsed=10.2 min
+2026-12-01 23:38:51,904 | INFO | [PROGRESS] IVRAN: merged=7,200,000; insert_extracted=7,056,995; valid_in_frame=6,861,036; elapsed=10.4 min
+2026-12-01 23:39:00,756 | INFO | [PROGRESS] IVRAN: merged=7,300,000; insert_extracted=7,154,996; valid_in_frame=6,956,329; elapsed=10.5 min
+2026-12-01 23:39:09,015 | INFO | [PROGRESS] IVRAN: merged=7,400,000; insert_extracted=7,253,000; valid_in_frame=7,051,586; elapsed=10.7 min
+2026-12-01 23:39:17,777 | INFO | [PROGRESS] IVRAN: merged=7,500,000; insert_extracted=7,351,082; valid_in_frame=7,146,914; elapsed=10.8 min
+2026-12-01 23:39:26,024 | INFO | [PROGRESS] IVRAN: merged=7,600,000; insert_extracted=7,449,047; valid_in_frame=7,242,113; elapsed=11.0 min
+2026-12-01 23:39:34,810 | INFO | [PROGRESS] IVRAN: merged=7,700,000; insert_extracted=7,547,115; valid_in_frame=7,337,436; elapsed=11.1 min
+2026-12-01 23:39:43,038 | INFO | [PROGRESS] IVRAN: merged=7,800,000; insert_extracted=7,645,112; valid_in_frame=7,432,618; elapsed=11.2 min
+2026-12-01 23:39:51,816 | INFO | [PROGRESS] IVRAN: merged=7,900,000; insert_extracted=7,743,170; valid_in_frame=7,527,999; elapsed=11.4 min
+2026-12-01 23:40:00,591 | INFO | [PROGRESS] IVRAN: merged=8,000,000; insert_extracted=7,841,149; valid_in_frame=7,623,251; elapsed=11.5 min
+2026-12-01 23:40:08,849 | INFO | [PROGRESS] IVRAN: merged=8,100,000; insert_extracted=7,939,158; valid_in_frame=7,718,593; elapsed=11.7 min
+2026-12-01 23:40:19,130 | INFO | [PROGRESS] IVRAN: merged=8,200,000; insert_extracted=8,037,150; valid_in_frame=7,813,899; elapsed=11.8 min
+2026-12-01 23:40:27,353 | INFO | [PROGRESS] IVRAN: merged=8,300,000; insert_extracted=8,135,271; valid_in_frame=7,909,287; elapsed=12.0 min
+2026-12-01 23:40:36,172 | INFO | [PROGRESS] IVRAN: merged=8,400,000; insert_extracted=8,233,338; valid_in_frame=8,004,574; elapsed=12.1 min
+2026-12-01 23:40:44,996 | INFO | [PROGRESS] IVRAN: merged=8,500,000; insert_extracted=8,331,284; valid_in_frame=8,099,806; elapsed=12.3 min
+2026-12-01 23:40:53,226 | INFO | [PROGRESS] IVRAN: merged=8,600,000; insert_extracted=8,429,354; valid_in_frame=8,195,089; elapsed=12.4 min
+2026-12-01 23:41:02,002 | INFO | [PROGRESS] IVRAN: merged=8,700,000; insert_extracted=8,527,398; valid_in_frame=8,290,438; elapsed=12.6 min
+2026-12-01 23:41:10,249 | INFO | [PROGRESS] IVRAN: merged=8,800,000; insert_extracted=8,625,431; valid_in_frame=8,385,686; elapsed=12.7 min
+2026-12-01 23:41:19,056 | INFO | [PROGRESS] IVRAN: merged=8,900,000; insert_extracted=8,723,456; valid_in_frame=8,481,036; elapsed=12.8 min
+2026-12-01 23:41:27,348 | INFO | [PROGRESS] IVRAN: merged=9,000,000; insert_extracted=8,821,433; valid_in_frame=8,576,230; elapsed=13.0 min
+2026-12-01 23:41:36,188 | INFO | [PROGRESS] IVRAN: merged=9,100,000; insert_extracted=8,919,467; valid_in_frame=8,671,542; elapsed=13.1 min
+2026-12-01 23:41:45,010 | INFO | [PROGRESS] IVRAN: merged=9,200,000; insert_extracted=9,017,525; valid_in_frame=8,766,857; elapsed=13.3 min
+2026-12-01 23:41:53,310 | INFO | [PROGRESS] IVRAN: merged=9,300,000; insert_extracted=9,115,561; valid_in_frame=8,862,142; elapsed=13.4 min
+2026-12-01 23:42:02,141 | INFO | [PROGRESS] IVRAN: merged=9,400,000; insert_extracted=9,213,593; valid_in_frame=8,957,401; elapsed=13.6 min
+2026-12-01 23:42:19,263 | INFO | [PROGRESS] IVRAN: merged=9,600,000; insert_extracted=9,409,503; valid_in_frame=9,147,909; elapsed=13.8 min
+2026-12-01 23:42:27,563 | INFO | [PROGRESS] IVRAN: merged=9,700,000; insert_extracted=9,507,545; valid_in_frame=9,243,312; elapsed=14.0 min
+2026-12-01 23:42:36,418 | INFO | [PROGRESS] IVRAN: merged=9,800,000; insert_extracted=9,605,539; valid_in_frame=9,338,666; elapsed=14.1 min
+2026-12-01 23:42:45,209 | INFO | [PROGRESS] IVRAN: merged=9,900,000; insert_extracted=9,703,610; valid_in_frame=9,434,010; elapsed=14.3 min
+2026-12-01 23:42:53,511 | INFO | [PROGRESS] IVRAN: merged=10,000,000; insert_extracted=9,801,674; valid_in_frame=9,529,311; elapsed=14.4 min
+2026-12-01 23:43:02,404 | INFO | [PROGRESS] IVRAN: merged=10,100,000; insert_extracted=9,899,636; valid_in_frame=9,624,469; elapsed=14.6 min
+2026-12-01 23:43:10,723 | INFO | [PROGRESS] IVRAN: merged=10,200,000; insert_extracted=9,997,683; valid_in_frame=9,719,752; elapsed=14.7 min
+2026-12-01 23:43:21,340 | INFO | [PROGRESS] IVRAN: merged=10,300,000; insert_extracted=10,095,666; valid_in_frame=9,815,020; elapsed=14.9 min
+2026-12-01 23:43:30,164 | INFO | [PROGRESS] IVRAN: merged=10,400,000; insert_extracted=10,193,734; valid_in_frame=9,910,444; elapsed=15.0 min
+2026-12-01 23:43:38,445 | INFO | [PROGRESS] IVRAN: merged=10,500,000; insert_extracted=10,291,678; valid_in_frame=10,005,714; elapsed=15.2 min
+2026-12-01 23:43:47,234 | INFO | [PROGRESS] IVRAN: merged=10,600,000; insert_extracted=10,389,674; valid_in_frame=10,101,066; elapsed=15.3 min
+2026-12-01 23:43:55,518 | INFO | [PROGRESS] IVRAN: merged=10,700,000; insert_extracted=10,487,676; valid_in_frame=10,196,402; elapsed=15.4 min
+2026-12-01 23:44:04,349 | INFO | [PROGRESS] IVRAN: merged=10,800,000; insert_extracted=10,585,652; valid_in_frame=10,291,696; elapsed=15.6 min
+2026-12-01 23:44:12,571 | INFO | [PROGRESS] IVRAN: merged=10,900,000; insert_extracted=10,683,651; valid_in_frame=10,387,051; elapsed=15.7 min
+2026-12-01 23:44:21,359 | INFO | [PROGRESS] IVRAN: merged=11,000,000; insert_extracted=10,781,705; valid_in_frame=10,482,439; elapsed=15.9 min
+2026-12-01 23:44:30,113 | INFO | [PROGRESS] IVRAN: merged=11,100,000; insert_extracted=10,879,691; valid_in_frame=10,577,666; elapsed=16.0 min
+2026-12-01 23:44:38,358 | INFO | [PROGRESS] IVRAN: merged=11,200,000; insert_extracted=10,977,695; valid_in_frame=10,672,986; elapsed=16.2 min
+2026-12-01 23:44:47,117 | INFO | [PROGRESS] IVRAN: merged=11,300,000; insert_extracted=11,075,769; valid_in_frame=10,768,318; elapsed=16.3 min
+2026-12-01 23:44:55,354 | INFO | [PROGRESS] IVRAN: merged=11,400,000; insert_extracted=11,173,818; valid_in_frame=10,863,659; elapsed=16.4 min
+2026-12-01 23:45:04,087 | INFO | [PROGRESS] IVRAN: merged=11,500,000; insert_extracted=11,271,889; valid_in_frame=10,958,945; elapsed=16.6 min
+2026-12-01 23:45:12,331 | INFO | [PROGRESS] IVRAN: merged=11,600,000; insert_extracted=11,369,945; valid_in_frame=11,054,258; elapsed=16.7 min
+2026-12-01 23:45:21,129 | INFO | [PROGRESS] IVRAN: merged=11,700,000; insert_extracted=11,467,999; valid_in_frame=11,149,586; elapsed=16.9 min
+2026-12-01 23:45:29,974 | INFO | [PROGRESS] IVRAN: merged=11,800,000; insert_extracted=11,566,038; valid_in_frame=11,244,907; elapsed=17.0 min
+2026-12-01 23:45:38,307 | INFO | [PROGRESS] IVRAN: merged=11,900,000; insert_extracted=11,664,006; valid_in_frame=11,340,060; elapsed=17.2 min
+2026-12-01 23:45:47,102 | INFO | [PROGRESS] IVRAN: merged=12,000,000; insert_extracted=11,762,047; valid_in_frame=11,435,287; elapsed=17.3 min
+2026-12-01 23:45:56,374 | INFO | [PROGRESS] IVRAN: merged=12,100,000; insert_extracted=11,860,060; valid_in_frame=11,530,511; elapsed=17.5 min
+2026-12-01 23:46:05,160 | INFO | [PROGRESS] IVRAN: merged=12,200,000; insert_extracted=11,958,129; valid_in_frame=11,625,824; elapsed=17.6 min
+2026-12-01 23:46:13,422 | INFO | [PROGRESS] IVRAN: merged=12,300,000; insert_extracted=12,056,073; valid_in_frame=11,721,020; elapsed=17.7 min
+2026-12-01 23:46:22,177 | INFO | [PROGRESS] IVRAN: merged=12,400,000; insert_extracted=12,154,122; valid_in_frame=11,816,287; elapsed=17.9 min
+2026-12-01 23:46:30,968 | INFO | [PROGRESS] IVRAN: merged=12,500,000; insert_extracted=12,252,189; valid_in_frame=11,911,592; elapsed=18.0 min
+2026-12-01 23:46:39,270 | INFO | [PROGRESS] IVRAN: merged=12,600,000; insert_extracted=12,350,189; valid_in_frame=12,006,905; elapsed=18.2 min
+2026-12-01 23:46:48,152 | INFO | [PROGRESS] IVRAN: merged=12,700,000; insert_extracted=12,448,257; valid_in_frame=12,102,302; elapsed=18.3 min
+2026-12-01 23:46:56,428 | INFO | [PROGRESS] IVRAN: merged=12,800,000; insert_extracted=12,546,234; valid_in_frame=12,197,610; elapsed=18.5 min
+2026-12-01 23:47:07,528 | INFO | [PROGRESS] IVRAN: merged=12,900,000; insert_extracted=12,644,243; valid_in_frame=12,292,923; elapsed=18.6 min
+2026-12-01 23:47:24,673 | INFO | [PROGRESS] IVRAN: merged=13,100,000; insert_extracted=12,840,218; valid_in_frame=12,483,418; elapsed=18.9 min
+2026-12-01 23:47:33,464 | INFO | [PROGRESS] IVRAN: merged=13,200,000; insert_extracted=12,938,232; valid_in_frame=12,578,648; elapsed=19.1 min
+2026-12-01 23:47:41,975 | INFO | [PROGRESS] IVRAN: merged=13,300,000; insert_extracted=13,036,265; valid_in_frame=12,673,859; elapsed=19.2 min
+2026-12-01 23:47:50,963 | INFO | [PROGRESS] IVRAN: merged=13,400,000; insert_extracted=13,134,238; valid_in_frame=12,769,163; elapsed=19.4 min
+2026-12-01 23:48:00,143 | INFO | [PROGRESS] IVRAN: merged=13,500,000; insert_extracted=13,232,210; valid_in_frame=12,864,395; elapsed=19.5 min
+2026-12-01 23:48:08,818 | INFO | [PROGRESS] IVRAN: merged=13,600,000; insert_extracted=13,330,161; valid_in_frame=12,959,570; elapsed=19.7 min
+2026-12-01 23:48:17,283 | INFO | [PROGRESS] IVRAN: merged=13,700,000; insert_extracted=13,428,163; valid_in_frame=13,054,839; elapsed=19.8 min
+2026-12-01 23:48:25,720 | INFO | [PROGRESS] IVRAN: merged=13,800,000; insert_extracted=13,526,149; valid_in_frame=13,150,070; elapsed=20.0 min
+2026-12-01 23:48:34,185 | INFO | [PROGRESS] IVRAN: merged=13,900,000; insert_extracted=13,624,050; valid_in_frame=13,245,274; elapsed=20.1 min
+2026-12-01 23:48:42,415 | INFO | [PROGRESS] IVRAN: merged=14,000,000; insert_extracted=13,722,003; valid_in_frame=13,340,491; elapsed=20.2 min
+2026-12-01 23:48:45,042 | INFO | [DONE] IVRAN: merged reads=14,031,893
+2026-12-01 23:48:45,042 | INFO | [DONE] IVRAN: anchor extracted=13,753,233
+2026-12-01 23:48:45,042 | INFO | [DONE] IVRAN: in-frame valid inserts=13,370,813
+2026-12-01 23:48:45,042 | INFO | [DONE] IVRAN: unique translated peptides=13,017,676
+2026-12-01 23:50:31,452 | INFO | [SAVE] Writing IVRAN peptide counts: 13,017,676 rows -> /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/IVRAN/IVRAN_peptide_counts.csv.gz
+2026-12-01 23:53:06,810 | INFO | [SAVE] Completed IVRAN peptide counts: 176.3 MB
+2026-12-02 00:02:21,484 | INFO | [PLOT] Completed plots for IVRAN
+2026-12-02 00:02:21,488 | INFO | [SAVE] Writing IVRAN ambiguous peptide matches: 1 rows -> /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/IVRAN/IVRAN_ambiguous_matches.csv.gz
+2026-12-02 00:02:21,489 | INFO | [SAVE] Completed IVRAN ambiguous peptide matches: 0.0 MB
+2026-12-02 00:02:21,592 | INFO | [SAVE] Summary workbook: /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/IVRAN/IVRAN_analysis.xlsx
+2026-12-02 00:02:21,592 | INFO | [MAIN] Finished IVRAN (4/8)
+2026-12-02 00:02:24,120 | INFO | [MEMORY] Released per-sample objects after IVRAN
+2026-12-02 00:02:24,120 | INFO | [MAIN] Sample 5/8: VIII
+2026-12-02 00:02:24,120 | INFO | [PROCESS] No complete saved table set for VIII; processing FASTQ.
+2026-12-02 00:02:24,120 | INFO | ==============================================================================
+2026-12-02 00:02:24,120 | INFO | [SAMPLE] START VIII
+2026-12-02 00:02:24,120 | INFO | ==============================================================================
+2026-12-02 00:02:24,123 | INFO | [INPUT] R1=/home/h666/software/data/AAVmonomerdisplay_PSSMlib/fastq/VIII_R1.fastq.gz (1382.4 MB)
+2026-12-02 00:02:24,123 | INFO | [INPUT] R2=/home/h666/software/data/AAVmonomerdisplay_PSSMlib/fastq/VIII_R2.fastq.gz (1630.7 MB)
+2026-12-02 00:02:24,124 | INFO | [FASTP] Starting QC + PE merge for VIII
+2026-12-02 00:02:24,124 | INFO | [FASTP] /home/h666/anaconda3/bin/fastp -i /home/h666/software/data/AAVmonomerdisplay_PSSMlib/fastq/VIII_R1.fastq.gz -I /home/h666/software/data/AAVmonomerdisplay_PSSMlib/fastq/VIII_R2.fastq.gz -o /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/VIII/VIII.unmerged_R1.fastq.gz -O /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/VIII/VIII.unmerged_R2.fastq.gz --merge --merged_out /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/VIII/VIII.merged.fastq.gz --disable_adapter_trimming --qualified_quality_phred 20 --unqualified_percent_limit 20 --n_base_limit 0 --length_required 80 --thread 12 --json /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/VIII/VIII.fastp.json --html /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/VIII/VIII.fastp.html --verbose
+2026-12-02 00:02:38,774 | INFO | [FASTP] Completed VIII in 0.24 min
+2026-12-02 00:02:38,774 | INFO | [JSON] Reading fastp report: /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/VIII/VIII.fastp.json
+2026-12-02 00:02:38,776 | INFO | [JSON] Standard JSON parsing successful
+2026-12-02 00:02:38,776 | INFO | [JSON] QC summary loaded: raw_reads=21,440,120, filtered_reads=7,465,572
+2026-12-02 00:02:38,776 | INFO | [QC] raw reads total (R1+R2)=21,440,120
+2026-12-02 00:02:38,776 | INFO | [QC] after-filter reads total (R1+R2)=7,465,572
+2026-12-02 00:02:38,776 | INFO | [MERGE] Counting merged reads and extracting peptide inserts from /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/VIII/VIII.merged.fastq.gz
+2026-12-02 00:02:45,290 | INFO | [PROGRESS] VIII: merged=100,000; insert_extracted=95,310; valid_in_frame=93,043; elapsed=0.1 min
+2026-12-02 00:02:51,778 | INFO | [PROGRESS] VIII: merged=200,000; insert_extracted=190,583; valid_in_frame=186,056; elapsed=0.2 min
+2026-12-02 00:02:58,138 | INFO | [PROGRESS] VIII: merged=300,000; insert_extracted=285,755; valid_in_frame=278,956; elapsed=0.3 min
+2026-12-02 00:03:04,477 | INFO | [PROGRESS] VIII: merged=400,000; insert_extracted=380,993; valid_in_frame=371,964; elapsed=0.4 min
+2026-12-02 00:03:10,822 | INFO | [PROGRESS] VIII: merged=500,000; insert_extracted=476,080; valid_in_frame=464,832; elapsed=0.5 min
+2026-12-02 00:03:23,394 | INFO | [PROGRESS] VIII: merged=700,000; insert_extracted=666,596; valid_in_frame=650,969; elapsed=0.7 min
+2026-12-02 00:03:29,634 | INFO | [PROGRESS] VIII: merged=800,000; insert_extracted=761,847; valid_in_frame=743,932; elapsed=0.8 min
+2026-12-02 00:03:36,045 | INFO | [PROGRESS] VIII: merged=900,000; insert_extracted=857,093; valid_in_frame=836,926; elapsed=1.0 min
+2026-12-02 00:03:42,275 | INFO | [PROGRESS] VIII: merged=1,000,000; insert_extracted=952,267; valid_in_frame=929,911; elapsed=1.1 min
+2026-12-02 00:03:55,005 | INFO | [PROGRESS] VIII: merged=1,200,000; insert_extracted=1,142,640; valid_in_frame=1,115,791; elapsed=1.3 min
+2026-12-02 00:04:01,197 | INFO | [PROGRESS] VIII: merged=1,300,000; insert_extracted=1,237,876; valid_in_frame=1,208,726; elapsed=1.4 min
+2026-12-02 00:04:07,397 | INFO | [PROGRESS] VIII: merged=1,400,000; insert_extracted=1,333,151; valid_in_frame=1,301,724; elapsed=1.5 min
+2026-12-02 00:04:13,910 | INFO | [PROGRESS] VIII: merged=1,500,000; insert_extracted=1,428,381; valid_in_frame=1,394,649; elapsed=1.6 min
+2026-12-02 00:04:20,119 | INFO | [PROGRESS] VIII: merged=1,600,000; insert_extracted=1,523,650; valid_in_frame=1,487,713; elapsed=1.7 min
+2026-12-02 00:04:26,374 | INFO | [PROGRESS] VIII: merged=1,700,000; insert_extracted=1,618,909; valid_in_frame=1,580,770; elapsed=1.8 min
+2026-12-02 00:04:32,574 | INFO | [PROGRESS] VIII: merged=1,800,000; insert_extracted=1,714,038; valid_in_frame=1,673,663; elapsed=1.9 min
+2026-12-02 00:04:39,169 | INFO | [PROGRESS] VIII: merged=1,900,000; insert_extracted=1,809,225; valid_in_frame=1,766,624; elapsed=2.0 min
+2026-12-02 00:04:45,377 | INFO | [PROGRESS] VIII: merged=2,000,000; insert_extracted=1,904,420; valid_in_frame=1,859,525; elapsed=2.1 min
+2026-12-02 00:04:51,574 | INFO | [PROGRESS] VIII: merged=2,100,000; insert_extracted=1,999,627; valid_in_frame=1,952,479; elapsed=2.2 min
+2026-12-02 00:05:03,961 | INFO | [PROGRESS] VIII: merged=2,300,000; insert_extracted=2,190,090; valid_in_frame=2,138,540; elapsed=2.4 min
+2026-12-02 00:05:10,670 | INFO | [PROGRESS] VIII: merged=2,400,000; insert_extracted=2,285,117; valid_in_frame=2,231,333; elapsed=2.5 min
+2026-12-02 00:05:16,876 | INFO | [PROGRESS] VIII: merged=2,500,000; insert_extracted=2,380,280; valid_in_frame=2,324,247; elapsed=2.6 min
+2026-12-02 00:05:29,272 | INFO | [PROGRESS] VIII: merged=2,700,000; insert_extracted=2,570,535; valid_in_frame=2,509,962; elapsed=2.8 min
+2026-12-02 00:05:35,467 | INFO | [PROGRESS] VIII: merged=2,800,000; insert_extracted=2,665,711; valid_in_frame=2,602,931; elapsed=2.9 min
+2026-12-02 00:05:41,654 | INFO | [PROGRESS] VIII: merged=2,900,000; insert_extracted=2,760,948; valid_in_frame=2,695,929; elapsed=3.0 min
+2026-12-02 00:05:47,850 | INFO | [PROGRESS] VIII: merged=3,000,000; insert_extracted=2,856,165; valid_in_frame=2,788,903; elapsed=3.2 min
+2026-12-02 00:05:54,654 | INFO | [PROGRESS] VIII: merged=3,100,000; insert_extracted=2,951,438; valid_in_frame=2,881,982; elapsed=3.3 min
+2026-12-02 00:06:00,869 | INFO | [PROGRESS] VIII: merged=3,200,000; insert_extracted=3,046,574; valid_in_frame=2,974,844; elapsed=3.4 min
+2026-12-02 00:06:07,056 | INFO | [PROGRESS] VIII: merged=3,300,000; insert_extracted=3,141,878; valid_in_frame=3,067,899; elapsed=3.5 min
+2026-12-02 00:06:13,260 | INFO | [PROGRESS] VIII: merged=3,400,000; insert_extracted=3,237,090; valid_in_frame=3,160,927; elapsed=3.6 min
+2026-12-02 00:06:19,494 | INFO | [PROGRESS] VIII: merged=3,500,000; insert_extracted=3,332,269; valid_in_frame=3,253,860; elapsed=3.7 min
+2026-12-02 00:06:25,851 | INFO | [PROGRESS] VIII: merged=3,600,000; insert_extracted=3,427,520; valid_in_frame=3,346,867; elapsed=3.8 min
+2026-12-02 00:06:32,067 | INFO | [PROGRESS] VIII: merged=3,700,000; insert_extracted=3,522,612; valid_in_frame=3,439,755; elapsed=3.9 min
+2026-12-02 00:06:44,464 | INFO | [PROGRESS] VIII: merged=3,900,000; insert_extracted=3,713,175; valid_in_frame=3,625,829; elapsed=4.1 min
+2026-12-02 00:06:51,413 | INFO | [PROGRESS] VIII: merged=4,000,000; insert_extracted=3,808,389; valid_in_frame=3,718,824; elapsed=4.2 min
+2026-12-02 00:06:57,625 | INFO | [PROGRESS] VIII: merged=4,100,000; insert_extracted=3,903,520; valid_in_frame=3,811,756; elapsed=4.3 min
+2026-12-02 00:07:03,815 | INFO | [PROGRESS] VIII: merged=4,200,000; insert_extracted=3,998,705; valid_in_frame=3,904,717; elapsed=4.4 min
+2026-12-02 00:07:10,048 | INFO | [PROGRESS] VIII: merged=4,300,000; insert_extracted=4,093,973; valid_in_frame=3,997,906; elapsed=4.5 min
+2026-12-02 00:07:16,278 | INFO | [PROGRESS] VIII: merged=4,400,000; insert_extracted=4,189,261; valid_in_frame=4,091,078; elapsed=4.6 min
+2026-12-02 00:07:22,473 | INFO | [PROGRESS] VIII: merged=4,500,000; insert_extracted=4,284,545; valid_in_frame=4,184,119; elapsed=4.7 min
+2026-12-02 00:07:28,678 | INFO | [PROGRESS] VIII: merged=4,600,000; insert_extracted=4,379,794; valid_in_frame=4,277,152; elapsed=4.8 min
+2026-12-02 00:07:34,902 | INFO | [PROGRESS] VIII: merged=4,700,000; insert_extracted=4,474,947; valid_in_frame=4,370,018; elapsed=4.9 min
+2026-12-02 00:07:41,127 | INFO | [PROGRESS] VIII: merged=4,800,000; insert_extracted=4,570,096; valid_in_frame=4,462,916; elapsed=5.0 min
+2026-12-02 00:07:47,347 | INFO | [PROGRESS] VIII: merged=4,900,000; insert_extracted=4,665,286; valid_in_frame=4,555,956; elapsed=5.1 min
+2026-12-02 00:07:53,543 | INFO | [PROGRESS] VIII: merged=5,000,000; insert_extracted=4,760,590; valid_in_frame=4,649,016; elapsed=5.2 min
+2026-12-02 00:07:59,760 | INFO | [PROGRESS] VIII: merged=5,100,000; insert_extracted=4,855,682; valid_in_frame=4,741,927; elapsed=5.3 min
+2026-12-02 00:08:06,939 | INFO | [PROGRESS] VIII: merged=5,200,000; insert_extracted=4,950,802; valid_in_frame=4,834,830; elapsed=5.5 min
+2026-12-02 00:08:13,117 | INFO | [PROGRESS] VIII: merged=5,300,000; insert_extracted=5,046,069; valid_in_frame=4,927,837; elapsed=5.6 min
+2026-12-02 00:08:19,299 | INFO | [PROGRESS] VIII: merged=5,400,000; insert_extracted=5,141,329; valid_in_frame=5,020,851; elapsed=5.7 min
+2026-12-02 00:08:25,479 | INFO | [PROGRESS] VIII: merged=5,500,000; insert_extracted=5,236,654; valid_in_frame=5,113,861; elapsed=5.8 min
+2026-12-02 00:08:31,669 | INFO | [PROGRESS] VIII: merged=5,600,000; insert_extracted=5,331,823; valid_in_frame=5,206,825; elapsed=5.9 min
+2026-12-02 00:08:37,903 | INFO | [PROGRESS] VIII: merged=5,700,000; insert_extracted=5,426,917; valid_in_frame=5,299,686; elapsed=6.0 min
+2026-12-02 00:08:44,104 | INFO | [PROGRESS] VIII: merged=5,800,000; insert_extracted=5,522,070; valid_in_frame=5,392,696; elapsed=6.1 min
+2026-12-02 00:08:50,305 | INFO | [PROGRESS] VIII: merged=5,900,000; insert_extracted=5,617,287; valid_in_frame=5,485,617; elapsed=6.2 min
+2026-12-02 00:08:56,511 | INFO | [PROGRESS] VIII: merged=6,000,000; insert_extracted=5,712,375; valid_in_frame=5,578,532; elapsed=6.3 min
+2026-12-02 00:09:02,724 | INFO | [PROGRESS] VIII: merged=6,100,000; insert_extracted=5,807,550; valid_in_frame=5,671,418; elapsed=6.4 min
+2026-12-02 00:09:08,750 | INFO | [PROGRESS] VIII: merged=6,200,000; insert_extracted=5,903,190; valid_in_frame=5,765,298; elapsed=6.5 min
+2026-12-02 00:09:14,658 | INFO | [PROGRESS] VIII: merged=6,300,000; insert_extracted=5,999,093; valid_in_frame=5,859,787; elapsed=6.6 min
+2026-12-02 00:09:20,564 | INFO | [PROGRESS] VIII: merged=6,400,000; insert_extracted=6,095,013; valid_in_frame=5,954,236; elapsed=6.7 min
+2026-12-02 00:09:26,471 | INFO | [PROGRESS] VIII: merged=6,500,000; insert_extracted=6,190,951; valid_in_frame=6,048,800; elapsed=6.8 min
+2026-12-02 00:09:32,375 | INFO | [PROGRESS] VIII: merged=6,600,000; insert_extracted=6,286,904; valid_in_frame=6,143,419; elapsed=6.9 min
+2026-12-02 00:09:38,286 | INFO | [PROGRESS] VIII: merged=6,700,000; insert_extracted=6,382,871; valid_in_frame=6,237,973; elapsed=7.0 min
+2026-12-02 00:09:45,419 | INFO | [PROGRESS] VIII: merged=6,800,000; insert_extracted=6,478,817; valid_in_frame=6,332,556; elapsed=7.1 min
+2026-12-02 00:09:51,336 | INFO | [PROGRESS] VIII: merged=6,900,000; insert_extracted=6,574,715; valid_in_frame=6,427,062; elapsed=7.2 min
+2026-12-02 00:09:57,269 | INFO | [PROGRESS] VIII: merged=7,000,000; insert_extracted=6,670,596; valid_in_frame=6,521,576; elapsed=7.3 min
+2026-12-02 00:10:03,183 | INFO | [PROGRESS] VIII: merged=7,100,000; insert_extracted=6,766,682; valid_in_frame=6,616,267; elapsed=7.4 min
+2026-12-02 00:10:09,115 | INFO | [PROGRESS] VIII: merged=7,200,000; insert_extracted=6,862,652; valid_in_frame=6,710,857; elapsed=7.5 min
+2026-12-02 00:10:15,060 | INFO | [PROGRESS] VIII: merged=7,300,000; insert_extracted=6,958,584; valid_in_frame=6,805,508; elapsed=7.6 min
+2026-12-02 00:10:20,989 | INFO | [PROGRESS] VIII: merged=7,400,000; insert_extracted=7,054,422; valid_in_frame=6,899,957; elapsed=7.7 min
+2026-12-02 00:10:24,873 | INFO | [DONE] VIII: merged reads=7,465,572
+2026-12-02 00:10:24,873 | INFO | [DONE] VIII: anchor extracted=7,117,348
+2026-12-02 00:10:24,873 | INFO | [DONE] VIII: in-frame valid inserts=6,961,935
+2026-12-02 00:10:24,873 | INFO | [DONE] VIII: unique translated peptides=5,243,408
+2026-12-02 00:11:01,801 | INFO | [SAVE] Writing VIII peptide counts: 5,243,408 rows -> /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/VIII/VIII_peptide_counts.csv.gz
+2026-12-02 00:11:35,744 | INFO | [SAVE] Completed VIII peptide counts: 40.2 MB
+2026-12-02 00:15:04,211 | INFO | [PLOT] Completed plots for VIII
+2026-12-02 00:15:04,213 | INFO | [SAVE] Writing VIII ambiguous peptide matches: 1 rows -> /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/VIII/VIII_ambiguous_matches.csv.gz
+2026-12-02 00:15:04,214 | INFO | [SAVE] Completed VIII ambiguous peptide matches: 0.0 MB
+2026-12-02 00:15:04,321 | INFO | [SAVE] Summary workbook: /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/VIII/VIII_analysis.xlsx
+2026-12-02 00:15:04,321 | INFO | [MAIN] Finished VIII (5/8)
+2026-12-02 00:15:05,278 | INFO | [MEMORY] Released per-sample objects after VIII
+2026-12-02 00:15:05,278 | INFO | [MAIN] Sample 6/8: VIIIL
+2026-12-02 00:15:05,278 | INFO | [PROCESS] No complete saved table set for VIIIL; processing FASTQ.
+2026-12-02 00:15:05,278 | INFO | ==============================================================================
+2026-12-02 00:15:05,278 | INFO | [SAMPLE] START VIIIL
+2026-12-02 00:15:05,278 | INFO | ==============================================================================
+2026-12-02 00:15:05,278 | INFO | [INPUT] R1=/home/h666/software/data/AAVmonomerdisplay_PSSMlib/fastq/VIIIL_R1.fastq.gz (1293.1 MB)
+2026-12-02 00:15:05,278 | INFO | [INPUT] R2=/home/h666/software/data/AAVmonomerdisplay_PSSMlib/fastq/VIIIL_R2.fastq.gz (1501.8 MB)
+2026-12-02 00:15:05,278 | INFO | [FASTP] Starting QC + PE merge for VIIIL
+2026-12-02 00:15:05,278 | INFO | [FASTP] /home/h666/anaconda3/bin/fastp -i /home/h666/software/data/AAVmonomerdisplay_PSSMlib/fastq/VIIIL_R1.fastq.gz -I /home/h666/software/data/AAVmonomerdisplay_PSSMlib/fastq/VIIIL_R2.fastq.gz -o /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/VIIIL/VIIIL.unmerged_R1.fastq.gz -O /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/VIIIL/VIIIL.unmerged_R2.fastq.gz --merge --merged_out /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/VIIIL/VIIIL.merged.fastq.gz --disable_adapter_trimming --qualified_quality_phred 20 --unqualified_percent_limit 20 --n_base_limit 0 --length_required 80 --thread 12 --json /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/VIIIL/VIIIL.fastp.json --html /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/VIIIL/VIIIL.fastp.html --verbose
+2026-12-02 00:15:26,897 | INFO | [FASTP] Completed VIIIL in 0.36 min
+2026-12-02 00:15:26,897 | INFO | [JSON] Reading fastp report: /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/VIIIL/VIIIL.fastp.json
+2026-12-02 00:15:26,898 | INFO | [JSON] Standard JSON parsing successful
+2026-12-02 00:15:26,898 | INFO | [JSON] QC summary loaded: raw_reads=33,086,016, filtered_reads=13,079,931
+2026-12-02 00:15:26,899 | INFO | [QC] raw reads total (R1+R2)=33,086,016
+2026-12-02 00:15:26,899 | INFO | [QC] after-filter reads total (R1+R2)=13,079,931
+2026-12-02 00:15:26,899 | INFO | [MERGE] Counting merged reads and extracting peptide inserts from /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/VIIIL/VIIIL.merged.fastq.gz
+2026-12-02 00:15:32,949 | INFO | [PROGRESS] VIIIL: merged=100,000; insert_extracted=97,377; valid_in_frame=95,175; elapsed=0.1 min
+2026-12-02 00:15:38,964 | INFO | [PROGRESS] VIIIL: merged=200,000; insert_extracted=194,755; valid_in_frame=190,323; elapsed=0.2 min
+2026-12-02 00:15:45,132 | INFO | [PROGRESS] VIIIL: merged=300,000; insert_extracted=292,047; valid_in_frame=285,525; elapsed=0.3 min
+2026-12-02 00:15:51,218 | INFO | [PROGRESS] VIIIL: merged=400,000; insert_extracted=389,364; valid_in_frame=380,591; elapsed=0.4 min
+2026-12-02 00:15:57,342 | INFO | [PROGRESS] VIIIL: merged=500,000; insert_extracted=486,733; valid_in_frame=475,839; elapsed=0.5 min
+2026-12-02 00:16:03,331 | INFO | [PROGRESS] VIIIL: merged=600,000; insert_extracted=584,054; valid_in_frame=571,044; elapsed=0.6 min
+2026-12-02 00:16:09,485 | INFO | [PROGRESS] VIIIL: merged=700,000; insert_extracted=681,407; valid_in_frame=666,203; elapsed=0.7 min
+2026-12-02 00:16:15,481 | INFO | [PROGRESS] VIIIL: merged=800,000; insert_extracted=778,811; valid_in_frame=761,441; elapsed=0.8 min
+2026-12-02 00:16:21,724 | INFO | [PROGRESS] VIIIL: merged=900,000; insert_extracted=876,098; valid_in_frame=856,499; elapsed=0.9 min
+2026-12-02 00:16:27,737 | INFO | [PROGRESS] VIIIL: merged=1,000,000; insert_extracted=973,367; valid_in_frame=951,572; elapsed=1.0 min
+2026-12-02 00:16:33,752 | INFO | [PROGRESS] VIIIL: merged=1,100,000; insert_extracted=1,070,768; valid_in_frame=1,046,779; elapsed=1.1 min
+2026-12-02 00:16:40,043 | INFO | [PROGRESS] VIIIL: merged=1,200,000; insert_extracted=1,168,121; valid_in_frame=1,141,966; elapsed=1.2 min
+2026-12-02 00:16:46,035 | INFO | [PROGRESS] VIIIL: merged=1,300,000; insert_extracted=1,265,433; valid_in_frame=1,237,101; elapsed=1.3 min
+2026-12-02 00:16:52,024 | INFO | [PROGRESS] VIIIL: merged=1,400,000; insert_extracted=1,362,804; valid_in_frame=1,332,282; elapsed=1.4 min
+2026-12-02 00:16:58,367 | INFO | [PROGRESS] VIIIL: merged=1,500,000; insert_extracted=1,460,068; valid_in_frame=1,427,352; elapsed=1.5 min
+2026-12-02 00:17:04,349 | INFO | [PROGRESS] VIIIL: merged=1,600,000; insert_extracted=1,557,492; valid_in_frame=1,522,639; elapsed=1.6 min
+2026-12-02 00:17:10,344 | INFO | [PROGRESS] VIIIL: merged=1,700,000; insert_extracted=1,654,797; valid_in_frame=1,617,705; elapsed=1.7 min
+2026-12-02 00:17:16,375 | INFO | [PROGRESS] VIIIL: merged=1,800,000; insert_extracted=1,752,192; valid_in_frame=1,712,919; elapsed=1.8 min
+2026-12-02 00:17:22,771 | INFO | [PROGRESS] VIIIL: merged=1,900,000; insert_extracted=1,849,498; valid_in_frame=1,808,043; elapsed=1.9 min
+2026-12-02 00:17:28,732 | INFO | [PROGRESS] VIIIL: merged=2,000,000; insert_extracted=1,946,806; valid_in_frame=1,903,144; elapsed=2.0 min
+2026-12-02 00:17:34,704 | INFO | [PROGRESS] VIIIL: merged=2,100,000; insert_extracted=2,044,134; valid_in_frame=1,998,300; elapsed=2.1 min
+2026-12-02 00:17:46,630 | INFO | [PROGRESS] VIIIL: merged=2,300,000; insert_extracted=2,238,812; valid_in_frame=2,188,643; elapsed=2.3 min
+2026-12-02 00:17:52,593 | INFO | [PROGRESS] VIIIL: merged=2,400,000; insert_extracted=2,336,217; valid_in_frame=2,283,867; elapsed=2.4 min
+2026-12-02 00:17:59,085 | INFO | [PROGRESS] VIIIL: merged=2,500,000; insert_extracted=2,433,524; valid_in_frame=2,378,959; elapsed=2.5 min
+2026-12-02 00:18:05,063 | INFO | [PROGRESS] VIIIL: merged=2,600,000; insert_extracted=2,530,818; valid_in_frame=2,474,041; elapsed=2.6 min
+2026-12-02 00:18:17,039 | INFO | [PROGRESS] VIIIL: merged=2,800,000; insert_extracted=2,725,359; valid_in_frame=2,664,112; elapsed=2.8 min
+2026-12-02 00:18:23,031 | INFO | [PROGRESS] VIIIL: merged=2,900,000; insert_extracted=2,822,640; valid_in_frame=2,759,180; elapsed=2.9 min
+2026-12-02 00:18:29,009 | INFO | [PROGRESS] VIIIL: merged=3,000,000; insert_extracted=2,919,923; valid_in_frame=2,854,254; elapsed=3.0 min
+2026-12-02 00:18:34,970 | INFO | [PROGRESS] VIIIL: merged=3,100,000; insert_extracted=3,017,351; valid_in_frame=2,949,481; elapsed=3.1 min
+2026-12-02 00:18:40,975 | INFO | [PROGRESS] VIIIL: merged=3,200,000; insert_extracted=3,114,667; valid_in_frame=3,044,602; elapsed=3.2 min
+2026-12-02 00:18:46,946 | INFO | [PROGRESS] VIIIL: merged=3,300,000; insert_extracted=3,212,028; valid_in_frame=3,139,705; elapsed=3.3 min
+2026-12-02 00:18:53,567 | INFO | [PROGRESS] VIIIL: merged=3,400,000; insert_extracted=3,309,316; valid_in_frame=3,234,800; elapsed=3.4 min
+2026-12-02 00:18:59,545 | INFO | [PROGRESS] VIIIL: merged=3,500,000; insert_extracted=3,406,657; valid_in_frame=3,329,975; elapsed=3.5 min
+2026-12-02 00:19:11,517 | INFO | [PROGRESS] VIIIL: merged=3,700,000; insert_extracted=3,601,333; valid_in_frame=3,520,288; elapsed=3.7 min
+2026-12-02 00:19:17,498 | INFO | [PROGRESS] VIIIL: merged=3,800,000; insert_extracted=3,698,622; valid_in_frame=3,615,379; elapsed=3.8 min
+2026-12-02 00:19:29,625 | INFO | [PROGRESS] VIIIL: merged=4,000,000; insert_extracted=3,893,268; valid_in_frame=3,805,639; elapsed=4.0 min
+2026-12-02 00:19:35,599 | INFO | [PROGRESS] VIIIL: merged=4,100,000; insert_extracted=3,990,590; valid_in_frame=3,900,780; elapsed=4.1 min
+2026-12-02 00:19:41,567 | INFO | [PROGRESS] VIIIL: merged=4,200,000; insert_extracted=4,087,949; valid_in_frame=3,995,927; elapsed=4.2 min
+2026-12-02 00:19:47,546 | INFO | [PROGRESS] VIIIL: merged=4,300,000; insert_extracted=4,185,281; valid_in_frame=4,091,094; elapsed=4.3 min
+2026-12-02 00:19:53,558 | INFO | [PROGRESS] VIIIL: merged=4,400,000; insert_extracted=4,282,584; valid_in_frame=4,186,202; elapsed=4.4 min
+2026-12-02 00:20:00,327 | INFO | [PROGRESS] VIIIL: merged=4,500,000; insert_extracted=4,379,895; valid_in_frame=4,281,269; elapsed=4.6 min
+2026-12-02 00:20:06,297 | INFO | [PROGRESS] VIIIL: merged=4,600,000; insert_extracted=4,477,252; valid_in_frame=4,376,535; elapsed=4.7 min
+2026-12-02 00:20:12,282 | INFO | [PROGRESS] VIIIL: merged=4,700,000; insert_extracted=4,574,476; valid_in_frame=4,471,635; elapsed=4.8 min
+2026-12-02 00:20:18,217 | INFO | [PROGRESS] VIIIL: merged=4,800,000; insert_extracted=4,671,804; valid_in_frame=4,566,860; elapsed=4.9 min
+2026-12-02 00:20:24,147 | INFO | [PROGRESS] VIIIL: merged=4,900,000; insert_extracted=4,769,116; valid_in_frame=4,661,963; elapsed=5.0 min
+2026-12-02 00:20:30,086 | INFO | [PROGRESS] VIIIL: merged=5,000,000; insert_extracted=4,866,448; valid_in_frame=4,757,068; elapsed=5.1 min
+2026-12-02 00:20:36,016 | INFO | [PROGRESS] VIIIL: merged=5,100,000; insert_extracted=4,963,724; valid_in_frame=4,851,992; elapsed=5.2 min
+2026-12-02 00:20:47,909 | INFO | [PROGRESS] VIIIL: merged=5,300,000; insert_extracted=5,158,333; valid_in_frame=5,042,232; elapsed=5.4 min
+2026-12-02 00:20:53,829 | INFO | [PROGRESS] VIIIL: merged=5,400,000; insert_extracted=5,255,696; valid_in_frame=5,137,438; elapsed=5.4 min
+2026-12-02 00:20:59,760 | INFO | [PROGRESS] VIIIL: merged=5,500,000; insert_extracted=5,353,001; valid_in_frame=5,232,606; elapsed=5.5 min
+2026-12-02 00:21:05,701 | INFO | [PROGRESS] VIIIL: merged=5,600,000; insert_extracted=5,450,294; valid_in_frame=5,327,690; elapsed=5.6 min
+2026-12-02 00:21:11,634 | INFO | [PROGRESS] VIIIL: merged=5,700,000; insert_extracted=5,547,592; valid_in_frame=5,422,828; elapsed=5.7 min
+2026-12-02 00:21:17,575 | INFO | [PROGRESS] VIIIL: merged=5,800,000; insert_extracted=5,644,878; valid_in_frame=5,517,895; elapsed=5.8 min
+2026-12-02 00:21:23,501 | INFO | [PROGRESS] VIIIL: merged=5,900,000; insert_extracted=5,742,262; valid_in_frame=5,613,030; elapsed=5.9 min
+2026-12-02 00:21:29,448 | INFO | [PROGRESS] VIIIL: merged=6,000,000; insert_extracted=5,839,546; valid_in_frame=5,708,129; elapsed=6.0 min
+2026-12-02 00:21:35,392 | INFO | [PROGRESS] VIIIL: merged=6,100,000; insert_extracted=5,936,860; valid_in_frame=5,803,238; elapsed=6.1 min
+2026-12-02 00:21:41,364 | INFO | [PROGRESS] VIIIL: merged=6,200,000; insert_extracted=6,034,184; valid_in_frame=5,898,418; elapsed=6.2 min
+2026-12-02 00:21:48,294 | INFO | [PROGRESS] VIIIL: merged=6,300,000; insert_extracted=6,131,493; valid_in_frame=5,993,491; elapsed=6.4 min
+2026-12-02 00:21:54,227 | INFO | [PROGRESS] VIIIL: merged=6,400,000; insert_extracted=6,228,851; valid_in_frame=6,088,658; elapsed=6.5 min
+2026-12-02 00:22:06,108 | INFO | [PROGRESS] VIIIL: merged=6,600,000; insert_extracted=6,423,401; valid_in_frame=6,278,877; elapsed=6.7 min
+2026-12-02 00:22:12,034 | INFO | [PROGRESS] VIIIL: merged=6,700,000; insert_extracted=6,520,804; valid_in_frame=6,374,149; elapsed=6.8 min
+2026-12-02 00:22:17,962 | INFO | [PROGRESS] VIIIL: merged=6,800,000; insert_extracted=6,618,157; valid_in_frame=6,469,329; elapsed=6.9 min
+2026-12-02 00:22:23,907 | INFO | [PROGRESS] VIIIL: merged=6,900,000; insert_extracted=6,715,430; valid_in_frame=6,564,373; elapsed=7.0 min
+2026-12-02 00:22:29,851 | INFO | [PROGRESS] VIIIL: merged=7,000,000; insert_extracted=6,812,754; valid_in_frame=6,659,474; elapsed=7.0 min
+2026-12-02 00:22:35,815 | INFO | [PROGRESS] VIIIL: merged=7,100,000; insert_extracted=6,910,013; valid_in_frame=6,754,496; elapsed=7.1 min
+2026-12-02 00:22:41,818 | INFO | [PROGRESS] VIIIL: merged=7,200,000; insert_extracted=7,007,233; valid_in_frame=6,849,445; elapsed=7.2 min
+2026-12-02 00:22:53,793 | INFO | [PROGRESS] VIIIL: merged=7,400,000; insert_extracted=7,201,796; valid_in_frame=7,039,524; elapsed=7.4 min
+2026-12-02 00:22:59,740 | INFO | [PROGRESS] VIIIL: merged=7,500,000; insert_extracted=7,299,116; valid_in_frame=7,134,629; elapsed=7.5 min
+2026-12-02 00:23:05,686 | INFO | [PROGRESS] VIIIL: merged=7,600,000; insert_extracted=7,396,433; valid_in_frame=7,229,633; elapsed=7.6 min
+2026-12-02 00:23:11,642 | INFO | [PROGRESS] VIIIL: merged=7,700,000; insert_extracted=7,493,767; valid_in_frame=7,324,736; elapsed=7.7 min
+2026-12-02 00:23:17,598 | INFO | [PROGRESS] VIIIL: merged=7,800,000; insert_extracted=7,590,999; valid_in_frame=7,419,736; elapsed=7.8 min
+2026-12-02 00:23:23,588 | INFO | [PROGRESS] VIIIL: merged=7,900,000; insert_extracted=7,688,271; valid_in_frame=7,514,801; elapsed=7.9 min
+2026-12-02 00:23:29,581 | INFO | [PROGRESS] VIIIL: merged=8,000,000; insert_extracted=7,785,537; valid_in_frame=7,609,887; elapsed=8.0 min
+2026-12-02 00:23:35,570 | INFO | [PROGRESS] VIIIL: merged=8,100,000; insert_extracted=7,882,729; valid_in_frame=7,704,840; elapsed=8.1 min
+2026-12-02 00:23:41,532 | INFO | [PROGRESS] VIIIL: merged=8,200,000; insert_extracted=7,980,089; valid_in_frame=7,799,992; elapsed=8.2 min
+2026-12-02 00:23:47,506 | INFO | [PROGRESS] VIIIL: merged=8,300,000; insert_extracted=8,077,398; valid_in_frame=7,895,103; elapsed=8.3 min
+2026-12-02 00:23:53,470 | INFO | [PROGRESS] VIIIL: merged=8,400,000; insert_extracted=8,174,703; valid_in_frame=7,990,236; elapsed=8.4 min
+2026-12-02 00:23:59,440 | INFO | [PROGRESS] VIIIL: merged=8,500,000; insert_extracted=8,272,003; valid_in_frame=8,085,395; elapsed=8.5 min
+2026-12-02 00:24:05,409 | INFO | [PROGRESS] VIIIL: merged=8,600,000; insert_extracted=8,369,303; valid_in_frame=8,180,542; elapsed=8.6 min
+2026-12-02 00:24:11,380 | INFO | [PROGRESS] VIIIL: merged=8,700,000; insert_extracted=8,466,608; valid_in_frame=8,275,711; elapsed=8.7 min
+2026-12-02 00:24:17,375 | INFO | [PROGRESS] VIIIL: merged=8,800,000; insert_extracted=8,563,959; valid_in_frame=8,370,879; elapsed=8.8 min
+2026-12-02 00:24:24,637 | INFO | [PROGRESS] VIIIL: merged=8,900,000; insert_extracted=8,661,242; valid_in_frame=8,466,008; elapsed=9.0 min
+2026-12-02 00:24:30,648 | INFO | [PROGRESS] VIIIL: merged=9,000,000; insert_extracted=8,758,507; valid_in_frame=8,561,122; elapsed=9.1 min
+2026-12-02 00:24:36,657 | INFO | [PROGRESS] VIIIL: merged=9,100,000; insert_extracted=8,855,840; valid_in_frame=8,656,284; elapsed=9.2 min
+2026-12-02 00:24:42,678 | INFO | [PROGRESS] VIIIL: merged=9,200,000; insert_extracted=8,953,162; valid_in_frame=8,751,397; elapsed=9.3 min
+2026-12-02 00:24:48,706 | INFO | [PROGRESS] VIIIL: merged=9,300,000; insert_extracted=9,050,398; valid_in_frame=8,846,439; elapsed=9.4 min
+2026-12-02 00:24:54,654 | INFO | [PROGRESS] VIIIL: merged=9,400,000; insert_extracted=9,147,687; valid_in_frame=8,941,505; elapsed=9.5 min
+2026-12-02 00:25:00,585 | INFO | [PROGRESS] VIIIL: merged=9,500,000; insert_extracted=9,245,135; valid_in_frame=9,036,739; elapsed=9.6 min
+2026-12-02 00:25:06,513 | INFO | [PROGRESS] VIIIL: merged=9,600,000; insert_extracted=9,342,508; valid_in_frame=9,131,968; elapsed=9.7 min
+2026-12-02 00:25:12,477 | INFO | [PROGRESS] VIIIL: merged=9,700,000; insert_extracted=9,439,860; valid_in_frame=9,227,204; elapsed=9.8 min
+2026-12-02 00:25:18,403 | INFO | [PROGRESS] VIIIL: merged=9,800,000; insert_extracted=9,537,243; valid_in_frame=9,322,337; elapsed=9.9 min
+2026-12-02 00:25:24,367 | INFO | [PROGRESS] VIIIL: merged=9,900,000; insert_extracted=9,634,567; valid_in_frame=9,417,439; elapsed=10.0 min
+2026-12-02 00:25:30,298 | INFO | [PROGRESS] VIIIL: merged=10,000,000; insert_extracted=9,731,883; valid_in_frame=9,512,602; elapsed=10.1 min
+2026-12-02 00:25:36,239 | INFO | [PROGRESS] VIIIL: merged=10,100,000; insert_extracted=9,829,217; valid_in_frame=9,607,821; elapsed=10.2 min
+2026-12-02 00:25:48,316 | INFO | [PROGRESS] VIIIL: merged=10,300,000; insert_extracted=10,023,875; valid_in_frame=9,798,177; elapsed=10.4 min
+2026-12-02 00:25:54,421 | INFO | [PROGRESS] VIIIL: merged=10,400,000; insert_extracted=10,121,205; valid_in_frame=9,893,380; elapsed=10.5 min
+2026-12-02 00:26:00,592 | INFO | [PROGRESS] VIIIL: merged=10,500,000; insert_extracted=10,218,555; valid_in_frame=9,988,514; elapsed=10.6 min
+2026-12-02 00:26:06,710 | INFO | [PROGRESS] VIIIL: merged=10,600,000; insert_extracted=10,315,884; valid_in_frame=10,083,606; elapsed=10.7 min
+2026-12-02 00:26:12,649 | INFO | [PROGRESS] VIIIL: merged=10,700,000; insert_extracted=10,413,236; valid_in_frame=10,178,828; elapsed=10.8 min
+2026-12-02 00:26:18,653 | INFO | [PROGRESS] VIIIL: merged=10,800,000; insert_extracted=10,510,537; valid_in_frame=10,273,885; elapsed=10.9 min
+2026-12-02 00:26:24,577 | INFO | [PROGRESS] VIIIL: merged=10,900,000; insert_extracted=10,607,934; valid_in_frame=10,369,059; elapsed=11.0 min
+2026-12-02 00:26:30,484 | INFO | [PROGRESS] VIIIL: merged=11,000,000; insert_extracted=10,705,358; valid_in_frame=10,464,271; elapsed=11.1 min
+2026-12-02 00:26:36,410 | INFO | [PROGRESS] VIIIL: merged=11,100,000; insert_extracted=10,802,796; valid_in_frame=10,559,504; elapsed=11.2 min
+2026-12-02 00:26:48,279 | INFO | [PROGRESS] VIIIL: merged=11,300,000; insert_extracted=10,997,561; valid_in_frame=10,749,911; elapsed=11.4 min
+2026-12-02 00:26:54,205 | INFO | [PROGRESS] VIIIL: merged=11,400,000; insert_extracted=11,094,912; valid_in_frame=10,845,146; elapsed=11.5 min
+2026-12-02 00:27:00,557 | INFO | [PROGRESS] VIIIL: merged=11,500,000; insert_extracted=11,192,136; valid_in_frame=10,940,125; elapsed=11.6 min
+2026-12-02 00:27:06,484 | INFO | [PROGRESS] VIIIL: merged=11,600,000; insert_extracted=11,289,138; valid_in_frame=11,035,152; elapsed=11.7 min
+2026-12-02 00:27:12,353 | INFO | [PROGRESS] VIIIL: merged=11,700,000; insert_extracted=11,385,452; valid_in_frame=11,130,142; elapsed=11.8 min
+2026-12-02 00:27:18,224 | INFO | [PROGRESS] VIIIL: merged=11,800,000; insert_extracted=11,481,623; valid_in_frame=11,224,941; elapsed=11.9 min
+2026-12-02 00:27:24,080 | INFO | [PROGRESS] VIIIL: merged=11,900,000; insert_extracted=11,577,942; valid_in_frame=11,319,946; elapsed=12.0 min
+2026-12-02 00:27:29,955 | INFO | [PROGRESS] VIIIL: merged=12,000,000; insert_extracted=11,674,291; valid_in_frame=11,414,995; elapsed=12.1 min
+2026-12-02 00:27:35,850 | INFO | [PROGRESS] VIIIL: merged=12,100,000; insert_extracted=11,770,633; valid_in_frame=11,509,974; elapsed=12.1 min
+2026-12-02 00:27:41,762 | INFO | [PROGRESS] VIIIL: merged=12,200,000; insert_extracted=11,866,973; valid_in_frame=11,605,021; elapsed=12.2 min
+2026-12-02 00:27:47,646 | INFO | [PROGRESS] VIIIL: merged=12,300,000; insert_extracted=11,963,279; valid_in_frame=11,699,942; elapsed=12.3 min
+2026-12-02 00:27:53,503 | INFO | [PROGRESS] VIIIL: merged=12,400,000; insert_extracted=12,059,552; valid_in_frame=11,794,804; elapsed=12.4 min
+2026-12-02 00:27:59,361 | INFO | [PROGRESS] VIIIL: merged=12,500,000; insert_extracted=12,155,786; valid_in_frame=11,889,691; elapsed=12.5 min
+2026-12-02 00:28:05,227 | INFO | [PROGRESS] VIIIL: merged=12,600,000; insert_extracted=12,251,980; valid_in_frame=11,984,633; elapsed=12.6 min
+2026-12-02 00:28:11,071 | INFO | [PROGRESS] VIIIL: merged=12,700,000; insert_extracted=12,348,374; valid_in_frame=12,079,694; elapsed=12.7 min
+2026-12-02 00:28:16,926 | INFO | [PROGRESS] VIIIL: merged=12,800,000; insert_extracted=12,444,670; valid_in_frame=12,174,641; elapsed=12.8 min
+2026-12-02 00:28:22,786 | INFO | [PROGRESS] VIIIL: merged=12,900,000; insert_extracted=12,540,942; valid_in_frame=12,269,591; elapsed=12.9 min
+2026-12-02 00:28:28,637 | INFO | [PROGRESS] VIIIL: merged=13,000,000; insert_extracted=12,637,331; valid_in_frame=12,364,591; elapsed=13.0 min
+2026-12-02 00:28:33,320 | INFO | [DONE] VIIIL: merged reads=13,079,931
+2026-12-02 00:28:33,320 | INFO | [DONE] VIIIL: anchor extracted=12,714,274
+2026-12-02 00:28:33,320 | INFO | [DONE] VIIIL: in-frame valid inserts=12,440,463
+2026-12-02 00:28:33,320 | INFO | [DONE] VIIIL: unique translated peptides=5,999,143
+2026-12-02 00:29:16,082 | INFO | [SAVE] Writing VIIIL peptide counts: 5,999,143 rows -> /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/VIIIL/VIIIL_peptide_counts.csv.gz
+2026-12-02 00:29:58,097 | INFO | [SAVE] Completed VIIIL peptide counts: 49.3 MB
+2026-12-02 00:33:59,833 | INFO | [PLOT] Completed plots for VIIIL
+2026-12-02 00:33:59,835 | INFO | [SAVE] Writing VIIIL ambiguous peptide matches: 1 rows -> /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/VIIIL/VIIIL_ambiguous_matches.csv.gz
+2026-12-02 00:33:59,836 | INFO | [SAVE] Completed VIIIL ambiguous peptide matches: 0.0 MB
+2026-12-02 00:33:59,937 | INFO | [SAVE] Summary workbook: /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/VIIIL/VIIIL_analysis.xlsx
+2026-12-02 00:33:59,937 | INFO | [MAIN] Finished VIIIL (6/8)
+2026-12-02 00:34:01,050 | INFO | [MEMORY] Released per-sample objects after VIIIL
+2026-12-02 00:34:01,050 | INFO | [MAIN] Sample 7/8: VIIILC
+2026-12-02 00:34:01,050 | INFO | [PROCESS] No complete saved table set for VIIILC; processing FASTQ.
+2026-12-02 00:34:01,050 | INFO | ==============================================================================
+2026-12-02 00:34:01,050 | INFO | [SAMPLE] START VIIILC
+2026-12-02 00:34:01,050 | INFO | ==============================================================================
+2026-12-02 00:34:01,050 | INFO | [INPUT] R1=/home/h666/software/data/AAVmonomerdisplay_PSSMlib/fastq/VIIILC_R1.fastq.gz (3091.0 MB)
+2026-12-02 00:34:01,050 | INFO | [INPUT] R2=/home/h666/software/data/AAVmonomerdisplay_PSSMlib/fastq/VIIILC_R2.fastq.gz (3683.3 MB)
+2026-12-02 00:34:01,051 | INFO | [FASTP] Starting QC + PE merge for VIIILC
+2026-12-02 00:34:01,051 | INFO | [FASTP] /home/h666/anaconda3/bin/fastp -i /home/h666/software/data/AAVmonomerdisplay_PSSMlib/fastq/VIIILC_R1.fastq.gz -I /home/h666/software/data/AAVmonomerdisplay_PSSMlib/fastq/VIIILC_R2.fastq.gz -o /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/VIIILC/VIIILC.unmerged_R1.fastq.gz -O /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/VIIILC/VIIILC.unmerged_R2.fastq.gz --merge --merged_out /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/VIIILC/VIIILC.merged.fastq.gz --disable_adapter_trimming --qualified_quality_phred 20 --unqualified_percent_limit 20 --n_base_limit 0 --length_required 80 --thread 12 --json /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/VIIILC/VIIILC.fastp.json --html /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/VIIILC/VIIILC.fastp.html --verbose
+2026-12-02 00:34:23,327 | INFO | [FASTP] Completed VIIILC in 0.37 min
+2026-12-02 00:34:23,327 | INFO | [JSON] Reading fastp report: /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/VIIILC/VIIILC.fastp.json
+2026-12-02 00:34:23,329 | INFO | [JSON] Standard JSON parsing successful
+2026-12-02 00:34:23,329 | INFO | [JSON] QC summary loaded: raw_reads=35,876,768, filtered_reads=17,840,897
+2026-12-02 00:34:23,329 | INFO | [QC] raw reads total (R1+R2)=35,876,768
+2026-12-02 00:34:23,329 | INFO | [QC] after-filter reads total (R1+R2)=17,840,897
+2026-12-02 00:34:23,329 | INFO | [MERGE] Counting merged reads and extracting peptide inserts from /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/VIIILC/VIIILC.merged.fastq.gz
+2026-12-02 00:34:29,351 | INFO | [PROGRESS] VIIILC: merged=100,000; insert_extracted=97,064; valid_in_frame=94,932; elapsed=0.1 min
+2026-12-02 00:34:35,359 | INFO | [PROGRESS] VIIILC: merged=200,000; insert_extracted=194,075; valid_in_frame=189,737; elapsed=0.2 min
+2026-12-02 00:34:41,481 | INFO | [PROGRESS] VIIILC: merged=300,000; insert_extracted=291,200; valid_in_frame=284,809; elapsed=0.3 min
+2026-12-02 00:34:47,567 | INFO | [PROGRESS] VIIILC: merged=400,000; insert_extracted=388,174; valid_in_frame=379,571; elapsed=0.4 min
+2026-12-02 00:34:53,528 | INFO | [PROGRESS] VIIILC: merged=500,000; insert_extracted=485,240; valid_in_frame=474,512; elapsed=0.5 min
+2026-12-02 00:34:59,618 | INFO | [PROGRESS] VIIILC: merged=600,000; insert_extracted=582,381; valid_in_frame=569,467; elapsed=0.6 min
+2026-12-02 00:35:05,761 | INFO | [PROGRESS] VIIILC: merged=700,000; insert_extracted=679,431; valid_in_frame=664,380; elapsed=0.7 min
+2026-12-02 00:35:17,711 | INFO | [PROGRESS] VIIILC: merged=900,000; insert_extracted=873,595; valid_in_frame=854,270; elapsed=0.9 min
+2026-12-02 00:35:23,915 | INFO | [PROGRESS] VIIILC: merged=1,000,000; insert_extracted=970,712; valid_in_frame=949,162; elapsed=1.0 min
+2026-12-02 00:35:29,881 | INFO | [PROGRESS] VIIILC: merged=1,100,000; insert_extracted=1,067,773; valid_in_frame=1,044,133; elapsed=1.1 min
+2026-12-02 00:35:36,188 | INFO | [PROGRESS] VIIILC: merged=1,200,000; insert_extracted=1,164,810; valid_in_frame=1,139,035; elapsed=1.2 min
+2026-12-02 00:35:42,208 | INFO | [PROGRESS] VIIILC: merged=1,300,000; insert_extracted=1,261,835; valid_in_frame=1,233,942; elapsed=1.3 min
+2026-12-02 00:35:48,184 | INFO | [PROGRESS] VIIILC: merged=1,400,000; insert_extracted=1,358,976; valid_in_frame=1,328,872; elapsed=1.4 min
+2026-12-02 00:35:54,131 | INFO | [PROGRESS] VIIILC: merged=1,500,000; insert_extracted=1,456,058; valid_in_frame=1,423,838; elapsed=1.5 min
+2026-12-02 00:36:00,428 | INFO | [PROGRESS] VIIILC: merged=1,600,000; insert_extracted=1,553,138; valid_in_frame=1,518,768; elapsed=1.6 min
+2026-12-02 00:36:06,392 | INFO | [PROGRESS] VIIILC: merged=1,700,000; insert_extracted=1,650,242; valid_in_frame=1,613,666; elapsed=1.7 min
+2026-12-02 00:36:12,335 | INFO | [PROGRESS] VIIILC: merged=1,800,000; insert_extracted=1,747,433; valid_in_frame=1,708,676; elapsed=1.8 min
+2026-12-02 00:36:18,345 | INFO | [PROGRESS] VIIILC: merged=1,900,000; insert_extracted=1,844,637; valid_in_frame=1,803,707; elapsed=1.9 min
+2026-12-02 00:36:24,302 | INFO | [PROGRESS] VIIILC: merged=2,000,000; insert_extracted=1,941,714; valid_in_frame=1,898,611; elapsed=2.0 min
+2026-12-02 00:36:30,245 | INFO | [PROGRESS] VIIILC: merged=2,100,000; insert_extracted=2,038,848; valid_in_frame=1,993,651; elapsed=2.1 min
+2026-12-02 00:36:36,669 | INFO | [PROGRESS] VIIILC: merged=2,200,000; insert_extracted=2,135,880; valid_in_frame=2,088,593; elapsed=2.2 min
+2026-12-02 00:36:42,640 | INFO | [PROGRESS] VIIILC: merged=2,300,000; insert_extracted=2,232,928; valid_in_frame=2,183,615; elapsed=2.3 min
+2026-12-02 00:36:48,606 | INFO | [PROGRESS] VIIILC: merged=2,400,000; insert_extracted=2,329,949; valid_in_frame=2,278,533; elapsed=2.4 min
+2026-12-02 00:36:54,591 | INFO | [PROGRESS] VIIILC: merged=2,500,000; insert_extracted=2,427,073; valid_in_frame=2,373,566; elapsed=2.5 min
+2026-12-02 00:37:06,511 | INFO | [PROGRESS] VIIILC: merged=2,700,000; insert_extracted=2,621,233; valid_in_frame=2,563,485; elapsed=2.7 min
+2026-12-02 00:37:18,360 | INFO | [PROGRESS] VIIILC: merged=2,900,000; insert_extracted=2,815,405; valid_in_frame=2,753,396; elapsed=2.9 min
+2026-12-02 00:37:24,817 | INFO | [PROGRESS] VIIILC: merged=3,000,000; insert_extracted=2,912,375; valid_in_frame=2,848,215; elapsed=3.0 min
+2026-12-02 00:37:30,733 | INFO | [PROGRESS] VIIILC: merged=3,100,000; insert_extracted=3,009,483; valid_in_frame=2,943,234; elapsed=3.1 min
+2026-12-02 00:37:36,667 | INFO | [PROGRESS] VIIILC: merged=3,200,000; insert_extracted=3,106,571; valid_in_frame=3,038,101; elapsed=3.2 min
+2026-12-02 00:37:42,576 | INFO | [PROGRESS] VIIILC: merged=3,300,000; insert_extracted=3,203,625; valid_in_frame=3,133,072; elapsed=3.3 min
+2026-12-02 00:37:48,488 | INFO | [PROGRESS] VIIILC: merged=3,400,000; insert_extracted=3,300,744; valid_in_frame=3,227,941; elapsed=3.4 min
+2026-12-02 00:37:54,410 | INFO | [PROGRESS] VIIILC: merged=3,500,000; insert_extracted=3,397,716; valid_in_frame=3,322,772; elapsed=3.5 min
+2026-12-02 00:38:00,330 | INFO | [PROGRESS] VIIILC: merged=3,600,000; insert_extracted=3,494,784; valid_in_frame=3,417,672; elapsed=3.6 min
+2026-12-02 00:38:06,250 | INFO | [PROGRESS] VIIILC: merged=3,700,000; insert_extracted=3,591,856; valid_in_frame=3,512,556; elapsed=3.7 min
+2026-12-02 00:38:12,162 | INFO | [PROGRESS] VIIILC: merged=3,800,000; insert_extracted=3,689,006; valid_in_frame=3,607,655; elapsed=3.8 min
+2026-12-02 00:38:18,056 | INFO | [PROGRESS] VIIILC: merged=3,900,000; insert_extracted=3,786,218; valid_in_frame=3,702,747; elapsed=3.9 min
+2026-12-02 00:38:23,968 | INFO | [PROGRESS] VIIILC: merged=4,000,000; insert_extracted=3,883,342; valid_in_frame=3,797,691; elapsed=4.0 min
+2026-12-02 00:38:29,888 | INFO | [PROGRESS] VIIILC: merged=4,100,000; insert_extracted=3,980,382; valid_in_frame=3,892,560; elapsed=4.1 min
+2026-12-02 00:38:36,464 | INFO | [PROGRESS] VIIILC: merged=4,200,000; insert_extracted=4,077,521; valid_in_frame=3,987,570; elapsed=4.2 min
+2026-12-02 00:38:42,413 | INFO | [PROGRESS] VIIILC: merged=4,300,000; insert_extracted=4,174,474; valid_in_frame=4,082,422; elapsed=4.3 min
+2026-12-02 00:38:48,351 | INFO | [PROGRESS] VIIILC: merged=4,400,000; insert_extracted=4,271,557; valid_in_frame=4,177,238; elapsed=4.4 min
+2026-12-02 00:38:54,283 | INFO | [PROGRESS] VIIILC: merged=4,500,000; insert_extracted=4,368,627; valid_in_frame=4,272,138; elapsed=4.5 min
+2026-12-02 00:39:00,200 | INFO | [PROGRESS] VIIILC: merged=4,600,000; insert_extracted=4,465,734; valid_in_frame=4,367,155; elapsed=4.6 min
+2026-12-02 00:39:12,058 | INFO | [PROGRESS] VIIILC: merged=4,800,000; insert_extracted=4,659,908; valid_in_frame=4,557,083; elapsed=4.8 min
+2026-12-02 00:39:17,976 | INFO | [PROGRESS] VIIILC: merged=4,900,000; insert_extracted=4,757,000; valid_in_frame=4,652,036; elapsed=4.9 min
+2026-12-02 00:39:23,900 | INFO | [PROGRESS] VIIILC: merged=5,000,000; insert_extracted=4,854,051; valid_in_frame=4,746,938; elapsed=5.0 min
+2026-12-02 00:39:29,955 | INFO | [PROGRESS] VIIILC: merged=5,100,000; insert_extracted=4,951,174; valid_in_frame=4,841,852; elapsed=5.1 min
+2026-12-02 00:39:35,858 | INFO | [PROGRESS] VIIILC: merged=5,200,000; insert_extracted=5,048,289; valid_in_frame=4,936,869; elapsed=5.2 min
+2026-12-02 00:39:41,759 | INFO | [PROGRESS] VIIILC: merged=5,300,000; insert_extracted=5,145,354; valid_in_frame=5,031,830; elapsed=5.3 min
+2026-12-02 00:39:47,654 | INFO | [PROGRESS] VIIILC: merged=5,400,000; insert_extracted=5,242,449; valid_in_frame=5,126,718; elapsed=5.4 min
+2026-12-02 00:39:53,569 | INFO | [PROGRESS] VIIILC: merged=5,500,000; insert_extracted=5,339,480; valid_in_frame=5,221,566; elapsed=5.5 min
+2026-12-02 00:39:59,451 | INFO | [PROGRESS] VIIILC: merged=5,600,000; insert_extracted=5,436,659; valid_in_frame=5,316,530; elapsed=5.6 min
+2026-12-02 00:40:05,352 | INFO | [PROGRESS] VIIILC: merged=5,700,000; insert_extracted=5,533,781; valid_in_frame=5,411,446; elapsed=5.7 min
+2026-12-02 00:40:17,169 | INFO | [PROGRESS] VIIILC: merged=5,900,000; insert_extracted=5,727,985; valid_in_frame=5,601,344; elapsed=5.9 min
+2026-12-02 00:40:23,065 | INFO | [PROGRESS] VIIILC: merged=6,000,000; insert_extracted=5,825,047; valid_in_frame=5,696,280; elapsed=6.0 min
+2026-12-02 00:40:29,775 | INFO | [PROGRESS] VIIILC: merged=6,100,000; insert_extracted=5,922,188; valid_in_frame=5,791,286; elapsed=6.1 min
+2026-12-02 00:40:35,673 | INFO | [PROGRESS] VIIILC: merged=6,200,000; insert_extracted=6,019,274; valid_in_frame=5,886,229; elapsed=6.2 min
+2026-12-02 00:40:41,571 | INFO | [PROGRESS] VIIILC: merged=6,300,000; insert_extracted=6,116,369; valid_in_frame=5,981,246; elapsed=6.3 min
+2026-12-02 00:40:47,461 | INFO | [PROGRESS] VIIILC: merged=6,400,000; insert_extracted=6,213,491; valid_in_frame=6,076,086; elapsed=6.4 min
+2026-12-02 00:40:53,366 | INFO | [PROGRESS] VIIILC: merged=6,500,000; insert_extracted=6,310,544; valid_in_frame=6,170,905; elapsed=6.5 min
+2026-12-02 00:40:59,259 | INFO | [PROGRESS] VIIILC: merged=6,600,000; insert_extracted=6,407,644; valid_in_frame=6,265,811; elapsed=6.6 min
+2026-12-02 00:41:05,147 | INFO | [PROGRESS] VIIILC: merged=6,700,000; insert_extracted=6,504,821; valid_in_frame=6,360,794; elapsed=6.7 min
+2026-12-02 00:41:11,057 | INFO | [PROGRESS] VIIILC: merged=6,800,000; insert_extracted=6,601,939; valid_in_frame=6,455,790; elapsed=6.8 min
+2026-12-02 00:41:16,944 | INFO | [PROGRESS] VIIILC: merged=6,900,000; insert_extracted=6,699,049; valid_in_frame=6,550,755; elapsed=6.9 min
+2026-12-02 00:41:22,842 | INFO | [PROGRESS] VIIILC: merged=7,000,000; insert_extracted=6,796,050; valid_in_frame=6,645,606; elapsed=7.0 min
+2026-12-02 00:41:28,748 | INFO | [PROGRESS] VIIILC: merged=7,100,000; insert_extracted=6,893,090; valid_in_frame=6,740,596; elapsed=7.1 min
+2026-12-02 00:41:34,657 | INFO | [PROGRESS] VIIILC: merged=7,200,000; insert_extracted=6,990,167; valid_in_frame=6,835,469; elapsed=7.2 min
+2026-12-02 00:41:40,577 | INFO | [PROGRESS] VIIILC: merged=7,300,000; insert_extracted=7,087,280; valid_in_frame=6,930,467; elapsed=7.3 min
+2026-12-02 00:41:46,478 | INFO | [PROGRESS] VIIILC: merged=7,400,000; insert_extracted=7,184,310; valid_in_frame=7,025,431; elapsed=7.4 min
+2026-12-02 00:41:52,367 | INFO | [PROGRESS] VIIILC: merged=7,500,000; insert_extracted=7,281,398; valid_in_frame=7,120,349; elapsed=7.5 min
+2026-12-02 00:41:58,266 | INFO | [PROGRESS] VIIILC: merged=7,600,000; insert_extracted=7,378,485; valid_in_frame=7,215,329; elapsed=7.6 min
+2026-12-02 00:42:04,164 | INFO | [PROGRESS] VIIILC: merged=7,700,000; insert_extracted=7,475,511; valid_in_frame=7,310,259; elapsed=7.7 min
+2026-12-02 00:42:10,074 | INFO | [PROGRESS] VIIILC: merged=7,800,000; insert_extracted=7,572,630; valid_in_frame=7,405,262; elapsed=7.8 min
+2026-12-02 00:42:15,969 | INFO | [PROGRESS] VIIILC: merged=7,900,000; insert_extracted=7,669,694; valid_in_frame=7,500,178; elapsed=7.9 min
+2026-12-02 00:42:21,905 | INFO | [PROGRESS] VIIILC: merged=8,000,000; insert_extracted=7,766,824; valid_in_frame=7,595,092; elapsed=8.0 min
+2026-12-02 00:42:27,822 | INFO | [PROGRESS] VIIILC: merged=8,100,000; insert_extracted=7,863,868; valid_in_frame=7,689,978; elapsed=8.1 min
+2026-12-02 00:42:33,714 | INFO | [PROGRESS] VIIILC: merged=8,200,000; insert_extracted=7,960,923; valid_in_frame=7,784,837; elapsed=8.2 min
+2026-12-02 00:42:39,620 | INFO | [PROGRESS] VIIILC: merged=8,300,000; insert_extracted=8,058,098; valid_in_frame=7,879,840; elapsed=8.3 min
+2026-12-02 00:42:45,515 | INFO | [PROGRESS] VIIILC: merged=8,400,000; insert_extracted=8,155,134; valid_in_frame=7,974,705; elapsed=8.4 min
+2026-12-02 00:42:51,422 | INFO | [PROGRESS] VIIILC: merged=8,500,000; insert_extracted=8,252,216; valid_in_frame=8,069,551; elapsed=8.5 min
+2026-12-02 00:42:57,313 | INFO | [PROGRESS] VIIILC: merged=8,600,000; insert_extracted=8,349,268; valid_in_frame=8,164,427; elapsed=8.6 min
+2026-12-02 00:43:03,195 | INFO | [PROGRESS] VIIILC: merged=8,700,000; insert_extracted=8,446,363; valid_in_frame=8,259,359; elapsed=8.7 min
+2026-12-02 00:43:09,095 | INFO | [PROGRESS] VIIILC: merged=8,800,000; insert_extracted=8,543,458; valid_in_frame=8,354,274; elapsed=8.8 min
+2026-12-02 00:43:14,983 | INFO | [PROGRESS] VIIILC: merged=8,900,000; insert_extracted=8,640,579; valid_in_frame=8,449,227; elapsed=8.9 min
+2026-12-02 00:43:20,850 | INFO | [PROGRESS] VIIILC: merged=9,000,000; insert_extracted=8,737,780; valid_in_frame=8,544,267; elapsed=9.0 min
+2026-12-02 00:43:26,769 | INFO | [PROGRESS] VIIILC: merged=9,100,000; insert_extracted=8,834,886; valid_in_frame=8,639,256; elapsed=9.1 min
+2026-12-02 00:43:32,667 | INFO | [PROGRESS] VIIILC: merged=9,200,000; insert_extracted=8,931,982; valid_in_frame=8,734,224; elapsed=9.2 min
+2026-12-02 00:43:38,546 | INFO | [PROGRESS] VIIILC: merged=9,300,000; insert_extracted=9,029,151; valid_in_frame=8,829,342; elapsed=9.3 min
+2026-12-02 00:43:44,422 | INFO | [PROGRESS] VIIILC: merged=9,400,000; insert_extracted=9,126,330; valid_in_frame=8,924,365; elapsed=9.4 min
+2026-12-02 00:43:56,203 | INFO | [PROGRESS] VIIILC: merged=9,600,000; insert_extracted=9,320,505; valid_in_frame=9,114,123; elapsed=9.5 min
+2026-12-02 00:44:02,089 | INFO | [PROGRESS] VIIILC: merged=9,700,000; insert_extracted=9,417,662; valid_in_frame=9,209,208; elapsed=9.6 min
+2026-12-02 00:44:07,968 | INFO | [PROGRESS] VIIILC: merged=9,800,000; insert_extracted=9,514,763; valid_in_frame=9,304,126; elapsed=9.7 min
+2026-12-02 00:44:13,867 | INFO | [PROGRESS] VIIILC: merged=9,900,000; insert_extracted=9,611,840; valid_in_frame=9,398,989; elapsed=9.8 min
+2026-12-02 00:44:19,769 | INFO | [PROGRESS] VIIILC: merged=10,000,000; insert_extracted=9,708,852; valid_in_frame=9,493,845; elapsed=9.9 min
+2026-12-02 00:44:26,667 | INFO | [PROGRESS] VIIILC: merged=10,100,000; insert_extracted=9,805,918; valid_in_frame=9,588,793; elapsed=10.1 min
+2026-12-02 00:44:32,574 | INFO | [PROGRESS] VIIILC: merged=10,200,000; insert_extracted=9,902,989; valid_in_frame=9,683,766; elapsed=10.2 min
+2026-12-02 00:44:38,467 | INFO | [PROGRESS] VIIILC: merged=10,300,000; insert_extracted=10,000,054; valid_in_frame=9,778,699; elapsed=10.3 min
+2026-12-02 00:44:44,361 | INFO | [PROGRESS] VIIILC: merged=10,400,000; insert_extracted=10,097,144; valid_in_frame=9,873,593; elapsed=10.4 min
+2026-12-02 00:44:50,253 | INFO | [PROGRESS] VIIILC: merged=10,500,000; insert_extracted=10,194,229; valid_in_frame=9,968,499; elapsed=10.4 min
+2026-12-02 00:44:56,141 | INFO | [PROGRESS] VIIILC: merged=10,600,000; insert_extracted=10,291,229; valid_in_frame=10,063,342; elapsed=10.5 min
+2026-12-02 00:45:02,035 | INFO | [PROGRESS] VIIILC: merged=10,700,000; insert_extracted=10,388,345; valid_in_frame=10,158,249; elapsed=10.6 min
+2026-12-02 00:45:07,949 | INFO | [PROGRESS] VIIILC: merged=10,800,000; insert_extracted=10,485,453; valid_in_frame=10,253,221; elapsed=10.7 min
+2026-12-02 00:45:13,865 | INFO | [PROGRESS] VIIILC: merged=10,900,000; insert_extracted=10,582,513; valid_in_frame=10,348,128; elapsed=10.8 min
+2026-12-02 00:45:19,755 | INFO | [PROGRESS] VIIILC: merged=11,000,000; insert_extracted=10,679,623; valid_in_frame=10,443,058; elapsed=10.9 min
+2026-12-02 00:45:25,652 | INFO | [PROGRESS] VIIILC: merged=11,100,000; insert_extracted=10,776,646; valid_in_frame=10,537,902; elapsed=11.0 min
+2026-12-02 00:45:31,579 | INFO | [PROGRESS] VIIILC: merged=11,200,000; insert_extracted=10,873,732; valid_in_frame=10,632,793; elapsed=11.1 min
+2026-12-02 00:45:37,518 | INFO | [PROGRESS] VIIILC: merged=11,300,000; insert_extracted=10,970,909; valid_in_frame=10,727,786; elapsed=11.2 min
+2026-12-02 00:45:43,424 | INFO | [PROGRESS] VIIILC: merged=11,400,000; insert_extracted=11,067,921; valid_in_frame=10,822,698; elapsed=11.3 min
+2026-12-02 00:45:49,318 | INFO | [PROGRESS] VIIILC: merged=11,500,000; insert_extracted=11,165,045; valid_in_frame=10,917,679; elapsed=11.4 min
+2026-12-02 00:45:55,217 | INFO | [PROGRESS] VIIILC: merged=11,600,000; insert_extracted=11,262,143; valid_in_frame=11,012,677; elapsed=11.5 min
+2026-12-02 00:46:01,112 | INFO | [PROGRESS] VIIILC: merged=11,700,000; insert_extracted=11,359,211; valid_in_frame=11,107,606; elapsed=11.6 min
+2026-12-02 00:46:07,008 | INFO | [PROGRESS] VIIILC: merged=11,800,000; insert_extracted=11,456,381; valid_in_frame=11,202,549; elapsed=11.7 min
+2026-12-02 00:46:12,910 | INFO | [PROGRESS] VIIILC: merged=11,900,000; insert_extracted=11,553,524; valid_in_frame=11,297,594; elapsed=11.8 min
+2026-12-02 00:46:18,819 | INFO | [PROGRESS] VIIILC: merged=12,000,000; insert_extracted=11,650,622; valid_in_frame=11,392,478; elapsed=11.9 min
+2026-12-02 00:46:24,676 | INFO | [PROGRESS] VIIILC: merged=12,100,000; insert_extracted=11,747,807; valid_in_frame=11,487,500; elapsed=12.0 min
+2026-12-02 00:46:30,547 | INFO | [PROGRESS] VIIILC: merged=12,200,000; insert_extracted=11,844,895; valid_in_frame=11,582,445; elapsed=12.1 min
+2026-12-02 00:46:36,432 | INFO | [PROGRESS] VIIILC: merged=12,300,000; insert_extracted=11,941,969; valid_in_frame=11,677,440; elapsed=12.2 min
+2026-12-02 00:46:42,313 | INFO | [PROGRESS] VIIILC: merged=12,400,000; insert_extracted=12,039,071; valid_in_frame=11,772,375; elapsed=12.3 min
+2026-12-02 00:46:48,178 | INFO | [PROGRESS] VIIILC: merged=12,500,000; insert_extracted=12,136,227; valid_in_frame=11,867,341; elapsed=12.4 min
+2026-12-02 00:46:54,044 | INFO | [PROGRESS] VIIILC: merged=12,600,000; insert_extracted=12,233,414; valid_in_frame=11,962,399; elapsed=12.5 min
+2026-12-02 00:46:59,900 | INFO | [PROGRESS] VIIILC: merged=12,700,000; insert_extracted=12,330,637; valid_in_frame=12,057,453; elapsed=12.6 min
+2026-12-02 00:47:05,780 | INFO | [PROGRESS] VIIILC: merged=12,800,000; insert_extracted=12,427,748; valid_in_frame=12,152,391; elapsed=12.7 min
+2026-12-02 00:47:11,643 | INFO | [PROGRESS] VIIILC: merged=12,900,000; insert_extracted=12,524,988; valid_in_frame=12,247,512; elapsed=12.8 min
+2026-12-02 00:47:17,503 | INFO | [PROGRESS] VIIILC: merged=13,000,000; insert_extracted=12,622,046; valid_in_frame=12,342,424; elapsed=12.9 min
+2026-12-02 00:47:23,367 | INFO | [PROGRESS] VIIILC: merged=13,100,000; insert_extracted=12,719,119; valid_in_frame=12,437,311; elapsed=13.0 min
+2026-12-02 00:47:29,295 | INFO | [PROGRESS] VIIILC: merged=13,200,000; insert_extracted=12,816,253; valid_in_frame=12,532,290; elapsed=13.1 min
+2026-12-02 00:47:35,179 | INFO | [PROGRESS] VIIILC: merged=13,300,000; insert_extracted=12,913,255; valid_in_frame=12,627,083; elapsed=13.2 min
+2026-12-02 00:47:41,040 | INFO | [PROGRESS] VIIILC: merged=13,400,000; insert_extracted=13,010,314; valid_in_frame=12,722,007; elapsed=13.3 min
+2026-12-02 00:47:46,887 | INFO | [PROGRESS] VIIILC: merged=13,500,000; insert_extracted=13,107,440; valid_in_frame=12,817,022; elapsed=13.4 min
+2026-12-02 00:47:58,601 | INFO | [PROGRESS] VIIILC: merged=13,700,000; insert_extracted=13,301,658; valid_in_frame=13,006,958; elapsed=13.6 min
+2026-12-02 00:48:04,461 | INFO | [PROGRESS] VIIILC: merged=13,800,000; insert_extracted=13,398,786; valid_in_frame=13,101,987; elapsed=13.7 min
+2026-12-02 00:48:10,332 | INFO | [PROGRESS] VIIILC: merged=13,900,000; insert_extracted=13,495,800; valid_in_frame=13,196,833; elapsed=13.8 min
+2026-12-02 00:48:16,209 | INFO | [PROGRESS] VIIILC: merged=14,000,000; insert_extracted=13,592,782; valid_in_frame=13,291,687; elapsed=13.9 min
+2026-12-02 00:48:22,082 | INFO | [PROGRESS] VIIILC: merged=14,100,000; insert_extracted=13,689,964; valid_in_frame=13,386,753; elapsed=14.0 min
+2026-12-02 00:48:27,950 | INFO | [PROGRESS] VIIILC: merged=14,200,000; insert_extracted=13,787,076; valid_in_frame=13,481,760; elapsed=14.1 min
+2026-12-02 00:48:33,795 | INFO | [PROGRESS] VIIILC: merged=14,300,000; insert_extracted=13,884,217; valid_in_frame=13,576,734; elapsed=14.2 min
+2026-12-02 00:48:39,657 | INFO | [PROGRESS] VIIILC: merged=14,400,000; insert_extracted=13,981,223; valid_in_frame=13,671,565; elapsed=14.3 min
+2026-12-02 00:48:45,531 | INFO | [PROGRESS] VIIILC: merged=14,500,000; insert_extracted=14,078,319; valid_in_frame=13,766,485; elapsed=14.4 min
+2026-12-02 00:48:51,406 | INFO | [PROGRESS] VIIILC: merged=14,600,000; insert_extracted=14,175,405; valid_in_frame=13,861,562; elapsed=14.5 min
+2026-12-02 00:48:57,283 | INFO | [PROGRESS] VIIILC: merged=14,700,000; insert_extracted=14,272,426; valid_in_frame=13,956,399; elapsed=14.6 min
+2026-12-02 00:49:03,166 | INFO | [PROGRESS] VIIILC: merged=14,800,000; insert_extracted=14,369,456; valid_in_frame=14,051,271; elapsed=14.7 min
+2026-12-02 00:49:09,042 | INFO | [PROGRESS] VIIILC: merged=14,900,000; insert_extracted=14,466,433; valid_in_frame=14,146,152; elapsed=14.8 min
+2026-12-02 00:49:14,902 | INFO | [PROGRESS] VIIILC: merged=15,000,000; insert_extracted=14,563,551; valid_in_frame=14,241,042; elapsed=14.9 min
+2026-12-02 00:49:20,766 | INFO | [PROGRESS] VIIILC: merged=15,100,000; insert_extracted=14,660,650; valid_in_frame=14,335,996; elapsed=15.0 min
+2026-12-02 00:49:26,640 | INFO | [PROGRESS] VIIILC: merged=15,200,000; insert_extracted=14,757,663; valid_in_frame=14,430,873; elapsed=15.1 min
+2026-12-02 00:49:32,526 | INFO | [PROGRESS] VIIILC: merged=15,300,000; insert_extracted=14,854,731; valid_in_frame=14,525,815; elapsed=15.2 min
+2026-12-02 00:49:38,391 | INFO | [PROGRESS] VIIILC: merged=15,400,000; insert_extracted=14,951,836; valid_in_frame=14,620,694; elapsed=15.3 min
+2026-12-02 00:49:44,248 | INFO | [PROGRESS] VIIILC: merged=15,500,000; insert_extracted=15,048,968; valid_in_frame=14,715,717; elapsed=15.3 min
+2026-12-02 00:49:50,119 | INFO | [PROGRESS] VIIILC: merged=15,600,000; insert_extracted=15,145,992; valid_in_frame=14,810,609; elapsed=15.4 min
+2026-12-02 00:49:55,986 | INFO | [PROGRESS] VIIILC: merged=15,700,000; insert_extracted=15,243,022; valid_in_frame=14,905,455; elapsed=15.5 min
+2026-12-02 00:50:07,715 | INFO | [PROGRESS] VIIILC: merged=15,900,000; insert_extracted=15,437,138; valid_in_frame=15,095,282; elapsed=15.7 min
+2026-12-02 00:50:19,417 | INFO | [PROGRESS] VIIILC: merged=16,100,000; insert_extracted=15,631,481; valid_in_frame=15,285,445; elapsed=15.9 min
+2026-12-02 00:50:25,278 | INFO | [PROGRESS] VIIILC: merged=16,200,000; insert_extracted=15,728,569; valid_in_frame=15,380,361; elapsed=16.0 min
+2026-12-02 00:50:31,147 | INFO | [PROGRESS] VIIILC: merged=16,300,000; insert_extracted=15,825,614; valid_in_frame=15,475,224; elapsed=16.1 min
+2026-12-02 00:50:37,002 | INFO | [PROGRESS] VIIILC: merged=16,400,000; insert_extracted=15,922,650; valid_in_frame=15,570,108; elapsed=16.2 min
+2026-12-02 00:50:42,867 | INFO | [PROGRESS] VIIILC: merged=16,500,000; insert_extracted=16,019,671; valid_in_frame=15,664,926; elapsed=16.3 min
+2026-12-02 00:50:48,728 | INFO | [PROGRESS] VIIILC: merged=16,600,000; insert_extracted=16,116,692; valid_in_frame=15,759,820; elapsed=16.4 min
+2026-12-02 00:50:54,595 | INFO | [PROGRESS] VIIILC: merged=16,700,000; insert_extracted=16,213,765; valid_in_frame=15,854,803; elapsed=16.5 min
+2026-12-02 00:51:00,440 | INFO | [PROGRESS] VIIILC: merged=16,800,000; insert_extracted=16,310,968; valid_in_frame=15,949,875; elapsed=16.6 min
+2026-12-02 00:51:06,353 | INFO | [PROGRESS] VIIILC: merged=16,900,000; insert_extracted=16,408,169; valid_in_frame=16,044,933; elapsed=16.7 min
+2026-12-02 00:51:12,214 | INFO | [PROGRESS] VIIILC: merged=17,000,000; insert_extracted=16,505,305; valid_in_frame=16,139,956; elapsed=16.8 min
+2026-12-02 00:51:18,070 | INFO | [PROGRESS] VIIILC: merged=17,100,000; insert_extracted=16,602,406; valid_in_frame=16,234,888; elapsed=16.9 min
+2026-12-02 00:51:29,824 | INFO | [PROGRESS] VIIILC: merged=17,300,000; insert_extracted=16,796,573; valid_in_frame=16,424,691; elapsed=17.1 min
+2026-12-02 00:51:35,672 | INFO | [PROGRESS] VIIILC: merged=17,400,000; insert_extracted=16,893,694; valid_in_frame=16,519,598; elapsed=17.2 min
+2026-12-02 00:51:41,568 | INFO | [PROGRESS] VIIILC: merged=17,500,000; insert_extracted=16,990,666; valid_in_frame=16,614,408; elapsed=17.3 min
+2026-12-02 00:51:47,425 | INFO | [PROGRESS] VIIILC: merged=17,600,000; insert_extracted=17,087,739; valid_in_frame=16,709,343; elapsed=17.4 min
+2026-12-02 00:51:53,267 | INFO | [PROGRESS] VIIILC: merged=17,700,000; insert_extracted=17,184,808; valid_in_frame=16,804,267; elapsed=17.5 min
+2026-12-02 00:51:59,118 | INFO | [PROGRESS] VIIILC: merged=17,800,000; insert_extracted=17,281,966; valid_in_frame=16,899,344; elapsed=17.6 min
+2026-12-02 00:52:01,520 | INFO | [DONE] VIIILC: merged reads=17,840,897
+2026-12-02 00:52:01,521 | INFO | [DONE] VIIILC: anchor extracted=17,321,644
+2026-12-02 00:52:01,521 | INFO | [DONE] VIIILC: in-frame valid inserts=16,938,125
+2026-12-02 00:52:01,521 | INFO | [DONE] VIIILC: unique translated peptides=4,667,303
+2026-12-02 00:52:34,778 | INFO | [SAVE] Writing VIIILC peptide counts: 4,667,303 rows -> /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/VIIILC/VIIILC_peptide_counts.csv.gz
+2026-12-02 00:53:09,025 | INFO | [SAVE] Completed VIIILC peptide counts: 41.2 MB
+2026-12-02 00:56:19,298 | INFO | [PLOT] Completed plots for VIIILC
+2026-12-02 00:56:19,300 | INFO | [SAVE] Writing VIIILC ambiguous peptide matches: 1 rows -> /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/VIIILC/VIIILC_ambiguous_matches.csv.gz
+2026-12-02 00:56:19,301 | INFO | [SAVE] Completed VIIILC ambiguous peptide matches: 0.0 MB
+2026-12-02 00:56:19,464 | INFO | [SAVE] Summary workbook: /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/VIIILC/VIIILC_analysis.xlsx
+2026-12-02 00:56:19,464 | INFO | [MAIN] Finished VIIILC (7/8)
+2026-12-02 00:56:20,305 | INFO | [MEMORY] Released per-sample objects after VIIILC
+2026-12-02 00:56:20,305 | INFO | [MAIN] Sample 8/8: VIIIRAN
+2026-12-02 00:56:20,305 | INFO | [PROCESS] No complete saved table set for VIIIRAN; processing FASTQ.
+2026-12-02 00:56:20,305 | INFO | ==============================================================================
+2026-12-02 00:56:20,305 | INFO | [SAMPLE] START VIIIRAN
+2026-12-02 00:56:20,305 | INFO | ==============================================================================
+2026-12-02 00:56:20,306 | INFO | [INPUT] R1=/home/h666/software/data/AAVmonomerdisplay_PSSMlib/fastq/VIIIRAN_R1.fastq.gz (3415.7 MB)
+2026-12-02 00:56:20,306 | INFO | [INPUT] R2=/home/h666/software/data/AAVmonomerdisplay_PSSMlib/fastq/VIIIRAN_R2.fastq.gz (3866.6 MB)
+2026-12-02 00:56:20,306 | INFO | [FASTP] Starting QC + PE merge for VIIIRAN
+2026-12-02 00:56:20,306 | INFO | [FASTP] /home/h666/anaconda3/bin/fastp -i /home/h666/software/data/AAVmonomerdisplay_PSSMlib/fastq/VIIIRAN_R1.fastq.gz -I /home/h666/software/data/AAVmonomerdisplay_PSSMlib/fastq/VIIIRAN_R2.fastq.gz -o /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/VIIIRAN/VIIIRAN.unmerged_R1.fastq.gz -O /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/VIIIRAN/VIIIRAN.unmerged_R2.fastq.gz --merge --merged_out /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/VIIIRAN/VIIIRAN.merged.fastq.gz --disable_adapter_trimming --qualified_quality_phred 20 --unqualified_percent_limit 20 --n_base_limit 0 --length_required 80 --thread 12 --json /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/VIIIRAN/VIIIRAN.fastp.json --html /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/VIIIRAN/VIIIRAN.fastp.html --verbose
+2026-12-02 00:56:28,723 | INFO | [FASTP] Completed VIIIRAN in 0.14 min
+2026-12-02 00:56:28,723 | INFO | [JSON] Reading fastp report: /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/VIIIRAN/VIIIRAN.fastp.json
+2026-12-02 00:56:28,724 | INFO | [JSON] Standard JSON parsing successful
+2026-12-02 00:56:28,724 | INFO | [JSON] QC summary loaded: raw_reads=12,786,066, filtered_reads=6,356,703
+2026-12-02 00:56:28,724 | INFO | [QC] raw reads total (R1+R2)=12,786,066
+2026-12-02 00:56:28,724 | INFO | [QC] after-filter reads total (R1+R2)=6,356,703
+2026-12-02 00:56:28,724 | INFO | [MERGE] Counting merged reads and extracting peptide inserts from /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/VIIIRAN/VIIIRAN.merged.fastq.gz
+2026-12-02 00:56:34,673 | INFO | [PROGRESS] VIIIRAN: merged=100,000; insert_extracted=97,664; valid_in_frame=95,544; elapsed=0.1 min
+2026-12-02 00:56:40,596 | INFO | [PROGRESS] VIIIRAN: merged=200,000; insert_extracted=195,375; valid_in_frame=191,130; elapsed=0.2 min
+2026-12-02 00:56:46,605 | INFO | [PROGRESS] VIIIRAN: merged=300,000; insert_extracted=293,074; valid_in_frame=286,827; elapsed=0.3 min
+2026-12-02 00:56:52,578 | INFO | [PROGRESS] VIIIRAN: merged=400,000; insert_extracted=390,750; valid_in_frame=382,349; elapsed=0.4 min
+2026-12-02 00:56:58,571 | INFO | [PROGRESS] VIIIRAN: merged=500,000; insert_extracted=488,405; valid_in_frame=477,885; elapsed=0.5 min
+2026-12-02 00:57:04,397 | INFO | [PROGRESS] VIIIRAN: merged=600,000; insert_extracted=586,008; valid_in_frame=573,286; elapsed=0.6 min
+2026-12-02 00:57:10,448 | INFO | [PROGRESS] VIIIRAN: merged=700,000; insert_extracted=683,679; valid_in_frame=668,838; elapsed=0.7 min
+2026-12-02 00:57:22,411 | INFO | [PROGRESS] VIIIRAN: merged=900,000; insert_extracted=879,131; valid_in_frame=859,973; elapsed=0.9 min
+2026-12-02 00:57:34,410 | INFO | [PROGRESS] VIIIRAN: merged=1,100,000; insert_extracted=1,074,423; valid_in_frame=1,050,931; elapsed=1.1 min
+2026-12-02 00:57:40,280 | INFO | [PROGRESS] VIIIRAN: merged=1,200,000; insert_extracted=1,172,055; valid_in_frame=1,146,418; elapsed=1.2 min
+2026-12-02 00:57:46,179 | INFO | [PROGRESS] VIIIRAN: merged=1,300,000; insert_extracted=1,269,736; valid_in_frame=1,241,941; elapsed=1.3 min
+2026-12-02 00:57:52,104 | INFO | [PROGRESS] VIIIRAN: merged=1,400,000; insert_extracted=1,367,359; valid_in_frame=1,337,410; elapsed=1.4 min
+2026-12-02 00:57:58,309 | INFO | [PROGRESS] VIIIRAN: merged=1,500,000; insert_extracted=1,465,137; valid_in_frame=1,433,049; elapsed=1.5 min
+2026-12-02 00:58:04,223 | INFO | [PROGRESS] VIIIRAN: merged=1,600,000; insert_extracted=1,562,801; valid_in_frame=1,528,553; elapsed=1.6 min
+2026-12-02 00:58:10,062 | INFO | [PROGRESS] VIIIRAN: merged=1,700,000; insert_extracted=1,660,550; valid_in_frame=1,624,231; elapsed=1.7 min
+2026-12-02 00:58:15,904 | INFO | [PROGRESS] VIIIRAN: merged=1,800,000; insert_extracted=1,758,275; valid_in_frame=1,719,683; elapsed=1.8 min
+2026-12-02 00:58:22,179 | INFO | [PROGRESS] VIIIRAN: merged=1,900,000; insert_extracted=1,855,941; valid_in_frame=1,815,227; elapsed=1.9 min
+2026-12-02 00:58:28,025 | INFO | [PROGRESS] VIIIRAN: merged=2,000,000; insert_extracted=1,953,561; valid_in_frame=1,910,625; elapsed=2.0 min
+2026-12-02 00:58:33,880 | INFO | [PROGRESS] VIIIRAN: merged=2,100,000; insert_extracted=2,051,197; valid_in_frame=2,006,092; elapsed=2.1 min
+2026-12-02 00:58:39,706 | INFO | [PROGRESS] VIIIRAN: merged=2,200,000; insert_extracted=2,149,007; valid_in_frame=2,101,727; elapsed=2.2 min
+2026-12-02 00:58:45,592 | INFO | [PROGRESS] VIIIRAN: merged=2,300,000; insert_extracted=2,246,645; valid_in_frame=2,197,089; elapsed=2.3 min
+2026-12-02 00:58:52,030 | INFO | [PROGRESS] VIIIRAN: merged=2,400,000; insert_extracted=2,344,274; valid_in_frame=2,292,562; elapsed=2.4 min
+2026-12-02 00:58:57,907 | INFO | [PROGRESS] VIIIRAN: merged=2,500,000; insert_extracted=2,441,939; valid_in_frame=2,388,147; elapsed=2.5 min
+2026-12-02 00:59:03,785 | INFO | [PROGRESS] VIIIRAN: merged=2,600,000; insert_extracted=2,539,737; valid_in_frame=2,483,777; elapsed=2.6 min
+2026-12-02 00:59:09,737 | INFO | [PROGRESS] VIIIRAN: merged=2,700,000; insert_extracted=2,637,482; valid_in_frame=2,579,403; elapsed=2.7 min
+2026-12-02 00:59:15,595 | INFO | [PROGRESS] VIIIRAN: merged=2,800,000; insert_extracted=2,735,168; valid_in_frame=2,674,953; elapsed=2.8 min
+2026-12-02 00:59:21,439 | INFO | [PROGRESS] VIIIRAN: merged=2,900,000; insert_extracted=2,832,803; valid_in_frame=2,770,463; elapsed=2.9 min
+2026-12-02 00:59:27,937 | INFO | [PROGRESS] VIIIRAN: merged=3,000,000; insert_extracted=2,930,527; valid_in_frame=2,866,073; elapsed=3.0 min
+2026-12-02 00:59:33,782 | INFO | [PROGRESS] VIIIRAN: merged=3,100,000; insert_extracted=3,028,229; valid_in_frame=2,961,623; elapsed=3.1 min
+2026-12-02 00:59:39,628 | INFO | [PROGRESS] VIIIRAN: merged=3,200,000; insert_extracted=3,125,886; valid_in_frame=3,057,214; elapsed=3.2 min
+2026-12-02 00:59:45,473 | INFO | [PROGRESS] VIIIRAN: merged=3,300,000; insert_extracted=3,223,615; valid_in_frame=3,152,960; elapsed=3.3 min
+2026-12-02 00:59:51,483 | INFO | [PROGRESS] VIIIRAN: merged=3,400,000; insert_extracted=3,321,245; valid_in_frame=3,248,481; elapsed=3.4 min
+2026-12-02 00:59:57,305 | INFO | [PROGRESS] VIIIRAN: merged=3,500,000; insert_extracted=3,418,914; valid_in_frame=3,344,067; elapsed=3.5 min
+2026-12-02 01:00:03,133 | INFO | [PROGRESS] VIIIRAN: merged=3,600,000; insert_extracted=3,516,534; valid_in_frame=3,439,515; elapsed=3.6 min
+2026-12-02 01:00:08,960 | INFO | [PROGRESS] VIIIRAN: merged=3,700,000; insert_extracted=3,614,159; valid_in_frame=3,534,918; elapsed=3.7 min
+2026-12-02 01:00:14,782 | INFO | [PROGRESS] VIIIRAN: merged=3,800,000; insert_extracted=3,711,870; valid_in_frame=3,630,536; elapsed=3.8 min
+2026-12-02 01:00:21,433 | INFO | [PROGRESS] VIIIRAN: merged=3,900,000; insert_extracted=3,809,651; valid_in_frame=3,726,187; elapsed=3.9 min
+2026-12-02 01:00:27,262 | INFO | [PROGRESS] VIIIRAN: merged=4,000,000; insert_extracted=3,907,353; valid_in_frame=3,821,729; elapsed=4.0 min
+2026-12-02 01:00:33,086 | INFO | [PROGRESS] VIIIRAN: merged=4,100,000; insert_extracted=4,005,102; valid_in_frame=3,917,349; elapsed=4.1 min
+2026-12-02 01:00:38,909 | INFO | [PROGRESS] VIIIRAN: merged=4,200,000; insert_extracted=4,102,819; valid_in_frame=4,012,983; elapsed=4.2 min
+2026-12-02 01:00:44,742 | INFO | [PROGRESS] VIIIRAN: merged=4,300,000; insert_extracted=4,200,469; valid_in_frame=4,108,527; elapsed=4.3 min
+2026-12-02 01:00:50,580 | INFO | [PROGRESS] VIIIRAN: merged=4,400,000; insert_extracted=4,298,124; valid_in_frame=4,204,015; elapsed=4.4 min
+2026-12-02 01:00:56,420 | INFO | [PROGRESS] VIIIRAN: merged=4,500,000; insert_extracted=4,395,846; valid_in_frame=4,299,567; elapsed=4.5 min
+2026-12-02 01:01:02,256 | INFO | [PROGRESS] VIIIRAN: merged=4,600,000; insert_extracted=4,493,476; valid_in_frame=4,395,135; elapsed=4.6 min
+2026-12-02 01:01:08,106 | INFO | [PROGRESS] VIIIRAN: merged=4,700,000; insert_extracted=4,591,168; valid_in_frame=4,490,626; elapsed=4.7 min
+2026-12-02 01:01:13,934 | INFO | [PROGRESS] VIIIRAN: merged=4,800,000; insert_extracted=4,688,906; valid_in_frame=4,586,271; elapsed=4.8 min
+2026-12-02 01:01:19,768 | INFO | [PROGRESS] VIIIRAN: merged=4,900,000; insert_extracted=4,786,589; valid_in_frame=4,681,825; elapsed=4.9 min
+2026-12-02 01:01:25,613 | INFO | [PROGRESS] VIIIRAN: merged=5,000,000; insert_extracted=4,884,246; valid_in_frame=4,777,345; elapsed=4.9 min
+2026-12-02 01:01:32,474 | INFO | [PROGRESS] VIIIRAN: merged=5,100,000; insert_extracted=4,981,935; valid_in_frame=4,872,954; elapsed=5.1 min
+2026-12-02 01:01:44,160 | INFO | [PROGRESS] VIIIRAN: merged=5,300,000; insert_extracted=5,177,333; valid_in_frame=5,064,153; elapsed=5.3 min
+2026-12-02 01:01:49,995 | INFO | [PROGRESS] VIIIRAN: merged=5,400,000; insert_extracted=5,275,025; valid_in_frame=5,159,732; elapsed=5.4 min
+2026-12-02 01:01:55,827 | INFO | [PROGRESS] VIIIRAN: merged=5,500,000; insert_extracted=5,372,715; valid_in_frame=5,255,339; elapsed=5.5 min
+2026-12-02 01:02:07,499 | INFO | [PROGRESS] VIIIRAN: merged=5,700,000; insert_extracted=5,568,071; valid_in_frame=5,446,472; elapsed=5.6 min
+2026-12-02 01:02:13,357 | INFO | [PROGRESS] VIIIRAN: merged=5,800,000; insert_extracted=5,665,688; valid_in_frame=5,541,924; elapsed=5.7 min
+2026-12-02 01:02:19,199 | INFO | [PROGRESS] VIIIRAN: merged=5,900,000; insert_extracted=5,763,347; valid_in_frame=5,637,385; elapsed=5.8 min
+2026-12-02 01:02:25,029 | INFO | [PROGRESS] VIIIRAN: merged=6,000,000; insert_extracted=5,861,089; valid_in_frame=5,733,073; elapsed=5.9 min
+2026-12-02 01:02:30,906 | INFO | [PROGRESS] VIIIRAN: merged=6,100,000; insert_extracted=5,958,710; valid_in_frame=5,828,626; elapsed=6.0 min
+2026-12-02 01:02:36,763 | INFO | [PROGRESS] VIIIRAN: merged=6,200,000; insert_extracted=6,056,340; valid_in_frame=5,924,088; elapsed=6.1 min
+2026-12-02 01:02:42,607 | INFO | [PROGRESS] VIIIRAN: merged=6,300,000; insert_extracted=6,154,122; valid_in_frame=6,019,671; elapsed=6.2 min
+2026-12-02 01:02:45,913 | INFO | [DONE] VIIIRAN: merged reads=6,356,703
+2026-12-02 01:02:45,913 | INFO | [DONE] VIIIRAN: anchor extracted=6,209,559
+2026-12-02 01:02:45,913 | INFO | [DONE] VIIIRAN: in-frame valid inserts=6,073,870
+2026-12-02 01:02:45,913 | INFO | [DONE] VIIIRAN: unique translated peptides=4,811,766
+2026-12-02 01:03:19,827 | INFO | [SAVE] Writing VIIIRAN peptide counts: 4,811,766 rows -> /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/VIIIRAN/VIIIRAN_peptide_counts.csv.gz
+2026-12-02 01:03:50,656 | INFO | [SAVE] Completed VIIIRAN peptide counts: 36.7 MB
+2026-12-02 01:07:07,276 | INFO | [PLOT] Completed plots for VIIIRAN
+2026-12-02 01:07:07,278 | INFO | [SAVE] Writing VIIIRAN ambiguous peptide matches: 1 rows -> /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/VIIIRAN/VIIIRAN_ambiguous_matches.csv.gz
+2026-12-02 01:07:07,278 | INFO | [SAVE] Completed VIIIRAN ambiguous peptide matches: 0.0 MB
+2026-12-02 01:07:07,406 | INFO | [SAVE] Summary workbook: /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/VIIIRAN/VIIIRAN_analysis.xlsx
+2026-12-02 01:07:07,406 | INFO | [MAIN] Finished VIIIRAN (8/8)
+2026-12-02 01:07:08,291 | INFO | [MEMORY] Released per-sample objects after VIIIRAN
+2026-12-02 01:07:09,295 | INFO | ==========================================================================================
+2026-12-02 01:07:09,295 | INFO | [SUCCESS] All configured samples completed.
+2026-12-02 01:07:09,295 | INFO | [OUTPUT] /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis
+2026-12-02 01:07:09,295 | INFO | [OUTPUT] Combined summary workbook: /home/h666/software/data/AAVmonomerdisplay_PSSMlib/AAV_peplib_analysis/ALL_samples_AAVpeplib_summary.xlsx
+2026-12-02 01:07:09,295 | INFO | [OUTPUT] Full peptide tables: <sample>/<sample>_peptide_counts.csv.gz
+2026-12-02 01:07:09,295 | INFO | [NOTE] Review per-sample fastp HTML reports and QC_summary before interpretation.
+2026-12-02 01:07:09,295 | INFO | ==========================================================================================

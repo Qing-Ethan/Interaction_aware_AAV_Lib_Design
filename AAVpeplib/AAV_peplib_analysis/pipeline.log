@@ -1,0 +1,804 @@
+2026-11-29 12:52:22,042 | INFO | ==========================================================================================
+2026-11-29 12:52:22,042 | INFO | [START] AAV peptide library analysis
+2026-11-29 12:52:22,042 | INFO | [CONFIG] INPUT_DIR=G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\fastq
+2026-11-29 12:52:22,042 | INFO | [CONFIG] MOTIF_FILE=G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_pepmotif_template.xlsx
+2026-11-29 12:52:22,042 | INFO | [CONFIG] OUTPUT_DIR=G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis
+2026-11-29 12:52:22,042 | INFO | [CONFIG] samples=['BP1', 'BP2', 'P0', 'Pep', 'Ran', 'TP1', 'TP24', 'TP28']
+2026-11-29 12:52:22,052 | INFO | [CONFIG] Full peptide tables are stored as per-sample CSV.GZ files.
+2026-11-29 12:52:22,052 | INFO | [CONFIG] Excel workbooks contain summary tables only.
+2026-11-29 12:52:22,052 | INFO | [CONFIG] RESUME_FROM_SAVED_TABLES=True
+2026-11-29 12:52:22,052 | INFO | ==========================================================================================
+2026-11-29 12:52:22,061 | INFO | [CHECK] C:\tools\fastp\fastp.exe: ['fastp 1.3.3']
+2026-11-29 12:52:22,362 | INFO | [MOTIF] Loaded 113 motifs from G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_pepmotif_template.xlsx
+2026-11-29 12:52:22,362 | INFO | [MAIN] Sample 1/8: BP1
+2026-11-29 12:52:22,362 | INFO | [PROCESS] No complete saved table set for BP1; processing FASTQ.
+2026-11-29 12:52:22,362 | INFO | ==============================================================================
+2026-11-29 12:52:22,362 | INFO | [SAMPLE] START BP1
+2026-11-29 12:52:22,364 | INFO | ==============================================================================
+2026-11-29 12:52:22,364 | INFO | [INPUT] R1=G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\fastq\AAVpeplibBP1_R1.fastq.gz (359.9 MB)
+2026-11-29 12:52:22,364 | INFO | [INPUT] R2=G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\fastq\AAVpeplibBP1_R2.fastq.gz (343.4 MB)
+2026-11-29 12:52:22,364 | INFO | [FASTP] Starting QC + PE merge for BP1
+2026-11-29 12:52:22,364 | INFO | [FASTP] C:\tools\fastp\fastp.exe -i G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\fastq\AAVpeplibBP1_R1.fastq.gz -I G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\fastq\AAVpeplibBP1_R2.fastq.gz -o G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\BP1\BP1.unmerged_R1.fastq.gz -O G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\BP1\BP1.unmerged_R2.fastq.gz --merge --merged_out G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\BP1\BP1.merged.fastq.gz --disable_adapter_trimming --qualified_quality_phred 20 --unqualified_percent_limit 20 --n_base_limit 0 --length_required 40 --thread 6 --json G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\BP1\BP1.fastp.json --html G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\BP1\BP1.fastp.html --verbose
+2026-11-29 12:52:40,084 | INFO | [FASTP] Completed BP1 in 0.30 min
+2026-11-29 12:52:40,084 | INFO | [JSON] Reading fastp report: G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\BP1\BP1.fastp.json
+2026-11-29 12:52:40,087 | INFO | [WARNING] Invalid JSON escape detected: line=317, column=44, position=107219
+2026-11-29 12:52:40,087 | INFO | [JSON DEBUG] Problematic line: '\t"command": "C:\\tools\\fastp\\fastp.exe -i G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\fastq\\AAVpeplibBP1_R1.fastq.gz -I G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\fastq\\AAVpeplibBP1_R2.fastq.gz -o G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\AAV_peplib_analysis\\BP1\\BP1.unmerged_R1.fastq.gz -O G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\AAV_peplib_analysis\\BP1\\BP1.unmerged_R2.fastq.gz --merge --merged_out G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\AAV_peplib_analysis\\BP1\\BP1.merged.fastq.gz --disable_adapter_trimming --qualified_quality_phred 20 --unqualified_percent_limit 20 --n_base_limit 0 --length_required 40 --thread 6 --json G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\AAV_peplib_analysis\\BP1\\BP1.fastp.json --html G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\AAV_peplib_analysis\\BP1\\BP1.fastp.html --verbose "'
+2026-11-29 12:52:40,089 | INFO | [JSON] Successfully recovered JSON after fixing invalid backslash escapes
+2026-11-29 12:52:40,089 | INFO | [JSON] QC summary loaded: raw_reads=15,073,352, filtered_reads=7,384,539
+2026-11-29 12:52:40,089 | INFO | [QC] raw reads total (R1+R2)=15,073,352
+2026-11-29 12:52:40,089 | INFO | [QC] after-filter reads total (R1+R2)=7,384,539
+2026-11-29 12:52:40,089 | INFO | [MERGE] Counting merged reads and extracting peptide inserts from G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\BP1\BP1.merged.fastq.gz
+2026-11-29 12:52:58,871 | INFO | [PROGRESS] BP1: merged=200,000; insert_extracted=197,663; valid_in_frame=190,616; elapsed=0.3 min
+2026-11-29 12:53:08,008 | INFO | [PROGRESS] BP1: merged=300,000; insert_extracted=296,525; valid_in_frame=285,863; elapsed=0.5 min
+2026-11-29 12:53:17,061 | INFO | [PROGRESS] BP1: merged=400,000; insert_extracted=395,373; valid_in_frame=381,157; elapsed=0.6 min
+2026-11-29 12:53:26,326 | INFO | [PROGRESS] BP1: merged=500,000; insert_extracted=494,194; valid_in_frame=476,403; elapsed=0.8 min
+2026-11-29 12:53:35,379 | INFO | [PROGRESS] BP1: merged=600,000; insert_extracted=593,088; valid_in_frame=571,710; elapsed=0.9 min
+2026-11-29 12:53:44,359 | INFO | [PROGRESS] BP1: merged=700,000; insert_extracted=691,940; valid_in_frame=666,918; elapsed=1.1 min
+2026-11-29 12:53:53,351 | INFO | [PROGRESS] BP1: merged=800,000; insert_extracted=790,764; valid_in_frame=762,210; elapsed=1.2 min
+2026-11-29 12:54:02,426 | INFO | [PROGRESS] BP1: merged=900,000; insert_extracted=889,660; valid_in_frame=857,562; elapsed=1.4 min
+2026-11-29 12:54:11,403 | INFO | [PROGRESS] BP1: merged=1,000,000; insert_extracted=988,493; valid_in_frame=952,825; elapsed=1.5 min
+2026-11-29 12:54:20,380 | INFO | [PROGRESS] BP1: merged=1,100,000; insert_extracted=1,087,323; valid_in_frame=1,048,091; elapsed=1.7 min
+2026-11-29 12:54:29,337 | INFO | [PROGRESS] BP1: merged=1,200,000; insert_extracted=1,186,149; valid_in_frame=1,143,372; elapsed=1.8 min
+2026-11-29 12:54:47,308 | INFO | [PROGRESS] BP1: merged=1,400,000; insert_extracted=1,383,874; valid_in_frame=1,333,923; elapsed=2.1 min
+2026-11-29 12:55:05,368 | INFO | [PROGRESS] BP1: merged=1,600,000; insert_extracted=1,581,611; valid_in_frame=1,524,305; elapsed=2.4 min
+2026-11-29 12:55:14,345 | INFO | [PROGRESS] BP1: merged=1,700,000; insert_extracted=1,680,465; valid_in_frame=1,619,565; elapsed=2.6 min
+2026-11-29 12:55:23,333 | INFO | [PROGRESS] BP1: merged=1,800,000; insert_extracted=1,779,292; valid_in_frame=1,714,836; elapsed=2.7 min
+2026-11-29 12:55:32,307 | INFO | [PROGRESS] BP1: merged=1,900,000; insert_extracted=1,878,130; valid_in_frame=1,810,140; elapsed=2.9 min
+2026-11-29 12:55:41,263 | INFO | [PROGRESS] BP1: merged=2,000,000; insert_extracted=1,976,946; valid_in_frame=1,905,415; elapsed=3.0 min
+2026-11-29 12:55:50,220 | INFO | [PROGRESS] BP1: merged=2,100,000; insert_extracted=2,075,873; valid_in_frame=2,000,719; elapsed=3.2 min
+2026-11-29 12:55:59,199 | INFO | [PROGRESS] BP1: merged=2,200,000; insert_extracted=2,174,730; valid_in_frame=2,096,011; elapsed=3.3 min
+2026-11-29 12:56:08,157 | INFO | [PROGRESS] BP1: merged=2,300,000; insert_extracted=2,273,567; valid_in_frame=2,191,349; elapsed=3.5 min
+2026-11-29 12:56:17,114 | INFO | [PROGRESS] BP1: merged=2,400,000; insert_extracted=2,372,425; valid_in_frame=2,286,572; elapsed=3.6 min
+2026-11-29 12:56:26,066 | INFO | [PROGRESS] BP1: merged=2,500,000; insert_extracted=2,471,329; valid_in_frame=2,381,875; elapsed=3.8 min
+2026-11-29 12:56:35,031 | INFO | [PROGRESS] BP1: merged=2,600,000; insert_extracted=2,570,225; valid_in_frame=2,477,197; elapsed=3.9 min
+2026-11-29 12:56:44,115 | INFO | [PROGRESS] BP1: merged=2,700,000; insert_extracted=2,669,086; valid_in_frame=2,572,325; elapsed=4.1 min
+2026-11-29 12:56:53,088 | INFO | [PROGRESS] BP1: merged=2,800,000; insert_extracted=2,767,928; valid_in_frame=2,667,716; elapsed=4.2 min
+2026-11-29 12:57:11,012 | INFO | [PROGRESS] BP1: merged=3,000,000; insert_extracted=2,965,673; valid_in_frame=2,858,367; elapsed=4.5 min
+2026-11-29 12:57:19,966 | INFO | [PROGRESS] BP1: merged=3,100,000; insert_extracted=3,064,609; valid_in_frame=2,953,681; elapsed=4.7 min
+2026-11-29 12:57:28,899 | INFO | [PROGRESS] BP1: merged=3,200,000; insert_extracted=3,163,446; valid_in_frame=3,048,929; elapsed=4.8 min
+2026-11-29 12:57:37,890 | INFO | [PROGRESS] BP1: merged=3,300,000; insert_extracted=3,262,333; valid_in_frame=3,144,454; elapsed=5.0 min
+2026-11-29 12:57:46,829 | INFO | [PROGRESS] BP1: merged=3,400,000; insert_extracted=3,361,176; valid_in_frame=3,239,843; elapsed=5.1 min
+2026-11-29 12:58:14,648 | INFO | [PROGRESS] BP1: merged=3,700,000; insert_extracted=3,657,767; valid_in_frame=3,525,836; elapsed=5.6 min
+2026-11-29 12:58:35,274 | INFO | [PROGRESS] BP1: merged=3,900,000; insert_extracted=3,855,428; valid_in_frame=3,716,487; elapsed=5.9 min
+2026-11-29 12:58:44,868 | INFO | [PROGRESS] BP1: merged=4,000,000; insert_extracted=3,954,246; valid_in_frame=3,811,669; elapsed=6.1 min
+2026-11-29 12:58:54,266 | INFO | [PROGRESS] BP1: merged=4,100,000; insert_extracted=4,053,139; valid_in_frame=3,907,045; elapsed=6.2 min
+2026-11-29 12:59:03,686 | INFO | [PROGRESS] BP1: merged=4,200,000; insert_extracted=4,151,925; valid_in_frame=4,002,148; elapsed=6.4 min
+2026-11-29 12:59:13,370 | INFO | [PROGRESS] BP1: merged=4,300,000; insert_extracted=4,250,755; valid_in_frame=4,097,309; elapsed=6.6 min
+2026-11-29 12:59:34,997 | INFO | [PROGRESS] BP1: merged=4,500,000; insert_extracted=4,448,477; valid_in_frame=4,287,993; elapsed=6.9 min
+2026-11-29 12:59:44,702 | INFO | [PROGRESS] BP1: merged=4,600,000; insert_extracted=4,547,316; valid_in_frame=4,383,324; elapsed=7.1 min
+2026-11-29 12:59:54,073 | INFO | [PROGRESS] BP1: merged=4,700,000; insert_extracted=4,646,161; valid_in_frame=4,478,553; elapsed=7.2 min
+2026-11-29 13:00:12,608 | INFO | [PROGRESS] BP1: merged=4,900,000; insert_extracted=4,843,869; valid_in_frame=4,669,171; elapsed=7.5 min
+2026-11-29 13:00:21,842 | INFO | [PROGRESS] BP1: merged=5,000,000; insert_extracted=4,942,735; valid_in_frame=4,764,462; elapsed=7.7 min
+2026-11-29 13:00:30,840 | INFO | [PROGRESS] BP1: merged=5,100,000; insert_extracted=5,041,640; valid_in_frame=4,859,742; elapsed=7.8 min
+2026-11-29 13:00:39,838 | INFO | [PROGRESS] BP1: merged=5,200,000; insert_extracted=5,140,583; valid_in_frame=4,955,122; elapsed=8.0 min
+2026-11-29 13:00:49,028 | INFO | [PROGRESS] BP1: merged=5,300,000; insert_extracted=5,239,506; valid_in_frame=5,050,463; elapsed=8.1 min
+2026-11-29 13:00:58,040 | INFO | [PROGRESS] BP1: merged=5,400,000; insert_extracted=5,338,325; valid_in_frame=5,145,635; elapsed=8.3 min
+2026-11-29 13:01:07,006 | INFO | [PROGRESS] BP1: merged=5,500,000; insert_extracted=5,437,159; valid_in_frame=5,240,831; elapsed=8.4 min
+2026-11-29 13:01:15,956 | INFO | [PROGRESS] BP1: merged=5,600,000; insert_extracted=5,536,051; valid_in_frame=5,336,196; elapsed=8.6 min
+2026-11-29 13:01:24,967 | INFO | [PROGRESS] BP1: merged=5,700,000; insert_extracted=5,634,839; valid_in_frame=5,431,459; elapsed=8.7 min
+2026-11-29 13:01:33,956 | INFO | [PROGRESS] BP1: merged=5,800,000; insert_extracted=5,733,707; valid_in_frame=5,526,802; elapsed=8.9 min
+2026-11-29 13:01:42,910 | INFO | [PROGRESS] BP1: merged=5,900,000; insert_extracted=5,832,514; valid_in_frame=5,622,061; elapsed=9.0 min
+2026-11-29 13:01:51,882 | INFO | [PROGRESS] BP1: merged=6,000,000; insert_extracted=5,931,376; valid_in_frame=5,717,450; elapsed=9.2 min
+2026-11-29 13:02:00,868 | INFO | [PROGRESS] BP1: merged=6,100,000; insert_extracted=6,030,236; valid_in_frame=5,812,739; elapsed=9.3 min
+2026-11-29 13:02:09,861 | INFO | [PROGRESS] BP1: merged=6,200,000; insert_extracted=6,129,071; valid_in_frame=5,907,977; elapsed=9.5 min
+2026-11-29 13:02:18,894 | INFO | [PROGRESS] BP1: merged=6,300,000; insert_extracted=6,227,969; valid_in_frame=6,003,242; elapsed=9.6 min
+2026-11-29 13:02:27,858 | INFO | [PROGRESS] BP1: merged=6,400,000; insert_extracted=6,326,779; valid_in_frame=6,098,501; elapsed=9.8 min
+2026-11-29 13:02:36,809 | INFO | [PROGRESS] BP1: merged=6,500,000; insert_extracted=6,425,609; valid_in_frame=6,193,739; elapsed=9.9 min
+2026-11-29 13:02:45,955 | INFO | [PROGRESS] BP1: merged=6,600,000; insert_extracted=6,524,434; valid_in_frame=6,288,971; elapsed=10.1 min
+2026-11-29 13:02:54,893 | INFO | [PROGRESS] BP1: merged=6,700,000; insert_extracted=6,623,258; valid_in_frame=6,384,169; elapsed=10.2 min
+2026-11-29 13:03:03,856 | INFO | [PROGRESS] BP1: merged=6,800,000; insert_extracted=6,722,117; valid_in_frame=6,479,428; elapsed=10.4 min
+2026-11-29 13:03:12,794 | INFO | [PROGRESS] BP1: merged=6,900,000; insert_extracted=6,821,010; valid_in_frame=6,574,702; elapsed=10.5 min
+2026-11-29 13:03:21,800 | INFO | [PROGRESS] BP1: merged=7,000,000; insert_extracted=6,919,867; valid_in_frame=6,669,991; elapsed=10.7 min
+2026-11-29 13:03:30,731 | INFO | [PROGRESS] BP1: merged=7,100,000; insert_extracted=7,018,662; valid_in_frame=6,765,291; elapsed=10.8 min
+2026-11-29 13:03:39,679 | INFO | [PROGRESS] BP1: merged=7,200,000; insert_extracted=7,117,557; valid_in_frame=6,860,600; elapsed=11.0 min
+2026-11-29 13:03:48,604 | INFO | [PROGRESS] BP1: merged=7,300,000; insert_extracted=7,216,409; valid_in_frame=6,955,780; elapsed=11.1 min
+2026-11-29 13:03:56,165 | INFO | [DONE] BP1: merged reads=7,384,539
+2026-11-29 13:03:56,165 | INFO | [DONE] BP1: anchor extracted=7,300,019
+2026-11-29 13:03:56,165 | INFO | [DONE] BP1: in-frame valid inserts=7,036,253
+2026-11-29 13:03:56,165 | INFO | [DONE] BP1: unique translated peptides=727,143
+2026-11-29 13:04:17,836 | INFO | [SAVE] Writing BP1 peptide counts: 727,143 rows -> G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\BP1\BP1_peptide_counts.csv.gz
+2026-11-29 13:04:28,101 | INFO | [SAVE] Completed BP1 peptide counts: 15.0 MB
+2026-11-29 13:06:09,785 | INFO | [PLOT] Completed plots for BP1
+2026-11-29 13:06:09,803 | INFO | [SAVE] Writing BP1 ambiguous peptide matches: 32,514 rows -> G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\BP1\BP1_ambiguous_matches.csv.gz
+2026-11-29 13:06:10,184 | INFO | [SAVE] Completed BP1 ambiguous peptide matches: 0.4 MB
+2026-11-29 13:06:17,484 | INFO | [SAVE] Summary workbook: G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\BP1\BP1_analysis.xlsx
+2026-11-29 13:06:17,487 | INFO | [MAIN] Finished BP1 (1/8)
+2026-11-29 13:06:17,836 | INFO | [MEMORY] Released per-sample objects after BP1
+2026-11-29 13:06:17,836 | INFO | [MAIN] Sample 2/8: BP2
+2026-11-29 13:06:17,836 | INFO | [PROCESS] No complete saved table set for BP2; processing FASTQ.
+2026-11-29 13:06:17,838 | INFO | ==============================================================================
+2026-11-29 13:06:17,838 | INFO | [SAMPLE] START BP2
+2026-11-29 13:06:17,838 | INFO | ==============================================================================
+2026-11-29 13:06:17,838 | INFO | [INPUT] R1=G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\fastq\AAVpeplibBP2_R1.fastq.gz (423.2 MB)
+2026-11-29 13:06:17,838 | INFO | [INPUT] R2=G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\fastq\AAVpeplibBP2_R2.fastq.gz (397.5 MB)
+2026-11-29 13:06:17,838 | INFO | [FASTP] Starting QC + PE merge for BP2
+2026-11-29 13:06:17,838 | INFO | [FASTP] C:\tools\fastp\fastp.exe -i G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\fastq\AAVpeplibBP2_R1.fastq.gz -I G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\fastq\AAVpeplibBP2_R2.fastq.gz -o G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\BP2\BP2.unmerged_R1.fastq.gz -O G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\BP2\BP2.unmerged_R2.fastq.gz --merge --merged_out G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\BP2\BP2.merged.fastq.gz --disable_adapter_trimming --qualified_quality_phred 20 --unqualified_percent_limit 20 --n_base_limit 0 --length_required 40 --thread 6 --json G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\BP2\BP2.fastp.json --html G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\BP2\BP2.fastp.html --verbose
+2026-11-29 13:06:36,185 | INFO | [FASTP] Completed BP2 in 0.31 min
+2026-11-29 13:06:36,185 | INFO | [JSON] Reading fastp report: G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\BP2\BP2.fastp.json
+2026-11-29 13:06:36,186 | INFO | [WARNING] Invalid JSON escape detected: line=317, column=44, position=105919
+2026-11-29 13:06:36,186 | INFO | [JSON DEBUG] Problematic line: '\t"command": "C:\\tools\\fastp\\fastp.exe -i G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\fastq\\AAVpeplibBP2_R1.fastq.gz -I G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\fastq\\AAVpeplibBP2_R2.fastq.gz -o G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\AAV_peplib_analysis\\BP2\\BP2.unmerged_R1.fastq.gz -O G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\AAV_peplib_analysis\\BP2\\BP2.unmerged_R2.fastq.gz --merge --merged_out G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\AAV_peplib_analysis\\BP2\\BP2.merged.fastq.gz --disable_adapter_trimming --qualified_quality_phred 20 --unqualified_percent_limit 20 --n_base_limit 0 --length_required 40 --thread 6 --json G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\AAV_peplib_analysis\\BP2\\BP2.fastp.json --html G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\AAV_peplib_analysis\\BP2\\BP2.fastp.html --verbose "'
+2026-11-29 13:06:36,188 | INFO | [JSON] Successfully recovered JSON after fixing invalid backslash escapes
+2026-11-29 13:06:36,188 | INFO | [JSON] QC summary loaded: raw_reads=18,852,400, filtered_reads=9,255,758
+2026-11-29 13:06:36,188 | INFO | [QC] raw reads total (R1+R2)=18,852,400
+2026-11-29 13:06:36,188 | INFO | [QC] after-filter reads total (R1+R2)=9,255,758
+2026-11-29 13:06:36,188 | INFO | [MERGE] Counting merged reads and extracting peptide inserts from G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\BP2\BP2.merged.fastq.gz
+2026-11-29 13:06:42,871 | INFO | [PROGRESS] BP2: merged=100,000; insert_extracted=98,869; valid_in_frame=88,942; elapsed=0.1 min
+2026-11-29 13:06:49,550 | INFO | [PROGRESS] BP2: merged=200,000; insert_extracted=197,673; valid_in_frame=177,804; elapsed=0.2 min
+2026-11-29 13:06:56,236 | INFO | [PROGRESS] BP2: merged=300,000; insert_extracted=296,559; valid_in_frame=266,653; elapsed=0.3 min
+2026-11-29 13:07:02,946 | INFO | [PROGRESS] BP2: merged=400,000; insert_extracted=395,340; valid_in_frame=355,541; elapsed=0.4 min
+2026-11-29 13:07:09,615 | INFO | [PROGRESS] BP2: merged=500,000; insert_extracted=494,148; valid_in_frame=444,468; elapsed=0.6 min
+2026-11-29 13:07:16,273 | INFO | [PROGRESS] BP2: merged=600,000; insert_extracted=593,000; valid_in_frame=533,420; elapsed=0.7 min
+2026-11-29 13:07:22,990 | INFO | [PROGRESS] BP2: merged=700,000; insert_extracted=691,816; valid_in_frame=622,253; elapsed=0.8 min
+2026-11-29 13:07:43,226 | INFO | [PROGRESS] BP2: merged=1,000,000; insert_extracted=988,271; valid_in_frame=888,827; elapsed=1.1 min
+2026-11-29 13:07:50,282 | INFO | [PROGRESS] BP2: merged=1,100,000; insert_extracted=1,087,123; valid_in_frame=977,755; elapsed=1.2 min
+2026-11-29 13:08:10,978 | INFO | [PROGRESS] BP2: merged=1,400,000; insert_extracted=1,383,510; valid_in_frame=1,244,122; elapsed=1.6 min
+2026-11-29 13:08:17,858 | INFO | [PROGRESS] BP2: merged=1,500,000; insert_extracted=1,482,403; valid_in_frame=1,333,156; elapsed=1.7 min
+2026-11-29 13:08:24,702 | INFO | [PROGRESS] BP2: merged=1,600,000; insert_extracted=1,581,238; valid_in_frame=1,421,998; elapsed=1.8 min
+2026-11-29 13:08:31,427 | INFO | [PROGRESS] BP2: merged=1,700,000; insert_extracted=1,680,100; valid_in_frame=1,510,852; elapsed=1.9 min
+2026-11-29 13:08:38,206 | INFO | [PROGRESS] BP2: merged=1,800,000; insert_extracted=1,778,906; valid_in_frame=1,599,542; elapsed=2.0 min
+2026-11-29 13:08:44,919 | INFO | [PROGRESS] BP2: merged=1,900,000; insert_extracted=1,877,780; valid_in_frame=1,688,471; elapsed=2.1 min
+2026-11-29 13:08:51,573 | INFO | [PROGRESS] BP2: merged=2,000,000; insert_extracted=1,976,617; valid_in_frame=1,777,198; elapsed=2.3 min
+2026-11-29 13:08:58,258 | INFO | [PROGRESS] BP2: merged=2,100,000; insert_extracted=2,075,480; valid_in_frame=1,866,116; elapsed=2.4 min
+2026-11-29 13:09:04,926 | INFO | [PROGRESS] BP2: merged=2,200,000; insert_extracted=2,174,332; valid_in_frame=1,955,175; elapsed=2.5 min
+2026-11-29 13:09:11,573 | INFO | [PROGRESS] BP2: merged=2,300,000; insert_extracted=2,273,171; valid_in_frame=2,044,018; elapsed=2.6 min
+2026-11-29 13:09:18,217 | INFO | [PROGRESS] BP2: merged=2,400,000; insert_extracted=2,372,037; valid_in_frame=2,132,833; elapsed=2.7 min
+2026-11-29 13:09:38,355 | INFO | [PROGRESS] BP2: merged=2,700,000; insert_extracted=2,668,526; valid_in_frame=2,399,547; elapsed=3.0 min
+2026-11-29 13:09:45,012 | INFO | [PROGRESS] BP2: merged=2,800,000; insert_extracted=2,767,366; valid_in_frame=2,488,326; elapsed=3.1 min
+2026-11-29 13:09:51,671 | INFO | [PROGRESS] BP2: merged=2,900,000; insert_extracted=2,866,154; valid_in_frame=2,577,162; elapsed=3.3 min
+2026-11-29 13:09:58,357 | INFO | [PROGRESS] BP2: merged=3,000,000; insert_extracted=2,965,000; valid_in_frame=2,666,305; elapsed=3.4 min
+2026-11-29 13:10:05,055 | INFO | [PROGRESS] BP2: merged=3,100,000; insert_extracted=3,063,802; valid_in_frame=2,755,338; elapsed=3.5 min
+2026-11-29 13:10:11,713 | INFO | [PROGRESS] BP2: merged=3,200,000; insert_extracted=3,162,631; valid_in_frame=2,844,268; elapsed=3.6 min
+2026-11-29 13:10:18,375 | INFO | [PROGRESS] BP2: merged=3,300,000; insert_extracted=3,261,488; valid_in_frame=2,933,313; elapsed=3.7 min
+2026-11-29 13:10:25,076 | INFO | [PROGRESS] BP2: merged=3,400,000; insert_extracted=3,360,331; valid_in_frame=3,022,356; elapsed=3.8 min
+2026-11-29 13:10:38,405 | INFO | [PROGRESS] BP2: merged=3,600,000; insert_extracted=3,557,918; valid_in_frame=3,200,067; elapsed=4.0 min
+2026-11-29 13:10:45,047 | INFO | [PROGRESS] BP2: merged=3,700,000; insert_extracted=3,656,809; valid_in_frame=3,289,159; elapsed=4.1 min
+2026-11-29 13:10:51,706 | INFO | [PROGRESS] BP2: merged=3,800,000; insert_extracted=3,755,670; valid_in_frame=3,378,388; elapsed=4.3 min
+2026-11-29 13:11:05,062 | INFO | [PROGRESS] BP2: merged=4,000,000; insert_extracted=3,953,154; valid_in_frame=3,555,939; elapsed=4.5 min
+2026-11-29 13:11:11,720 | INFO | [PROGRESS] BP2: merged=4,100,000; insert_extracted=4,052,050; valid_in_frame=3,644,809; elapsed=4.6 min
+2026-11-29 13:11:25,081 | INFO | [PROGRESS] BP2: merged=4,300,000; insert_extracted=4,249,649; valid_in_frame=3,822,639; elapsed=4.8 min
+2026-11-29 13:11:31,856 | INFO | [PROGRESS] BP2: merged=4,400,000; insert_extracted=4,348,437; valid_in_frame=3,911,484; elapsed=4.9 min
+2026-11-29 13:11:38,648 | INFO | [PROGRESS] BP2: merged=4,500,000; insert_extracted=4,447,259; valid_in_frame=4,000,444; elapsed=5.0 min
+2026-11-29 13:11:45,321 | INFO | [PROGRESS] BP2: merged=4,600,000; insert_extracted=4,546,031; valid_in_frame=4,089,090; elapsed=5.2 min
+2026-11-29 13:11:52,017 | INFO | [PROGRESS] BP2: merged=4,700,000; insert_extracted=4,644,846; valid_in_frame=4,177,853; elapsed=5.3 min
+2026-11-29 13:11:58,672 | INFO | [PROGRESS] BP2: merged=4,800,000; insert_extracted=4,743,683; valid_in_frame=4,266,534; elapsed=5.4 min
+2026-11-29 13:12:05,321 | INFO | [PROGRESS] BP2: merged=4,900,000; insert_extracted=4,842,529; valid_in_frame=4,355,387; elapsed=5.5 min
+2026-11-29 13:12:12,008 | INFO | [PROGRESS] BP2: merged=5,000,000; insert_extracted=4,941,372; valid_in_frame=4,444,245; elapsed=5.6 min
+2026-11-29 13:12:18,698 | INFO | [PROGRESS] BP2: merged=5,100,000; insert_extracted=5,040,154; valid_in_frame=4,532,891; elapsed=5.7 min
+2026-11-29 13:12:25,361 | INFO | [PROGRESS] BP2: merged=5,200,000; insert_extracted=5,139,009; valid_in_frame=4,621,758; elapsed=5.8 min
+2026-11-29 13:12:32,026 | INFO | [PROGRESS] BP2: merged=5,300,000; insert_extracted=5,237,754; valid_in_frame=4,710,424; elapsed=5.9 min
+2026-11-29 13:12:38,674 | INFO | [PROGRESS] BP2: merged=5,400,000; insert_extracted=5,336,626; valid_in_frame=4,799,326; elapsed=6.0 min
+2026-11-29 13:12:45,328 | INFO | [PROGRESS] BP2: merged=5,500,000; insert_extracted=5,435,501; valid_in_frame=4,888,354; elapsed=6.2 min
+2026-11-29 13:12:51,981 | INFO | [PROGRESS] BP2: merged=5,600,000; insert_extracted=5,534,316; valid_in_frame=4,977,297; elapsed=6.3 min
+2026-11-29 13:12:58,685 | INFO | [PROGRESS] BP2: merged=5,700,000; insert_extracted=5,633,143; valid_in_frame=5,066,179; elapsed=6.4 min
+2026-11-29 13:13:05,363 | INFO | [PROGRESS] BP2: merged=5,800,000; insert_extracted=5,731,948; valid_in_frame=5,155,018; elapsed=6.5 min
+2026-11-29 13:13:12,049 | INFO | [PROGRESS] BP2: merged=5,900,000; insert_extracted=5,830,810; valid_in_frame=5,244,062; elapsed=6.6 min
+2026-11-29 13:13:18,727 | INFO | [PROGRESS] BP2: merged=6,000,000; insert_extracted=5,929,563; valid_in_frame=5,332,797; elapsed=6.7 min
+2026-11-29 13:13:25,454 | INFO | [PROGRESS] BP2: merged=6,100,000; insert_extracted=6,028,363; valid_in_frame=5,421,756; elapsed=6.8 min
+2026-11-29 13:13:32,166 | INFO | [PROGRESS] BP2: merged=6,200,000; insert_extracted=6,127,157; valid_in_frame=5,510,703; elapsed=6.9 min
+2026-11-29 13:13:38,855 | INFO | [PROGRESS] BP2: merged=6,300,000; insert_extracted=6,225,943; valid_in_frame=5,599,503; elapsed=7.0 min
+2026-11-29 13:13:58,841 | INFO | [PROGRESS] BP2: merged=6,600,000; insert_extracted=6,522,396; valid_in_frame=5,865,884; elapsed=7.4 min
+2026-11-29 13:14:12,174 | INFO | [PROGRESS] BP2: merged=6,800,000; insert_extracted=6,720,120; valid_in_frame=6,043,809; elapsed=7.6 min
+2026-11-29 13:14:18,834 | INFO | [PROGRESS] BP2: merged=6,900,000; insert_extracted=6,818,961; valid_in_frame=6,132,612; elapsed=7.7 min
+2026-11-29 13:14:25,789 | INFO | [PROGRESS] BP2: merged=7,000,000; insert_extracted=6,917,722; valid_in_frame=6,221,688; elapsed=7.8 min
+2026-11-29 13:14:39,299 | INFO | [PROGRESS] BP2: merged=7,200,000; insert_extracted=7,115,391; valid_in_frame=6,399,137; elapsed=8.1 min
+2026-11-29 13:14:45,941 | INFO | [PROGRESS] BP2: merged=7,300,000; insert_extracted=7,214,209; valid_in_frame=6,487,940; elapsed=8.2 min
+2026-11-29 13:14:59,275 | INFO | [PROGRESS] BP2: merged=7,500,000; insert_extracted=7,411,813; valid_in_frame=6,665,775; elapsed=8.4 min
+2026-11-29 13:15:05,933 | INFO | [PROGRESS] BP2: merged=7,600,000; insert_extracted=7,510,648; valid_in_frame=6,754,730; elapsed=8.5 min
+2026-11-29 13:15:12,777 | INFO | [PROGRESS] BP2: merged=7,700,000; insert_extracted=7,609,477; valid_in_frame=6,843,788; elapsed=8.6 min
+2026-11-29 13:15:20,253 | INFO | [PROGRESS] BP2: merged=7,800,000; insert_extracted=7,708,296; valid_in_frame=6,932,548; elapsed=8.7 min
+2026-11-29 13:15:27,290 | INFO | [PROGRESS] BP2: merged=7,900,000; insert_extracted=7,807,102; valid_in_frame=7,021,420; elapsed=8.9 min
+2026-11-29 13:15:35,960 | INFO | [PROGRESS] BP2: merged=8,000,000; insert_extracted=7,905,946; valid_in_frame=7,110,406; elapsed=9.0 min
+2026-11-29 13:15:43,152 | INFO | [PROGRESS] BP2: merged=8,100,000; insert_extracted=8,004,719; valid_in_frame=7,199,290; elapsed=9.1 min
+2026-11-29 13:15:51,628 | INFO | [PROGRESS] BP2: merged=8,200,000; insert_extracted=8,103,599; valid_in_frame=7,288,402; elapsed=9.3 min
+2026-11-29 13:15:59,738 | INFO | [PROGRESS] BP2: merged=8,300,000; insert_extracted=8,202,441; valid_in_frame=7,377,201; elapsed=9.4 min
+2026-11-29 13:16:08,613 | INFO | [PROGRESS] BP2: merged=8,400,000; insert_extracted=8,301,200; valid_in_frame=7,465,998; elapsed=9.5 min
+2026-11-29 13:16:15,812 | INFO | [PROGRESS] BP2: merged=8,500,000; insert_extracted=8,400,078; valid_in_frame=7,554,917; elapsed=9.7 min
+2026-11-29 13:16:23,716 | INFO | [PROGRESS] BP2: merged=8,600,000; insert_extracted=8,498,913; valid_in_frame=7,643,931; elapsed=9.8 min
+2026-11-29 13:16:31,370 | INFO | [PROGRESS] BP2: merged=8,700,000; insert_extracted=8,597,706; valid_in_frame=7,732,745; elapsed=9.9 min
+2026-11-29 13:16:39,655 | INFO | [PROGRESS] BP2: merged=8,800,000; insert_extracted=8,696,475; valid_in_frame=7,821,737; elapsed=10.1 min
+2026-11-29 13:16:47,835 | INFO | [PROGRESS] BP2: merged=8,900,000; insert_extracted=8,795,316; valid_in_frame=7,910,591; elapsed=10.2 min
+2026-11-29 13:16:56,002 | INFO | [PROGRESS] BP2: merged=9,000,000; insert_extracted=8,894,160; valid_in_frame=7,999,480; elapsed=10.3 min
+2026-11-29 13:17:04,174 | INFO | [PROGRESS] BP2: merged=9,100,000; insert_extracted=8,993,036; valid_in_frame=8,088,421; elapsed=10.5 min
+2026-11-29 13:17:11,340 | INFO | [PROGRESS] BP2: merged=9,200,000; insert_extracted=9,091,921; valid_in_frame=8,177,419; elapsed=10.6 min
+2026-11-29 13:17:15,588 | INFO | [DONE] BP2: merged reads=9,255,758
+2026-11-29 13:17:15,588 | INFO | [DONE] BP2: anchor extracted=9,146,974
+2026-11-29 13:17:15,588 | INFO | [DONE] BP2: in-frame valid inserts=8,226,801
+2026-11-29 13:17:15,588 | INFO | [DONE] BP2: unique translated peptides=347,067
+2026-11-29 13:17:25,103 | INFO | [SAVE] Writing BP2 peptide counts: 347,067 rows -> G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\BP2\BP2_peptide_counts.csv.gz
+2026-11-29 13:17:28,066 | INFO | [SAVE] Completed BP2 peptide counts: 3.4 MB
+2026-11-29 13:18:33,060 | INFO | [PLOT] Completed plots for BP2
+2026-11-29 13:18:33,061 | INFO | [SAVE] Writing BP2 ambiguous peptide matches: 105 rows -> G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\BP2\BP2_ambiguous_matches.csv.gz
+2026-11-29 13:18:33,063 | INFO | [SAVE] Completed BP2 ambiguous peptide matches: 0.0 MB
+2026-11-29 13:18:37,561 | INFO | [SAVE] Summary workbook: G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\BP2\BP2_analysis.xlsx
+2026-11-29 13:18:37,563 | INFO | [MAIN] Finished BP2 (2/8)
+2026-11-29 13:18:37,731 | INFO | [MEMORY] Released per-sample objects after BP2
+2026-11-29 13:18:37,733 | INFO | [MAIN] Sample 3/8: P0
+2026-11-29 13:18:37,733 | INFO | [PROCESS] No complete saved table set for P0; processing FASTQ.
+2026-11-29 13:18:37,733 | INFO | ==============================================================================
+2026-11-29 13:18:37,733 | INFO | [SAMPLE] START P0
+2026-11-29 13:18:37,733 | INFO | ==============================================================================
+2026-11-29 13:18:37,733 | INFO | [INPUT] R1=G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\fastq\AAVpeplibP0_R1.fastq.gz (350.8 MB)
+2026-11-29 13:18:37,733 | INFO | [INPUT] R2=G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\fastq\AAVpeplibP0_R2.fastq.gz (339.6 MB)
+2026-11-29 13:18:37,733 | INFO | [FASTP] Starting QC + PE merge for P0
+2026-11-29 13:18:37,733 | INFO | [FASTP] C:\tools\fastp\fastp.exe -i G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\fastq\AAVpeplibP0_R1.fastq.gz -I G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\fastq\AAVpeplibP0_R2.fastq.gz -o G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\P0\P0.unmerged_R1.fastq.gz -O G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\P0\P0.unmerged_R2.fastq.gz --merge --merged_out G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\P0\P0.merged.fastq.gz --disable_adapter_trimming --qualified_quality_phred 20 --unqualified_percent_limit 20 --n_base_limit 0 --length_required 40 --thread 6 --json G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\P0\P0.fastp.json --html G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\P0\P0.fastp.html --verbose
+2026-11-29 13:18:54,725 | INFO | [FASTP] Completed P0 in 0.28 min
+2026-11-29 13:18:54,725 | INFO | [JSON] Reading fastp report: G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\P0\P0.fastp.json
+2026-11-29 13:18:54,728 | INFO | [WARNING] Invalid JSON escape detected: line=317, column=44, position=107669
+2026-11-29 13:18:54,728 | INFO | [JSON DEBUG] Problematic line: '\t"command": "C:\\tools\\fastp\\fastp.exe -i G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\fastq\\AAVpeplibP0_R1.fastq.gz -I G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\fastq\\AAVpeplibP0_R2.fastq.gz -o G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\AAV_peplib_analysis\\P0\\P0.unmerged_R1.fastq.gz -O G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\AAV_peplib_analysis\\P0\\P0.unmerged_R2.fastq.gz --merge --merged_out G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\AAV_peplib_analysis\\P0\\P0.merged.fastq.gz --disable_adapter_trimming --qualified_quality_phred 20 --unqualified_percent_limit 20 --n_base_limit 0 --length_required 40 --thread 6 --json G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\AAV_peplib_analysis\\P0\\P0.fastp.json --html G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\AAV_peplib_analysis\\P0\\P0.fastp.html --verbose "'
+2026-11-29 13:18:54,730 | INFO | [JSON] Successfully recovered JSON after fixing invalid backslash escapes
+2026-11-29 13:18:54,730 | INFO | [JSON] QC summary loaded: raw_reads=13,179,336, filtered_reads=6,395,706
+2026-11-29 13:18:54,730 | INFO | [QC] raw reads total (R1+R2)=13,179,336
+2026-11-29 13:18:54,730 | INFO | [QC] after-filter reads total (R1+R2)=6,395,706
+2026-11-29 13:18:54,730 | INFO | [MERGE] Counting merged reads and extracting peptide inserts from G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\P0\P0.merged.fastq.gz
+2026-11-29 13:19:08,486 | INFO | [PROGRESS] P0: merged=100,000; insert_extracted=98,708; valid_in_frame=93,975; elapsed=0.2 min
+2026-11-29 13:19:21,228 | INFO | [PROGRESS] P0: merged=200,000; insert_extracted=197,465; valid_in_frame=187,912; elapsed=0.4 min
+2026-11-29 13:19:34,209 | INFO | [PROGRESS] P0: merged=300,000; insert_extracted=296,331; valid_in_frame=281,860; elapsed=0.7 min
+2026-11-29 13:19:46,508 | INFO | [PROGRESS] P0: merged=400,000; insert_extracted=395,093; valid_in_frame=375,879; elapsed=0.9 min
+2026-11-29 13:19:58,917 | INFO | [PROGRESS] P0: merged=500,000; insert_extracted=493,948; valid_in_frame=470,002; elapsed=1.1 min
+2026-11-29 13:20:10,964 | INFO | [PROGRESS] P0: merged=600,000; insert_extracted=592,738; valid_in_frame=564,074; elapsed=1.3 min
+2026-11-29 13:20:23,454 | INFO | [PROGRESS] P0: merged=700,000; insert_extracted=691,569; valid_in_frame=658,172; elapsed=1.5 min
+2026-11-29 13:20:35,665 | INFO | [PROGRESS] P0: merged=800,000; insert_extracted=790,492; valid_in_frame=752,222; elapsed=1.7 min
+2026-11-29 13:20:48,153 | INFO | [PROGRESS] P0: merged=900,000; insert_extracted=889,278; valid_in_frame=846,185; elapsed=1.9 min
+2026-11-29 13:21:12,796 | INFO | [PROGRESS] P0: merged=1,100,000; insert_extracted=1,086,958; valid_in_frame=1,034,368; elapsed=2.3 min
+2026-11-29 13:21:24,793 | INFO | [PROGRESS] P0: merged=1,200,000; insert_extracted=1,185,832; valid_in_frame=1,128,383; elapsed=2.5 min
+2026-11-29 13:21:37,674 | INFO | [PROGRESS] P0: merged=1,300,000; insert_extracted=1,284,740; valid_in_frame=1,222,482; elapsed=2.7 min
+2026-11-29 13:21:50,965 | INFO | [PROGRESS] P0: merged=1,400,000; insert_extracted=1,383,537; valid_in_frame=1,316,308; elapsed=2.9 min
+2026-11-29 13:22:03,510 | INFO | [PROGRESS] P0: merged=1,500,000; insert_extracted=1,482,370; valid_in_frame=1,410,247; elapsed=3.1 min
+2026-11-29 13:22:15,568 | INFO | [PROGRESS] P0: merged=1,600,000; insert_extracted=1,581,285; valid_in_frame=1,504,275; elapsed=3.3 min
+2026-11-29 13:22:27,560 | INFO | [PROGRESS] P0: merged=1,700,000; insert_extracted=1,680,160; valid_in_frame=1,598,371; elapsed=3.5 min
+2026-11-29 13:22:41,147 | INFO | [PROGRESS] P0: merged=1,800,000; insert_extracted=1,778,992; valid_in_frame=1,692,367; elapsed=3.8 min
+2026-11-29 13:22:54,031 | INFO | [PROGRESS] P0: merged=1,900,000; insert_extracted=1,877,806; valid_in_frame=1,786,494; elapsed=4.0 min
+2026-11-29 13:23:06,481 | INFO | [PROGRESS] P0: merged=2,000,000; insert_extracted=1,976,602; valid_in_frame=1,880,407; elapsed=4.2 min
+2026-11-29 13:23:18,481 | INFO | [PROGRESS] P0: merged=2,100,000; insert_extracted=2,075,445; valid_in_frame=1,974,436; elapsed=4.4 min
+2026-11-29 13:23:44,010 | INFO | [PROGRESS] P0: merged=2,300,000; insert_extracted=2,273,150; valid_in_frame=2,162,540; elapsed=4.8 min
+2026-11-29 13:23:56,289 | INFO | [PROGRESS] P0: merged=2,400,000; insert_extracted=2,371,955; valid_in_frame=2,256,477; elapsed=5.0 min
+2026-11-29 13:24:09,030 | INFO | [PROGRESS] P0: merged=2,500,000; insert_extracted=2,470,857; valid_in_frame=2,350,404; elapsed=5.2 min
+2026-11-29 13:24:21,281 | INFO | [PROGRESS] P0: merged=2,600,000; insert_extracted=2,569,637; valid_in_frame=2,444,318; elapsed=5.4 min
+2026-11-29 13:24:33,442 | INFO | [PROGRESS] P0: merged=2,700,000; insert_extracted=2,668,466; valid_in_frame=2,538,366; elapsed=5.6 min
+2026-11-29 13:24:45,617 | INFO | [PROGRESS] P0: merged=2,800,000; insert_extracted=2,767,308; valid_in_frame=2,632,307; elapsed=5.8 min
+2026-11-29 13:24:58,255 | INFO | [PROGRESS] P0: merged=2,900,000; insert_extracted=2,866,158; valid_in_frame=2,726,303; elapsed=6.1 min
+2026-11-29 13:25:10,323 | INFO | [PROGRESS] P0: merged=3,000,000; insert_extracted=2,964,972; valid_in_frame=2,820,151; elapsed=6.3 min
+2026-11-29 13:25:22,566 | INFO | [PROGRESS] P0: merged=3,100,000; insert_extracted=3,063,809; valid_in_frame=2,914,065; elapsed=6.5 min
+2026-11-29 13:25:34,605 | INFO | [PROGRESS] P0: merged=3,200,000; insert_extracted=3,162,568; valid_in_frame=3,008,021; elapsed=6.7 min
+2026-11-29 13:25:47,250 | INFO | [PROGRESS] P0: merged=3,300,000; insert_extracted=3,261,381; valid_in_frame=3,101,872; elapsed=6.9 min
+2026-11-29 13:25:58,940 | INFO | [PROGRESS] P0: merged=3,400,000; insert_extracted=3,360,189; valid_in_frame=3,195,781; elapsed=7.1 min
+2026-11-29 13:26:10,680 | INFO | [PROGRESS] P0: merged=3,500,000; insert_extracted=3,459,053; valid_in_frame=3,289,884; elapsed=7.3 min
+2026-11-29 13:26:23,299 | INFO | [PROGRESS] P0: merged=3,600,000; insert_extracted=3,557,889; valid_in_frame=3,383,950; elapsed=7.5 min
+2026-11-29 13:26:34,875 | INFO | [PROGRESS] P0: merged=3,700,000; insert_extracted=3,656,722; valid_in_frame=3,477,848; elapsed=7.7 min
+2026-11-29 13:26:46,562 | INFO | [PROGRESS] P0: merged=3,800,000; insert_extracted=3,755,614; valid_in_frame=3,571,751; elapsed=7.9 min
+2026-11-29 13:26:58,684 | INFO | [PROGRESS] P0: merged=3,900,000; insert_extracted=3,854,445; valid_in_frame=3,665,694; elapsed=8.1 min
+2026-11-29 13:27:22,693 | INFO | [PROGRESS] P0: merged=4,100,000; insert_extracted=4,052,183; valid_in_frame=3,853,859; elapsed=8.5 min
+2026-11-29 13:27:35,271 | INFO | [PROGRESS] P0: merged=4,200,000; insert_extracted=4,151,026; valid_in_frame=3,947,985; elapsed=8.7 min
+2026-11-29 13:27:47,567 | INFO | [PROGRESS] P0: merged=4,300,000; insert_extracted=4,249,768; valid_in_frame=4,041,907; elapsed=8.9 min
+2026-11-29 13:27:59,720 | INFO | [PROGRESS] P0: merged=4,400,000; insert_extracted=4,348,663; valid_in_frame=4,135,951; elapsed=9.1 min
+2026-11-29 13:28:12,459 | INFO | [PROGRESS] P0: merged=4,500,000; insert_extracted=4,447,551; valid_in_frame=4,229,889; elapsed=9.3 min
+2026-11-29 13:28:26,098 | INFO | [PROGRESS] P0: merged=4,600,000; insert_extracted=4,546,393; valid_in_frame=4,323,797; elapsed=9.5 min
+2026-11-29 13:28:38,153 | INFO | [PROGRESS] P0: merged=4,700,000; insert_extracted=4,645,248; valid_in_frame=4,417,752; elapsed=9.7 min
+2026-11-29 13:28:50,094 | INFO | [PROGRESS] P0: merged=4,800,000; insert_extracted=4,744,065; valid_in_frame=4,511,654; elapsed=9.9 min
+2026-11-29 13:29:02,127 | INFO | [PROGRESS] P0: merged=4,900,000; insert_extracted=4,842,913; valid_in_frame=4,605,631; elapsed=10.1 min
+2026-11-29 13:29:14,062 | INFO | [PROGRESS] P0: merged=5,000,000; insert_extracted=4,941,761; valid_in_frame=4,699,742; elapsed=10.3 min
+2026-11-29 13:29:38,200 | INFO | [PROGRESS] P0: merged=5,200,000; insert_extracted=5,139,450; valid_in_frame=4,887,779; elapsed=10.7 min
+2026-11-29 13:29:50,704 | INFO | [PROGRESS] P0: merged=5,300,000; insert_extracted=5,238,223; valid_in_frame=4,981,770; elapsed=10.9 min
+2026-11-29 13:30:02,801 | INFO | [PROGRESS] P0: merged=5,400,000; insert_extracted=5,337,121; valid_in_frame=5,075,710; elapsed=11.1 min
+2026-11-29 13:30:14,750 | INFO | [PROGRESS] P0: merged=5,500,000; insert_extracted=5,435,937; valid_in_frame=5,169,701; elapsed=11.3 min
+2026-11-29 13:30:27,272 | INFO | [PROGRESS] P0: merged=5,600,000; insert_extracted=5,534,797; valid_in_frame=5,263,875; elapsed=11.5 min
+2026-11-29 13:30:39,332 | INFO | [PROGRESS] P0: merged=5,700,000; insert_extracted=5,633,625; valid_in_frame=5,357,717; elapsed=11.7 min
+2026-11-29 13:30:51,451 | INFO | [PROGRESS] P0: merged=5,800,000; insert_extracted=5,732,420; valid_in_frame=5,451,758; elapsed=11.9 min
+2026-11-29 13:31:04,494 | INFO | [PROGRESS] P0: merged=5,900,000; insert_extracted=5,831,321; valid_in_frame=5,545,807; elapsed=12.2 min
+2026-11-29 13:31:16,540 | INFO | [PROGRESS] P0: merged=6,000,000; insert_extracted=5,930,198; valid_in_frame=5,639,932; elapsed=12.4 min
+2026-11-29 13:31:28,509 | INFO | [PROGRESS] P0: merged=6,100,000; insert_extracted=6,029,069; valid_in_frame=5,733,869; elapsed=12.6 min
+2026-11-29 13:31:40,811 | INFO | [PROGRESS] P0: merged=6,200,000; insert_extracted=6,127,955; valid_in_frame=5,827,937; elapsed=12.8 min
+2026-11-29 13:31:53,010 | INFO | [PROGRESS] P0: merged=6,300,000; insert_extracted=6,226,777; valid_in_frame=5,921,919; elapsed=13.0 min
+2026-11-29 13:32:04,685 | INFO | [DONE] P0: merged reads=6,395,706
+2026-11-29 13:32:04,685 | INFO | [DONE] P0: anchor extracted=6,321,346
+2026-11-29 13:32:04,685 | INFO | [DONE] P0: in-frame valid inserts=6,011,776
+2026-11-29 13:32:04,685 | INFO | [DONE] P0: unique translated peptides=4,899,242
+2026-11-29 13:34:53,479 | INFO | [SAVE] Writing P0 peptide counts: 4,899,242 rows -> G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\P0\P0_peptide_counts.csv.gz
+2026-11-29 13:36:03,286 | INFO | [SAVE] Completed P0 peptide counts: 84.2 MB
+2026-11-29 13:41:30,895 | INFO | [PLOT] Completed plots for P0
+2026-11-29 13:41:31,027 | INFO | [SAVE] Writing P0 ambiguous peptide matches: 249,807 rows -> G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\P0\P0_ambiguous_matches.csv.gz
+2026-11-29 13:41:34,500 | INFO | [SAVE] Completed P0 ambiguous peptide matches: 2.7 MB
+2026-11-29 13:41:42,830 | INFO | [SAVE] Summary workbook: G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\P0\P0_analysis.xlsx
+2026-11-29 13:41:42,858 | INFO | [MAIN] Finished P0 (3/8)
+2026-11-29 13:41:44,172 | INFO | [MEMORY] Released per-sample objects after P0
+2026-11-29 13:41:44,172 | INFO | [MAIN] Sample 4/8: Pep
+2026-11-29 13:41:44,183 | INFO | [PROCESS] No complete saved table set for Pep; processing FASTQ.
+2026-11-29 13:41:44,183 | INFO | ==============================================================================
+2026-11-29 13:41:44,183 | INFO | [SAMPLE] START Pep
+2026-11-29 13:41:44,183 | INFO | ==============================================================================
+2026-11-29 13:41:44,183 | INFO | [INPUT] R1=G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\fastq\AAVpeplibPep_R1.fastq.gz (335.1 MB)
+2026-11-29 13:41:44,183 | INFO | [INPUT] R2=G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\fastq\AAVpeplibPep_R2.fastq.gz (312.6 MB)
+2026-11-29 13:41:44,183 | INFO | [FASTP] Starting QC + PE merge for Pep
+2026-11-29 13:41:44,183 | INFO | [FASTP] C:\tools\fastp\fastp.exe -i G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\fastq\AAVpeplibPep_R1.fastq.gz -I G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\fastq\AAVpeplibPep_R2.fastq.gz -o G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\Pep\Pep.unmerged_R1.fastq.gz -O G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\Pep\Pep.unmerged_R2.fastq.gz --merge --merged_out G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\Pep\Pep.merged.fastq.gz --disable_adapter_trimming --qualified_quality_phred 20 --unqualified_percent_limit 20 --n_base_limit 0 --length_required 40 --thread 6 --json G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\Pep\Pep.fastp.json --html G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\Pep\Pep.fastp.html --verbose
+2026-11-29 13:42:00,455 | INFO | [FASTP] Completed Pep in 0.27 min
+2026-11-29 13:42:00,455 | INFO | [JSON] Reading fastp report: G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\Pep\Pep.fastp.json
+2026-11-29 13:42:00,457 | INFO | [WARNING] Invalid JSON escape detected: line=317, column=44, position=104271
+2026-11-29 13:42:00,458 | INFO | [JSON DEBUG] Problematic line: '\t"command": "C:\\tools\\fastp\\fastp.exe -i G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\fastq\\AAVpeplibPep_R1.fastq.gz -I G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\fastq\\AAVpeplibPep_R2.fastq.gz -o G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\AAV_peplib_analysis\\Pep\\Pep.unmerged_R1.fastq.gz -O G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\AAV_peplib_analysis\\Pep\\Pep.unmerged_R2.fastq.gz --merge --merged_out G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\AAV_peplib_analysis\\Pep\\Pep.merged.fastq.gz --disable_adapter_trimming --qualified_quality_phred 20 --unqualified_percent_limit 20 --n_base_limit 0 --length_required 40 --thread 6 --json G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\AAV_peplib_analysis\\Pep\\Pep.fastp.json --html G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\AAV_peplib_analysis\\Pep\\Pep.fastp.html --verbose "'
+2026-11-29 13:42:00,458 | INFO | [JSON] Successfully recovered JSON after fixing invalid backslash escapes
+2026-11-29 13:42:00,458 | INFO | [JSON] QC summary loaded: raw_reads=12,653,656, filtered_reads=6,149,363
+2026-11-29 13:42:00,458 | INFO | [QC] raw reads total (R1+R2)=12,653,656
+2026-11-29 13:42:00,458 | INFO | [QC] after-filter reads total (R1+R2)=6,149,363
+2026-11-29 13:42:00,458 | INFO | [MERGE] Counting merged reads and extracting peptide inserts from G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\Pep\Pep.merged.fastq.gz
+2026-11-29 13:42:13,811 | INFO | [PROGRESS] Pep: merged=100,000; insert_extracted=98,852; valid_in_frame=94,171; elapsed=0.2 min
+2026-11-29 13:42:26,074 | INFO | [PROGRESS] Pep: merged=200,000; insert_extracted=197,734; valid_in_frame=188,289; elapsed=0.4 min
+2026-11-29 13:42:37,939 | INFO | [PROGRESS] Pep: merged=300,000; insert_extracted=296,655; valid_in_frame=282,381; elapsed=0.6 min
+2026-11-29 13:42:49,774 | INFO | [PROGRESS] Pep: merged=400,000; insert_extracted=395,481; valid_in_frame=376,461; elapsed=0.8 min
+2026-11-29 13:43:01,450 | INFO | [PROGRESS] Pep: merged=500,000; insert_extracted=494,397; valid_in_frame=470,570; elapsed=1.0 min
+2026-11-29 13:43:12,852 | INFO | [PROGRESS] Pep: merged=600,000; insert_extracted=593,403; valid_in_frame=564,830; elapsed=1.2 min
+2026-11-29 13:43:24,499 | INFO | [PROGRESS] Pep: merged=700,000; insert_extracted=692,299; valid_in_frame=659,062; elapsed=1.4 min
+2026-11-29 13:43:36,047 | INFO | [PROGRESS] Pep: merged=800,000; insert_extracted=791,259; valid_in_frame=753,309; elapsed=1.6 min
+2026-11-29 13:43:47,374 | INFO | [PROGRESS] Pep: merged=900,000; insert_extracted=890,191; valid_in_frame=847,570; elapsed=1.8 min
+2026-11-29 13:43:58,531 | INFO | [PROGRESS] Pep: merged=1,000,000; insert_extracted=989,123; valid_in_frame=941,803; elapsed=2.0 min
+2026-11-29 13:44:10,666 | INFO | [PROGRESS] Pep: merged=1,100,000; insert_extracted=1,088,013; valid_in_frame=1,035,832; elapsed=2.2 min
+2026-11-29 13:44:22,682 | INFO | [PROGRESS] Pep: merged=1,200,000; insert_extracted=1,186,917; valid_in_frame=1,130,115; elapsed=2.4 min
+2026-11-29 13:44:34,388 | INFO | [PROGRESS] Pep: merged=1,300,000; insert_extracted=1,285,855; valid_in_frame=1,224,352; elapsed=2.6 min
+2026-11-29 13:44:46,187 | INFO | [PROGRESS] Pep: merged=1,400,000; insert_extracted=1,384,781; valid_in_frame=1,318,569; elapsed=2.8 min
+2026-11-29 13:44:57,653 | INFO | [PROGRESS] Pep: merged=1,500,000; insert_extracted=1,483,673; valid_in_frame=1,412,763; elapsed=3.0 min
+2026-11-29 13:45:09,030 | INFO | [PROGRESS] Pep: merged=1,600,000; insert_extracted=1,582,590; valid_in_frame=1,507,039; elapsed=3.1 min
+2026-11-29 13:45:20,706 | INFO | [PROGRESS] Pep: merged=1,700,000; insert_extracted=1,681,479; valid_in_frame=1,601,132; elapsed=3.3 min
+2026-11-29 13:45:32,714 | INFO | [PROGRESS] Pep: merged=1,800,000; insert_extracted=1,780,372; valid_in_frame=1,695,294; elapsed=3.5 min
+2026-11-29 13:45:44,126 | INFO | [PROGRESS] Pep: merged=1,900,000; insert_extracted=1,879,225; valid_in_frame=1,789,374; elapsed=3.7 min
+2026-11-29 13:45:55,753 | INFO | [PROGRESS] Pep: merged=2,000,000; insert_extracted=1,978,161; valid_in_frame=1,883,640; elapsed=3.9 min
+2026-11-29 13:46:19,313 | INFO | [PROGRESS] Pep: merged=2,200,000; insert_extracted=2,175,849; valid_in_frame=2,071,870; elapsed=4.3 min
+2026-11-29 13:46:31,403 | INFO | [PROGRESS] Pep: merged=2,300,000; insert_extracted=2,274,710; valid_in_frame=2,165,926; elapsed=4.5 min
+2026-11-29 13:46:42,958 | INFO | [PROGRESS] Pep: merged=2,400,000; insert_extracted=2,373,541; valid_in_frame=2,260,060; elapsed=4.7 min
+2026-11-29 13:46:54,547 | INFO | [PROGRESS] Pep: merged=2,500,000; insert_extracted=2,472,400; valid_in_frame=2,354,315; elapsed=4.9 min
+2026-11-29 13:47:06,097 | INFO | [PROGRESS] Pep: merged=2,600,000; insert_extracted=2,571,375; valid_in_frame=2,448,715; elapsed=5.1 min
+2026-11-29 13:47:17,632 | INFO | [PROGRESS] Pep: merged=2,700,000; insert_extracted=2,670,190; valid_in_frame=2,542,860; elapsed=5.3 min
+2026-11-29 13:47:29,040 | INFO | [PROGRESS] Pep: merged=2,800,000; insert_extracted=2,769,157; valid_in_frame=2,636,947; elapsed=5.5 min
+2026-11-29 13:47:40,991 | INFO | [PROGRESS] Pep: merged=2,900,000; insert_extracted=2,868,077; valid_in_frame=2,731,127; elapsed=5.7 min
+2026-11-29 13:47:52,588 | INFO | [PROGRESS] Pep: merged=3,000,000; insert_extracted=2,967,010; valid_in_frame=2,825,465; elapsed=5.9 min
+2026-11-29 13:48:04,202 | INFO | [PROGRESS] Pep: merged=3,100,000; insert_extracted=3,065,891; valid_in_frame=2,919,639; elapsed=6.1 min
+2026-11-29 13:48:15,661 | INFO | [PROGRESS] Pep: merged=3,200,000; insert_extracted=3,164,810; valid_in_frame=3,013,806; elapsed=6.3 min
+2026-11-29 13:48:27,253 | INFO | [PROGRESS] Pep: merged=3,300,000; insert_extracted=3,263,754; valid_in_frame=3,107,908; elapsed=6.4 min
+2026-11-29 13:48:38,722 | INFO | [PROGRESS] Pep: merged=3,400,000; insert_extracted=3,362,691; valid_in_frame=3,202,142; elapsed=6.6 min
+2026-11-29 13:48:50,414 | INFO | [PROGRESS] Pep: merged=3,500,000; insert_extracted=3,461,568; valid_in_frame=3,296,234; elapsed=6.8 min
+2026-11-29 13:49:02,360 | INFO | [PROGRESS] Pep: merged=3,600,000; insert_extracted=3,560,462; valid_in_frame=3,390,332; elapsed=7.0 min
+2026-11-29 13:49:14,598 | INFO | [PROGRESS] Pep: merged=3,700,000; insert_extracted=3,659,361; valid_in_frame=3,484,475; elapsed=7.2 min
+2026-11-29 13:49:26,174 | INFO | [PROGRESS] Pep: merged=3,800,000; insert_extracted=3,758,233; valid_in_frame=3,578,582; elapsed=7.4 min
+2026-11-29 13:49:37,547 | INFO | [PROGRESS] Pep: merged=3,900,000; insert_extracted=3,857,200; valid_in_frame=3,672,787; elapsed=7.6 min
+2026-11-29 13:49:49,180 | INFO | [PROGRESS] Pep: merged=4,000,000; insert_extracted=3,956,149; valid_in_frame=3,767,143; elapsed=7.8 min
+2026-11-29 13:50:00,724 | INFO | [PROGRESS] Pep: merged=4,100,000; insert_extracted=4,055,023; valid_in_frame=3,861,159; elapsed=8.0 min
+2026-11-29 13:50:12,187 | INFO | [PROGRESS] Pep: merged=4,200,000; insert_extracted=4,153,932; valid_in_frame=3,955,372; elapsed=8.2 min
+2026-11-29 13:50:23,729 | INFO | [PROGRESS] Pep: merged=4,300,000; insert_extracted=4,252,903; valid_in_frame=4,049,625; elapsed=8.4 min
+2026-11-29 13:50:35,317 | INFO | [PROGRESS] Pep: merged=4,400,000; insert_extracted=4,351,837; valid_in_frame=4,143,850; elapsed=8.6 min
+2026-11-29 13:50:58,579 | INFO | [PROGRESS] Pep: merged=4,600,000; insert_extracted=4,549,640; valid_in_frame=4,332,191; elapsed=9.0 min
+2026-11-29 13:51:10,997 | INFO | [PROGRESS] Pep: merged=4,700,000; insert_extracted=4,648,516; valid_in_frame=4,426,297; elapsed=9.2 min
+2026-11-29 13:51:22,404 | INFO | [PROGRESS] Pep: merged=4,800,000; insert_extracted=4,747,370; valid_in_frame=4,520,678; elapsed=9.4 min
+2026-11-29 13:51:33,891 | INFO | [PROGRESS] Pep: merged=4,900,000; insert_extracted=4,846,233; valid_in_frame=4,614,779; elapsed=9.6 min
+2026-11-29 13:51:45,481 | INFO | [PROGRESS] Pep: merged=5,000,000; insert_extracted=4,945,113; valid_in_frame=4,708,983; elapsed=9.8 min
+2026-11-29 13:51:57,090 | INFO | [PROGRESS] Pep: merged=5,100,000; insert_extracted=5,044,017; valid_in_frame=4,803,167; elapsed=9.9 min
+2026-11-29 13:52:08,802 | INFO | [PROGRESS] Pep: merged=5,200,000; insert_extracted=5,142,898; valid_in_frame=4,897,491; elapsed=10.1 min
+2026-11-29 13:52:20,274 | INFO | [PROGRESS] Pep: merged=5,300,000; insert_extracted=5,241,802; valid_in_frame=4,991,703; elapsed=10.3 min
+2026-11-29 13:52:31,938 | INFO | [PROGRESS] Pep: merged=5,400,000; insert_extracted=5,340,741; valid_in_frame=5,085,872; elapsed=10.5 min
+2026-11-29 13:52:43,602 | INFO | [PROGRESS] Pep: merged=5,500,000; insert_extracted=5,439,706; valid_in_frame=5,180,157; elapsed=10.7 min
+2026-11-29 13:52:55,526 | INFO | [PROGRESS] Pep: merged=5,600,000; insert_extracted=5,538,589; valid_in_frame=5,274,282; elapsed=10.9 min
+2026-11-29 13:53:07,216 | INFO | [PROGRESS] Pep: merged=5,700,000; insert_extracted=5,637,565; valid_in_frame=5,368,506; elapsed=11.1 min
+2026-11-29 13:53:18,847 | INFO | [PROGRESS] Pep: merged=5,800,000; insert_extracted=5,736,454; valid_in_frame=5,462,596; elapsed=11.3 min
+2026-11-29 13:53:31,463 | INFO | [PROGRESS] Pep: merged=5,900,000; insert_extracted=5,835,341; valid_in_frame=5,556,843; elapsed=11.5 min
+2026-11-29 13:53:43,093 | INFO | [PROGRESS] Pep: merged=6,000,000; insert_extracted=5,934,271; valid_in_frame=5,651,054; elapsed=11.7 min
+2026-11-29 13:53:54,505 | INFO | [PROGRESS] Pep: merged=6,100,000; insert_extracted=6,033,201; valid_in_frame=5,745,198; elapsed=11.9 min
+2026-11-29 13:54:00,196 | INFO | [DONE] Pep: merged reads=6,149,363
+2026-11-29 13:54:00,196 | INFO | [DONE] Pep: anchor extracted=6,082,032
+2026-11-29 13:54:00,196 | INFO | [DONE] Pep: in-frame valid inserts=5,791,638
+2026-11-29 13:54:00,196 | INFO | [DONE] Pep: unique translated peptides=4,656,220
+2026-11-29 13:56:37,924 | INFO | [SAVE] Writing Pep peptide counts: 4,656,220 rows -> G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\Pep\Pep_peptide_counts.csv.gz
+2026-11-29 13:57:41,052 | INFO | [SAVE] Completed Pep peptide counts: 77.4 MB
+2026-11-29 14:02:43,063 | INFO | [PLOT] Completed plots for Pep
+2026-11-29 14:02:43,178 | INFO | [SAVE] Writing Pep ambiguous peptide matches: 229,743 rows -> G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\Pep\Pep_ambiguous_matches.csv.gz
+2026-11-29 14:02:45,651 | INFO | [SAVE] Completed Pep ambiguous peptide matches: 2.5 MB
+2026-11-29 14:02:52,943 | INFO | [SAVE] Summary workbook: G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\Pep\Pep_analysis.xlsx
+2026-11-29 14:02:52,965 | INFO | [MAIN] Finished Pep (4/8)
+2026-11-29 14:02:54,202 | INFO | [MEMORY] Released per-sample objects after Pep
+2026-11-29 14:02:54,202 | INFO | [MAIN] Sample 5/8: Ran
+2026-11-29 14:02:54,202 | INFO | [PROCESS] No complete saved table set for Ran; processing FASTQ.
+2026-11-29 14:02:54,203 | INFO | ==============================================================================
+2026-11-29 14:02:54,203 | INFO | [SAMPLE] START Ran
+2026-11-29 14:02:54,203 | INFO | ==============================================================================
+2026-11-29 14:02:54,203 | INFO | [INPUT] R1=G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\fastq\AAVpeplibRan_R1.fastq.gz (300.3 MB)
+2026-11-29 14:02:54,203 | INFO | [INPUT] R2=G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\fastq\AAVpeplibRan_R2.fastq.gz (263.1 MB)
+2026-11-29 14:02:54,203 | INFO | [FASTP] Starting QC + PE merge for Ran
+2026-11-29 14:02:54,203 | INFO | [FASTP] C:\tools\fastp\fastp.exe -i G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\fastq\AAVpeplibRan_R1.fastq.gz -I G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\fastq\AAVpeplibRan_R2.fastq.gz -o G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\Ran\Ran.unmerged_R1.fastq.gz -O G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\Ran\Ran.unmerged_R2.fastq.gz --merge --merged_out G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\Ran\Ran.merged.fastq.gz --disable_adapter_trimming --qualified_quality_phred 20 --unqualified_percent_limit 20 --n_base_limit 0 --length_required 40 --thread 6 --json G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\Ran\Ran.fastp.json --html G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\Ran\Ran.fastp.html --verbose
+2026-11-29 14:03:05,807 | INFO | [FASTP] Completed Ran in 0.19 min
+2026-11-29 14:03:05,807 | INFO | [JSON] Reading fastp report: G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\Ran\Ran.fastp.json
+2026-11-29 14:03:05,808 | INFO | [WARNING] Invalid JSON escape detected: line=317, column=44, position=100621
+2026-11-29 14:03:05,810 | INFO | [JSON DEBUG] Problematic line: '\t"command": "C:\\tools\\fastp\\fastp.exe -i G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\fastq\\AAVpeplibRan_R1.fastq.gz -I G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\fastq\\AAVpeplibRan_R2.fastq.gz -o G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\AAV_peplib_analysis\\Ran\\Ran.unmerged_R1.fastq.gz -O G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\AAV_peplib_analysis\\Ran\\Ran.unmerged_R2.fastq.gz --merge --merged_out G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\AAV_peplib_analysis\\Ran\\Ran.merged.fastq.gz --disable_adapter_trimming --qualified_quality_phred 20 --unqualified_percent_limit 20 --n_base_limit 0 --length_required 40 --thread 6 --json G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\AAV_peplib_analysis\\Ran\\Ran.fastp.json --html G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\AAV_peplib_analysis\\Ran\\Ran.fastp.html --verbose "'
+2026-11-29 14:03:05,810 | INFO | [JSON] Successfully recovered JSON after fixing invalid backslash escapes
+2026-11-29 14:03:05,810 | INFO | [JSON] QC summary loaded: raw_reads=11,505,434, filtered_reads=5,623,316
+2026-11-29 14:03:05,810 | INFO | [QC] raw reads total (R1+R2)=11,505,434
+2026-11-29 14:03:05,810 | INFO | [QC] after-filter reads total (R1+R2)=5,623,316
+2026-11-29 14:03:05,810 | INFO | [MERGE] Counting merged reads and extracting peptide inserts from G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\Ran\Ran.merged.fastq.gz
+2026-11-29 14:03:15,623 | INFO | [PROGRESS] Ran: merged=100,000; insert_extracted=98,864; valid_in_frame=96,704; elapsed=0.2 min
+2026-11-29 14:03:25,469 | INFO | [PROGRESS] Ran: merged=200,000; insert_extracted=197,728; valid_in_frame=193,311; elapsed=0.3 min
+2026-11-29 14:03:45,418 | INFO | [PROGRESS] Ran: merged=400,000; insert_extracted=395,424; valid_in_frame=386,428; elapsed=0.7 min
+2026-11-29 14:03:55,548 | INFO | [PROGRESS] Ran: merged=500,000; insert_extracted=494,291; valid_in_frame=483,026; elapsed=0.8 min
+2026-11-29 14:04:05,234 | INFO | [PROGRESS] Ran: merged=600,000; insert_extracted=593,143; valid_in_frame=579,616; elapsed=1.0 min
+2026-11-29 14:04:15,227 | INFO | [PROGRESS] Ran: merged=700,000; insert_extracted=692,037; valid_in_frame=676,225; elapsed=1.2 min
+2026-11-29 14:04:24,970 | INFO | [PROGRESS] Ran: merged=800,000; insert_extracted=790,907; valid_in_frame=772,907; elapsed=1.3 min
+2026-11-29 14:04:35,155 | INFO | [PROGRESS] Ran: merged=900,000; insert_extracted=889,857; valid_in_frame=869,656; elapsed=1.5 min
+2026-11-29 14:04:44,786 | INFO | [PROGRESS] Ran: merged=1,000,000; insert_extracted=988,719; valid_in_frame=966,217; elapsed=1.6 min
+2026-11-29 14:04:54,822 | INFO | [PROGRESS] Ran: merged=1,100,000; insert_extracted=1,087,642; valid_in_frame=1,062,903; elapsed=1.8 min
+2026-11-29 14:05:05,031 | INFO | [PROGRESS] Ran: merged=1,200,000; insert_extracted=1,186,515; valid_in_frame=1,159,551; elapsed=2.0 min
+2026-11-29 14:05:15,024 | INFO | [PROGRESS] Ran: merged=1,300,000; insert_extracted=1,285,355; valid_in_frame=1,256,073; elapsed=2.2 min
+2026-11-29 14:05:26,475 | INFO | [PROGRESS] Ran: merged=1,400,000; insert_extracted=1,384,230; valid_in_frame=1,352,688; elapsed=2.3 min
+2026-11-29 14:05:37,427 | INFO | [PROGRESS] Ran: merged=1,500,000; insert_extracted=1,483,065; valid_in_frame=1,449,282; elapsed=2.5 min
+2026-11-29 14:05:47,573 | INFO | [PROGRESS] Ran: merged=1,600,000; insert_extracted=1,581,947; valid_in_frame=1,545,931; elapsed=2.7 min
+2026-11-29 14:05:58,971 | INFO | [PROGRESS] Ran: merged=1,700,000; insert_extracted=1,680,859; valid_in_frame=1,642,614; elapsed=2.9 min
+2026-11-29 14:06:10,248 | INFO | [PROGRESS] Ran: merged=1,800,000; insert_extracted=1,779,728; valid_in_frame=1,739,309; elapsed=3.1 min
+2026-11-29 14:06:20,602 | INFO | [PROGRESS] Ran: merged=1,900,000; insert_extracted=1,878,654; valid_in_frame=1,836,054; elapsed=3.2 min
+2026-11-29 14:06:30,707 | INFO | [PROGRESS] Ran: merged=2,000,000; insert_extracted=1,977,452; valid_in_frame=1,932,599; elapsed=3.4 min
+2026-11-29 14:06:53,314 | INFO | [PROGRESS] Ran: merged=2,200,000; insert_extracted=2,175,188; valid_in_frame=2,125,753; elapsed=3.8 min
+2026-11-29 14:07:05,243 | INFO | [PROGRESS] Ran: merged=2,300,000; insert_extracted=2,274,143; valid_in_frame=2,222,582; elapsed=4.0 min
+2026-11-29 14:07:16,205 | INFO | [PROGRESS] Ran: merged=2,400,000; insert_extracted=2,373,058; valid_in_frame=2,319,211; elapsed=4.2 min
+2026-11-29 14:07:27,196 | INFO | [PROGRESS] Ran: merged=2,500,000; insert_extracted=2,472,010; valid_in_frame=2,415,954; elapsed=4.4 min
+2026-11-29 14:07:38,140 | INFO | [PROGRESS] Ran: merged=2,600,000; insert_extracted=2,570,883; valid_in_frame=2,512,565; elapsed=4.5 min
+2026-11-29 14:07:48,229 | INFO | [PROGRESS] Ran: merged=2,700,000; insert_extracted=2,669,799; valid_in_frame=2,609,203; elapsed=4.7 min
+2026-11-29 14:07:59,179 | INFO | [PROGRESS] Ran: merged=2,800,000; insert_extracted=2,768,697; valid_in_frame=2,705,790; elapsed=4.9 min
+2026-11-29 14:08:09,668 | INFO | [PROGRESS] Ran: merged=2,900,000; insert_extracted=2,867,608; valid_in_frame=2,802,443; elapsed=5.1 min
+2026-11-29 14:08:20,051 | INFO | [PROGRESS] Ran: merged=3,000,000; insert_extracted=2,966,517; valid_in_frame=2,899,025; elapsed=5.2 min
+2026-11-29 14:08:30,830 | INFO | [PROGRESS] Ran: merged=3,100,000; insert_extracted=3,065,449; valid_in_frame=2,995,703; elapsed=5.4 min
+2026-11-29 14:08:41,325 | INFO | [PROGRESS] Ran: merged=3,200,000; insert_extracted=3,164,266; valid_in_frame=3,092,260; elapsed=5.6 min
+2026-11-29 14:08:53,191 | INFO | [PROGRESS] Ran: merged=3,300,000; insert_extracted=3,263,090; valid_in_frame=3,188,837; elapsed=5.8 min
+2026-11-29 14:09:03,159 | INFO | [PROGRESS] Ran: merged=3,400,000; insert_extracted=3,361,950; valid_in_frame=3,285,410; elapsed=6.0 min
+2026-11-29 14:09:15,222 | INFO | [PROGRESS] Ran: merged=3,500,000; insert_extracted=3,460,780; valid_in_frame=3,381,967; elapsed=6.2 min
+2026-11-29 14:09:26,132 | INFO | [PROGRESS] Ran: merged=3,600,000; insert_extracted=3,559,698; valid_in_frame=3,478,592; elapsed=6.3 min
+2026-11-29 14:09:36,735 | INFO | [PROGRESS] Ran: merged=3,700,000; insert_extracted=3,658,590; valid_in_frame=3,575,283; elapsed=6.5 min
+2026-11-29 14:09:46,793 | INFO | [PROGRESS] Ran: merged=3,800,000; insert_extracted=3,757,435; valid_in_frame=3,671,886; elapsed=6.7 min
+2026-11-29 14:09:57,774 | INFO | [PROGRESS] Ran: merged=3,900,000; insert_extracted=3,856,295; valid_in_frame=3,768,460; elapsed=6.9 min
+2026-11-29 14:10:08,240 | INFO | [PROGRESS] Ran: merged=4,000,000; insert_extracted=3,955,202; valid_in_frame=3,865,181; elapsed=7.0 min
+2026-11-29 14:10:18,213 | INFO | [PROGRESS] Ran: merged=4,100,000; insert_extracted=4,054,062; valid_in_frame=3,961,791; elapsed=7.2 min
+2026-11-29 14:10:28,235 | INFO | [PROGRESS] Ran: merged=4,200,000; insert_extracted=4,152,961; valid_in_frame=4,058,429; elapsed=7.4 min
+2026-11-29 14:10:38,211 | INFO | [PROGRESS] Ran: merged=4,300,000; insert_extracted=4,251,821; valid_in_frame=4,155,046; elapsed=7.5 min
+2026-11-29 14:10:49,162 | INFO | [PROGRESS] Ran: merged=4,400,000; insert_extracted=4,350,682; valid_in_frame=4,251,706; elapsed=7.7 min
+2026-11-29 14:10:59,618 | INFO | [PROGRESS] Ran: merged=4,500,000; insert_extracted=4,449,570; valid_in_frame=4,348,433; elapsed=7.9 min
+2026-11-29 14:11:09,734 | INFO | [PROGRESS] Ran: merged=4,600,000; insert_extracted=4,548,475; valid_in_frame=4,445,092; elapsed=8.1 min
+2026-11-29 14:11:19,878 | INFO | [PROGRESS] Ran: merged=4,700,000; insert_extracted=4,647,277; valid_in_frame=4,541,671; elapsed=8.2 min
+2026-11-29 14:11:30,029 | INFO | [PROGRESS] Ran: merged=4,800,000; insert_extracted=4,746,186; valid_in_frame=4,638,296; elapsed=8.4 min
+2026-11-29 14:11:40,623 | INFO | [PROGRESS] Ran: merged=4,900,000; insert_extracted=4,845,087; valid_in_frame=4,734,936; elapsed=8.6 min
+2026-11-29 14:11:50,548 | INFO | [PROGRESS] Ran: merged=5,000,000; insert_extracted=4,944,036; valid_in_frame=4,831,564; elapsed=8.7 min
+2026-11-29 14:12:00,429 | INFO | [PROGRESS] Ran: merged=5,100,000; insert_extracted=5,042,896; valid_in_frame=4,928,146; elapsed=8.9 min
+2026-11-29 14:12:10,190 | INFO | [PROGRESS] Ran: merged=5,200,000; insert_extracted=5,141,780; valid_in_frame=5,024,873; elapsed=9.1 min
+2026-11-29 14:12:19,970 | INFO | [PROGRESS] Ran: merged=5,300,000; insert_extracted=5,240,583; valid_in_frame=5,121,463; elapsed=9.2 min
+2026-11-29 14:12:39,494 | INFO | [PROGRESS] Ran: merged=5,500,000; insert_extracted=5,438,306; valid_in_frame=5,314,690; elapsed=9.6 min
+2026-11-29 14:12:50,480 | INFO | [PROGRESS] Ran: merged=5,600,000; insert_extracted=5,537,156; valid_in_frame=5,411,307; elapsed=9.7 min
+2026-11-29 14:12:52,796 | INFO | [DONE] Ran: merged reads=5,623,316
+2026-11-29 14:12:52,796 | INFO | [DONE] Ran: anchor extracted=5,560,169
+2026-11-29 14:12:52,796 | INFO | [DONE] Ran: in-frame valid inserts=5,433,802
+2026-11-29 14:12:52,796 | INFO | [DONE] Ran: unique translated peptides=4,507,521
+2026-11-29 14:15:02,077 | INFO | [SAVE] Writing Ran peptide counts: 4,507,521 rows -> G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\Ran\Ran_peptide_counts.csv.gz
+2026-11-29 14:16:17,591 | INFO | [SAVE] Completed Ran peptide counts: 92.9 MB
+2026-11-29 14:19:55,975 | INFO | [PLOT] Completed plots for Ran
+2026-11-29 14:19:55,980 | INFO | [SAVE] Writing Ran ambiguous peptide matches: 662 rows -> G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\Ran\Ran_ambiguous_matches.csv.gz
+2026-11-29 14:19:55,991 | INFO | [SAVE] Completed Ran ambiguous peptide matches: 0.0 MB
+2026-11-29 14:20:01,250 | INFO | [SAVE] Summary workbook: G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\Ran\Ran_analysis.xlsx
+2026-11-29 14:20:01,250 | INFO | [MAIN] Finished Ran (5/8)
+2026-11-29 14:20:02,487 | INFO | [MEMORY] Released per-sample objects after Ran
+2026-11-29 14:20:02,487 | INFO | [MAIN] Sample 6/8: TP1
+2026-11-29 14:20:02,487 | INFO | [PROCESS] No complete saved table set for TP1; processing FASTQ.
+2026-11-29 14:20:02,487 | INFO | ==============================================================================
+2026-11-29 14:20:02,487 | INFO | [SAMPLE] START TP1
+2026-11-29 14:20:02,489 | INFO | ==============================================================================
+2026-11-29 14:20:02,489 | INFO | [INPUT] R1=G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\fastq\AAVpeplibTP1_R1.fastq.gz (258.8 MB)
+2026-11-29 14:20:02,489 | INFO | [INPUT] R2=G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\fastq\AAVpeplibTP1_R2.fastq.gz (241.3 MB)
+2026-11-29 14:20:02,489 | INFO | [FASTP] Starting QC + PE merge for TP1
+2026-11-29 14:20:02,489 | INFO | [FASTP] C:\tools\fastp\fastp.exe -i G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\fastq\AAVpeplibTP1_R1.fastq.gz -I G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\fastq\AAVpeplibTP1_R2.fastq.gz -o G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\TP1\TP1.unmerged_R1.fastq.gz -O G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\TP1\TP1.unmerged_R2.fastq.gz --merge --merged_out G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\TP1\TP1.merged.fastq.gz --disable_adapter_trimming --qualified_quality_phred 20 --unqualified_percent_limit 20 --n_base_limit 0 --length_required 40 --thread 6 --json G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\TP1\TP1.fastp.json --html G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\TP1\TP1.fastp.html --verbose
+2026-11-29 14:20:15,975 | INFO | [FASTP] Completed TP1 in 0.22 min
+2026-11-29 14:20:15,975 | INFO | [JSON] Reading fastp report: G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\TP1\TP1.fastp.json
+2026-11-29 14:20:15,977 | INFO | [WARNING] Invalid JSON escape detected: line=317, column=44, position=105500
+2026-11-29 14:20:15,977 | INFO | [JSON DEBUG] Problematic line: '\t"command": "C:\\tools\\fastp\\fastp.exe -i G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\fastq\\AAVpeplibTP1_R1.fastq.gz -I G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\fastq\\AAVpeplibTP1_R2.fastq.gz -o G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\AAV_peplib_analysis\\TP1\\TP1.unmerged_R1.fastq.gz -O G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\AAV_peplib_analysis\\TP1\\TP1.unmerged_R2.fastq.gz --merge --merged_out G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\AAV_peplib_analysis\\TP1\\TP1.merged.fastq.gz --disable_adapter_trimming --qualified_quality_phred 20 --unqualified_percent_limit 20 --n_base_limit 0 --length_required 40 --thread 6 --json G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\AAV_peplib_analysis\\TP1\\TP1.fastp.json --html G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\AAV_peplib_analysis\\TP1\\TP1.fastp.html --verbose "'
+2026-11-29 14:20:15,978 | INFO | [JSON] Successfully recovered JSON after fixing invalid backslash escapes
+2026-11-29 14:20:15,978 | INFO | [JSON] QC summary loaded: raw_reads=10,824,448, filtered_reads=5,303,704
+2026-11-29 14:20:15,978 | INFO | [QC] raw reads total (R1+R2)=10,824,448
+2026-11-29 14:20:15,978 | INFO | [QC] after-filter reads total (R1+R2)=5,303,704
+2026-11-29 14:20:15,978 | INFO | [MERGE] Counting merged reads and extracting peptide inserts from G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\TP1\TP1.merged.fastq.gz
+2026-11-29 14:20:27,462 | INFO | [PROGRESS] TP1: merged=100,000; insert_extracted=98,881; valid_in_frame=95,977; elapsed=0.2 min
+2026-11-29 14:20:37,177 | INFO | [PROGRESS] TP1: merged=200,000; insert_extracted=197,790; valid_in_frame=191,968; elapsed=0.4 min
+2026-11-29 14:20:47,562 | INFO | [PROGRESS] TP1: merged=300,000; insert_extracted=296,613; valid_in_frame=287,834; elapsed=0.5 min
+2026-11-29 14:20:57,368 | INFO | [PROGRESS] TP1: merged=400,000; insert_extracted=395,453; valid_in_frame=383,738; elapsed=0.7 min
+2026-11-29 14:21:07,135 | INFO | [PROGRESS] TP1: merged=500,000; insert_extracted=494,295; valid_in_frame=479,672; elapsed=0.9 min
+2026-11-29 14:21:16,747 | INFO | [PROGRESS] TP1: merged=600,000; insert_extracted=593,213; valid_in_frame=575,565; elapsed=1.0 min
+2026-11-29 14:21:25,935 | INFO | [PROGRESS] TP1: merged=700,000; insert_extracted=692,040; valid_in_frame=671,553; elapsed=1.2 min
+2026-11-29 14:21:35,160 | INFO | [PROGRESS] TP1: merged=800,000; insert_extracted=790,915; valid_in_frame=767,398; elapsed=1.3 min
+2026-11-29 14:21:44,365 | INFO | [PROGRESS] TP1: merged=900,000; insert_extracted=889,856; valid_in_frame=863,404; elapsed=1.5 min
+2026-11-29 14:21:53,583 | INFO | [PROGRESS] TP1: merged=1,000,000; insert_extracted=988,726; valid_in_frame=959,286; elapsed=1.6 min
+2026-11-29 14:22:02,921 | INFO | [PROGRESS] TP1: merged=1,100,000; insert_extracted=1,087,578; valid_in_frame=1,055,091; elapsed=1.8 min
+2026-11-29 14:22:12,845 | INFO | [PROGRESS] TP1: merged=1,200,000; insert_extracted=1,186,405; valid_in_frame=1,150,938; elapsed=1.9 min
+2026-11-29 14:22:22,332 | INFO | [PROGRESS] TP1: merged=1,300,000; insert_extracted=1,285,317; valid_in_frame=1,246,801; elapsed=2.1 min
+2026-11-29 14:22:31,987 | INFO | [PROGRESS] TP1: merged=1,400,000; insert_extracted=1,384,191; valid_in_frame=1,342,681; elapsed=2.3 min
+2026-11-29 14:22:41,529 | INFO | [PROGRESS] TP1: merged=1,500,000; insert_extracted=1,482,952; valid_in_frame=1,438,423; elapsed=2.4 min
+2026-11-29 14:22:50,947 | INFO | [PROGRESS] TP1: merged=1,600,000; insert_extracted=1,581,781; valid_in_frame=1,534,371; elapsed=2.6 min
+2026-11-29 14:23:00,260 | INFO | [PROGRESS] TP1: merged=1,700,000; insert_extracted=1,680,653; valid_in_frame=1,630,243; elapsed=2.7 min
+2026-11-29 14:23:09,457 | INFO | [PROGRESS] TP1: merged=1,800,000; insert_extracted=1,779,543; valid_in_frame=1,726,119; elapsed=2.9 min
+2026-11-29 14:23:18,631 | INFO | [PROGRESS] TP1: merged=1,900,000; insert_extracted=1,878,337; valid_in_frame=1,821,957; elapsed=3.0 min
+2026-11-29 14:23:27,884 | INFO | [PROGRESS] TP1: merged=2,000,000; insert_extracted=1,977,206; valid_in_frame=1,917,869; elapsed=3.2 min
+2026-11-29 14:23:37,227 | INFO | [PROGRESS] TP1: merged=2,100,000; insert_extracted=2,076,075; valid_in_frame=2,013,807; elapsed=3.4 min
+2026-11-29 14:23:46,747 | INFO | [PROGRESS] TP1: merged=2,200,000; insert_extracted=2,174,919; valid_in_frame=2,109,640; elapsed=3.5 min
+2026-11-29 14:23:55,938 | INFO | [PROGRESS] TP1: merged=2,300,000; insert_extracted=2,273,773; valid_in_frame=2,205,555; elapsed=3.7 min
+2026-11-29 14:24:05,218 | INFO | [PROGRESS] TP1: merged=2,400,000; insert_extracted=2,372,561; valid_in_frame=2,301,301; elapsed=3.8 min
+2026-11-29 14:24:14,601 | INFO | [PROGRESS] TP1: merged=2,500,000; insert_extracted=2,471,398; valid_in_frame=2,397,212; elapsed=4.0 min
+2026-11-29 14:24:23,986 | INFO | [PROGRESS] TP1: merged=2,600,000; insert_extracted=2,570,280; valid_in_frame=2,493,137; elapsed=4.1 min
+2026-11-29 14:24:33,401 | INFO | [PROGRESS] TP1: merged=2,700,000; insert_extracted=2,669,199; valid_in_frame=2,589,153; elapsed=4.3 min
+2026-11-29 14:24:42,618 | INFO | [PROGRESS] TP1: merged=2,800,000; insert_extracted=2,768,021; valid_in_frame=2,684,995; elapsed=4.4 min
+2026-11-29 14:24:51,908 | INFO | [PROGRESS] TP1: merged=2,900,000; insert_extracted=2,866,871; valid_in_frame=2,780,724; elapsed=4.6 min
+2026-11-29 14:25:01,100 | INFO | [PROGRESS] TP1: merged=3,000,000; insert_extracted=2,965,682; valid_in_frame=2,876,665; elapsed=4.8 min
+2026-11-29 14:25:10,256 | INFO | [PROGRESS] TP1: merged=3,100,000; insert_extracted=3,064,474; valid_in_frame=2,972,447; elapsed=4.9 min
+2026-11-29 14:25:19,484 | INFO | [PROGRESS] TP1: merged=3,200,000; insert_extracted=3,163,363; valid_in_frame=3,068,391; elapsed=5.1 min
+2026-11-29 14:25:28,828 | INFO | [PROGRESS] TP1: merged=3,300,000; insert_extracted=3,262,194; valid_in_frame=3,164,282; elapsed=5.2 min
+2026-11-29 14:25:38,041 | INFO | [PROGRESS] TP1: merged=3,400,000; insert_extracted=3,361,007; valid_in_frame=3,260,130; elapsed=5.4 min
+2026-11-29 14:25:47,384 | INFO | [PROGRESS] TP1: merged=3,500,000; insert_extracted=3,459,837; valid_in_frame=3,355,948; elapsed=5.5 min
+2026-11-29 14:25:56,567 | INFO | [PROGRESS] TP1: merged=3,600,000; insert_extracted=3,558,753; valid_in_frame=3,452,038; elapsed=5.7 min
+2026-11-29 14:26:05,898 | INFO | [PROGRESS] TP1: merged=3,700,000; insert_extracted=3,657,576; valid_in_frame=3,547,883; elapsed=5.8 min
+2026-11-29 14:26:15,117 | INFO | [PROGRESS] TP1: merged=3,800,000; insert_extracted=3,756,410; valid_in_frame=3,643,885; elapsed=6.0 min
+2026-11-29 14:26:24,269 | INFO | [PROGRESS] TP1: merged=3,900,000; insert_extracted=3,855,213; valid_in_frame=3,739,774; elapsed=6.1 min
+2026-11-29 14:26:33,469 | INFO | [PROGRESS] TP1: merged=4,000,000; insert_extracted=3,954,079; valid_in_frame=3,835,627; elapsed=6.3 min
+2026-11-29 14:26:42,788 | INFO | [PROGRESS] TP1: merged=4,100,000; insert_extracted=4,052,908; valid_in_frame=3,931,531; elapsed=6.4 min
+2026-11-29 14:26:52,033 | INFO | [PROGRESS] TP1: merged=4,200,000; insert_extracted=4,151,764; valid_in_frame=4,027,434; elapsed=6.6 min
+2026-11-29 14:27:01,246 | INFO | [PROGRESS] TP1: merged=4,300,000; insert_extracted=4,250,613; valid_in_frame=4,123,368; elapsed=6.8 min
+2026-11-29 14:27:10,462 | INFO | [PROGRESS] TP1: merged=4,400,000; insert_extracted=4,349,415; valid_in_frame=4,219,320; elapsed=6.9 min
+2026-11-29 14:27:19,673 | INFO | [PROGRESS] TP1: merged=4,500,000; insert_extracted=4,448,273; valid_in_frame=4,315,093; elapsed=7.1 min
+2026-11-29 14:27:28,897 | INFO | [PROGRESS] TP1: merged=4,600,000; insert_extracted=4,547,173; valid_in_frame=4,411,060; elapsed=7.2 min
+2026-11-29 14:27:38,134 | INFO | [PROGRESS] TP1: merged=4,700,000; insert_extracted=4,646,000; valid_in_frame=4,506,978; elapsed=7.4 min
+2026-11-29 14:27:47,326 | INFO | [PROGRESS] TP1: merged=4,800,000; insert_extracted=4,744,925; valid_in_frame=4,602,924; elapsed=7.5 min
+2026-11-29 14:27:56,630 | INFO | [PROGRESS] TP1: merged=4,900,000; insert_extracted=4,843,767; valid_in_frame=4,698,744; elapsed=7.7 min
+2026-11-29 14:28:05,882 | INFO | [PROGRESS] TP1: merged=5,000,000; insert_extracted=4,942,553; valid_in_frame=4,794,549; elapsed=7.8 min
+2026-11-29 14:28:15,272 | INFO | [PROGRESS] TP1: merged=5,100,000; insert_extracted=5,041,353; valid_in_frame=4,890,463; elapsed=8.0 min
+2026-11-29 14:28:24,462 | INFO | [PROGRESS] TP1: merged=5,200,000; insert_extracted=5,140,264; valid_in_frame=4,986,242; elapsed=8.1 min
+2026-11-29 14:28:33,653 | INFO | [PROGRESS] TP1: merged=5,300,000; insert_extracted=5,239,117; valid_in_frame=5,082,053; elapsed=8.3 min
+2026-11-29 14:28:33,991 | INFO | [DONE] TP1: merged reads=5,303,704
+2026-11-29 14:28:33,991 | INFO | [DONE] TP1: anchor extracted=5,242,778
+2026-11-29 14:28:33,992 | INFO | [DONE] TP1: in-frame valid inserts=5,085,607
+2026-11-29 14:28:33,992 | INFO | [DONE] TP1: unique translated peptides=507,148
+2026-11-29 14:28:49,850 | INFO | [SAVE] Writing TP1 peptide counts: 507,148 rows -> G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\TP1\TP1_peptide_counts.csv.gz
+2026-11-29 14:28:57,910 | INFO | [SAVE] Completed TP1 peptide counts: 10.6 MB
+2026-11-29 14:30:30,339 | INFO | [PLOT] Completed plots for TP1
+2026-11-29 14:30:30,349 | INFO | [SAVE] Writing TP1 ambiguous peptide matches: 21,185 rows -> G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\TP1\TP1_ambiguous_matches.csv.gz
+2026-11-29 14:30:30,609 | INFO | [SAVE] Completed TP1 ambiguous peptide matches: 0.3 MB
+2026-11-29 14:30:38,162 | INFO | [SAVE] Summary workbook: G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\TP1\TP1_analysis.xlsx
+2026-11-29 14:30:38,165 | INFO | [MAIN] Finished TP1 (6/8)
+2026-11-29 14:30:38,455 | INFO | [MEMORY] Released per-sample objects after TP1
+2026-11-29 14:30:38,455 | INFO | [MAIN] Sample 7/8: TP24
+2026-11-29 14:30:38,455 | INFO | [PROCESS] No complete saved table set for TP24; processing FASTQ.
+2026-11-29 14:30:38,455 | INFO | ==============================================================================
+2026-11-29 14:30:38,455 | INFO | [SAMPLE] START TP24
+2026-11-29 14:30:38,455 | INFO | ==============================================================================
+2026-11-29 14:30:38,456 | INFO | [INPUT] R1=G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\fastq\AAVpeplibTP24_R1.fastq.gz (405.8 MB)
+2026-11-29 14:30:38,456 | INFO | [INPUT] R2=G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\fastq\AAVpeplibTP24_R2.fastq.gz (411.5 MB)
+2026-11-29 14:30:38,456 | INFO | [FASTP] Starting QC + PE merge for TP24
+2026-11-29 14:30:38,456 | INFO | [FASTP] C:\tools\fastp\fastp.exe -i G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\fastq\AAVpeplibTP24_R1.fastq.gz -I G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\fastq\AAVpeplibTP24_R2.fastq.gz -o G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\TP24\TP24.unmerged_R1.fastq.gz -O G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\TP24\TP24.unmerged_R2.fastq.gz --merge --merged_out G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\TP24\TP24.merged.fastq.gz --disable_adapter_trimming --qualified_quality_phred 20 --unqualified_percent_limit 20 --n_base_limit 0 --length_required 40 --thread 6 --json G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\TP24\TP24.fastp.json --html G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\TP24\TP24.fastp.html --verbose
+2026-11-29 14:31:01,710 | INFO | [FASTP] Completed TP24 in 0.39 min
+2026-11-29 14:31:01,712 | INFO | [JSON] Reading fastp report: G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\TP24\TP24.fastp.json
+2026-11-29 14:31:01,713 | INFO | [WARNING] Invalid JSON escape detected: line=317, column=44, position=106851
+2026-11-29 14:31:01,713 | INFO | [JSON DEBUG] Problematic line: '\t"command": "C:\\tools\\fastp\\fastp.exe -i G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\fastq\\AAVpeplibTP24_R1.fastq.gz -I G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\fastq\\AAVpeplibTP24_R2.fastq.gz -o G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\AAV_peplib_analysis\\TP24\\TP24.unmerged_R1.fastq.gz -O G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\AAV_peplib_analysis\\TP24\\TP24.unmerged_R2.fastq.gz --merge --merged_out G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\AAV_peplib_analysis\\TP24\\TP24.merged.fastq.gz --disable_adapter_trimming --qualified_quality_phred 20 --unqualified_percent_limit 20 --n_base_limit 0 --length_required 40 --thread 6 --json G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\AAV_peplib_analysis\\TP24\\TP24.fastp.json --html G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\AAV_peplib_analysis\\TP24\\TP24.fastp.html --verbose "'
+2026-11-29 14:31:01,715 | INFO | [JSON] Successfully recovered JSON after fixing invalid backslash escapes
+2026-11-29 14:31:01,715 | INFO | [JSON] QC summary loaded: raw_reads=19,156,470, filtered_reads=9,379,210
+2026-11-29 14:31:01,715 | INFO | [QC] raw reads total (R1+R2)=19,156,470
+2026-11-29 14:31:01,715 | INFO | [QC] after-filter reads total (R1+R2)=9,379,210
+2026-11-29 14:31:01,715 | INFO | [MERGE] Counting merged reads and extracting peptide inserts from G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\TP24\TP24.merged.fastq.gz
+2026-11-29 14:31:09,381 | INFO | [PROGRESS] TP24: merged=100,000; insert_extracted=98,756; valid_in_frame=95,272; elapsed=0.1 min
+2026-11-29 14:31:18,369 | INFO | [PROGRESS] TP24: merged=200,000; insert_extracted=197,491; valid_in_frame=190,344; elapsed=0.3 min
+2026-11-29 14:31:28,119 | INFO | [PROGRESS] TP24: merged=300,000; insert_extracted=296,229; valid_in_frame=285,452; elapsed=0.4 min
+2026-11-29 14:31:36,467 | INFO | [PROGRESS] TP24: merged=400,000; insert_extracted=395,012; valid_in_frame=380,600; elapsed=0.6 min
+2026-11-29 14:31:44,289 | INFO | [PROGRESS] TP24: merged=500,000; insert_extracted=493,739; valid_in_frame=475,698; elapsed=0.7 min
+2026-11-29 14:31:51,732 | INFO | [PROGRESS] TP24: merged=600,000; insert_extracted=592,515; valid_in_frame=570,843; elapsed=0.8 min
+2026-11-29 14:31:59,505 | INFO | [PROGRESS] TP24: merged=700,000; insert_extracted=691,280; valid_in_frame=665,953; elapsed=1.0 min
+2026-11-29 14:32:06,905 | INFO | [PROGRESS] TP24: merged=800,000; insert_extracted=790,024; valid_in_frame=760,998; elapsed=1.1 min
+2026-11-29 14:32:14,858 | INFO | [PROGRESS] TP24: merged=900,000; insert_extracted=888,814; valid_in_frame=856,265; elapsed=1.2 min
+2026-11-29 14:32:22,373 | INFO | [PROGRESS] TP24: merged=1,000,000; insert_extracted=987,535; valid_in_frame=951,334; elapsed=1.3 min
+2026-11-29 14:32:31,043 | INFO | [PROGRESS] TP24: merged=1,100,000; insert_extracted=1,086,317; valid_in_frame=1,046,505; elapsed=1.5 min
+2026-11-29 14:32:39,485 | INFO | [PROGRESS] TP24: merged=1,200,000; insert_extracted=1,185,039; valid_in_frame=1,141,591; elapsed=1.6 min
+2026-11-29 14:32:48,250 | INFO | [PROGRESS] TP24: merged=1,300,000; insert_extracted=1,283,824; valid_in_frame=1,236,748; elapsed=1.8 min
+2026-11-29 14:32:55,627 | INFO | [PROGRESS] TP24: merged=1,400,000; insert_extracted=1,382,549; valid_in_frame=1,331,867; elapsed=1.9 min
+2026-11-29 14:33:03,713 | INFO | [PROGRESS] TP24: merged=1,500,000; insert_extracted=1,481,261; valid_in_frame=1,426,942; elapsed=2.0 min
+2026-11-29 14:33:11,376 | INFO | [PROGRESS] TP24: merged=1,600,000; insert_extracted=1,580,015; valid_in_frame=1,521,953; elapsed=2.2 min
+2026-11-29 14:33:19,799 | INFO | [PROGRESS] TP24: merged=1,700,000; insert_extracted=1,678,778; valid_in_frame=1,617,078; elapsed=2.3 min
+2026-11-29 14:33:27,751 | INFO | [PROGRESS] TP24: merged=1,800,000; insert_extracted=1,777,610; valid_in_frame=1,712,246; elapsed=2.4 min
+2026-11-29 14:33:42,988 | INFO | [PROGRESS] TP24: merged=2,000,000; insert_extracted=1,975,106; valid_in_frame=1,902,353; elapsed=2.7 min
+2026-11-29 14:33:50,464 | INFO | [PROGRESS] TP24: merged=2,100,000; insert_extracted=2,073,814; valid_in_frame=1,997,353; elapsed=2.8 min
+2026-11-29 14:33:58,265 | INFO | [PROGRESS] TP24: merged=2,200,000; insert_extracted=2,172,531; valid_in_frame=2,092,514; elapsed=2.9 min
+2026-11-29 14:34:06,187 | INFO | [PROGRESS] TP24: merged=2,300,000; insert_extracted=2,271,282; valid_in_frame=2,187,607; elapsed=3.1 min
+2026-11-29 14:34:14,799 | INFO | [PROGRESS] TP24: merged=2,400,000; insert_extracted=2,370,071; valid_in_frame=2,282,688; elapsed=3.2 min
+2026-11-29 14:34:23,134 | INFO | [PROGRESS] TP24: merged=2,500,000; insert_extracted=2,468,899; valid_in_frame=2,377,994; elapsed=3.4 min
+2026-11-29 14:34:31,071 | INFO | [PROGRESS] TP24: merged=2,600,000; insert_extracted=2,567,692; valid_in_frame=2,473,098; elapsed=3.5 min
+2026-11-29 14:34:54,917 | INFO | [PROGRESS] TP24: merged=2,900,000; insert_extracted=2,863,965; valid_in_frame=2,758,416; elapsed=3.9 min
+2026-11-29 14:35:02,876 | INFO | [PROGRESS] TP24: merged=3,000,000; insert_extracted=2,962,713; valid_in_frame=2,853,403; elapsed=4.0 min
+2026-11-29 14:35:18,303 | INFO | [PROGRESS] TP24: merged=3,200,000; insert_extracted=3,160,170; valid_in_frame=3,043,734; elapsed=4.3 min
+2026-11-29 14:35:25,610 | INFO | [PROGRESS] TP24: merged=3,300,000; insert_extracted=3,258,934; valid_in_frame=3,138,922; elapsed=4.4 min
+2026-11-29 14:35:33,492 | INFO | [PROGRESS] TP24: merged=3,400,000; insert_extracted=3,357,734; valid_in_frame=3,234,068; elapsed=4.5 min
+2026-11-29 14:35:41,698 | INFO | [PROGRESS] TP24: merged=3,500,000; insert_extracted=3,456,494; valid_in_frame=3,329,095; elapsed=4.7 min
+2026-11-29 14:35:50,969 | INFO | [PROGRESS] TP24: merged=3,600,000; insert_extracted=3,555,181; valid_in_frame=3,424,183; elapsed=4.8 min
+2026-11-29 14:36:00,472 | INFO | [PROGRESS] TP24: merged=3,700,000; insert_extracted=3,653,951; valid_in_frame=3,519,361; elapsed=5.0 min
+2026-11-29 14:36:07,841 | INFO | [PROGRESS] TP24: merged=3,800,000; insert_extracted=3,752,726; valid_in_frame=3,614,510; elapsed=5.1 min
+2026-11-29 14:36:15,264 | INFO | [PROGRESS] TP24: merged=3,900,000; insert_extracted=3,851,445; valid_in_frame=3,709,566; elapsed=5.2 min
+2026-11-29 14:36:22,673 | INFO | [PROGRESS] TP24: merged=4,000,000; insert_extracted=3,950,173; valid_in_frame=3,804,716; elapsed=5.3 min
+2026-11-29 14:36:30,344 | INFO | [PROGRESS] TP24: merged=4,100,000; insert_extracted=4,048,904; valid_in_frame=3,899,849; elapsed=5.5 min
+2026-11-29 14:36:37,670 | INFO | [PROGRESS] TP24: merged=4,200,000; insert_extracted=4,147,601; valid_in_frame=3,994,796; elapsed=5.6 min
+2026-11-29 14:36:45,170 | INFO | [PROGRESS] TP24: merged=4,300,000; insert_extracted=4,246,333; valid_in_frame=4,089,903; elapsed=5.7 min
+2026-11-29 14:36:52,551 | INFO | [PROGRESS] TP24: merged=4,400,000; insert_extracted=4,345,056; valid_in_frame=4,185,010; elapsed=5.8 min
+2026-11-29 14:36:59,944 | INFO | [PROGRESS] TP24: merged=4,500,000; insert_extracted=4,443,798; valid_in_frame=4,280,158; elapsed=6.0 min
+2026-11-29 14:37:07,312 | INFO | [PROGRESS] TP24: merged=4,600,000; insert_extracted=4,542,592; valid_in_frame=4,375,327; elapsed=6.1 min
+2026-11-29 14:37:14,676 | INFO | [PROGRESS] TP24: merged=4,700,000; insert_extracted=4,641,362; valid_in_frame=4,470,308; elapsed=6.2 min
+2026-11-29 14:37:22,028 | INFO | [PROGRESS] TP24: merged=4,800,000; insert_extracted=4,740,162; valid_in_frame=4,565,501; elapsed=6.3 min
+2026-11-29 14:37:29,370 | INFO | [PROGRESS] TP24: merged=4,900,000; insert_extracted=4,838,943; valid_in_frame=4,660,620; elapsed=6.5 min
+2026-11-29 14:37:36,926 | INFO | [PROGRESS] TP24: merged=5,000,000; insert_extracted=4,937,693; valid_in_frame=4,755,658; elapsed=6.6 min
+2026-11-29 14:37:44,492 | INFO | [PROGRESS] TP24: merged=5,100,000; insert_extracted=5,036,429; valid_in_frame=4,850,660; elapsed=6.7 min
+2026-11-29 14:37:51,988 | INFO | [PROGRESS] TP24: merged=5,200,000; insert_extracted=5,135,229; valid_in_frame=4,945,849; elapsed=6.8 min
+2026-11-29 14:37:59,453 | INFO | [PROGRESS] TP24: merged=5,300,000; insert_extracted=5,234,020; valid_in_frame=5,040,974; elapsed=7.0 min
+2026-11-29 14:38:06,852 | INFO | [PROGRESS] TP24: merged=5,400,000; insert_extracted=5,332,780; valid_in_frame=5,136,065; elapsed=7.1 min
+2026-11-29 14:38:14,212 | INFO | [PROGRESS] TP24: merged=5,500,000; insert_extracted=5,431,460; valid_in_frame=5,231,169; elapsed=7.2 min
+2026-11-29 14:38:36,871 | INFO | [PROGRESS] TP24: merged=5,800,000; insert_extracted=5,727,715; valid_in_frame=5,516,661; elapsed=7.6 min
+2026-11-29 14:38:52,049 | INFO | [PROGRESS] TP24: merged=6,000,000; insert_extracted=5,925,330; valid_in_frame=5,707,003; elapsed=7.8 min
+2026-11-29 14:38:59,424 | INFO | [PROGRESS] TP24: merged=6,100,000; insert_extracted=6,024,065; valid_in_frame=5,802,097; elapsed=8.0 min
+2026-11-29 14:39:06,818 | INFO | [PROGRESS] TP24: merged=6,200,000; insert_extracted=6,122,798; valid_in_frame=5,897,222; elapsed=8.1 min
+2026-11-29 14:39:14,207 | INFO | [PROGRESS] TP24: merged=6,300,000; insert_extracted=6,221,577; valid_in_frame=5,992,278; elapsed=8.2 min
+2026-11-29 14:39:22,134 | INFO | [PROGRESS] TP24: merged=6,400,000; insert_extracted=6,320,326; valid_in_frame=6,087,467; elapsed=8.3 min
+2026-11-29 14:39:29,509 | INFO | [PROGRESS] TP24: merged=6,500,000; insert_extracted=6,419,040; valid_in_frame=6,182,569; elapsed=8.5 min
+2026-11-29 14:39:36,861 | INFO | [PROGRESS] TP24: merged=6,600,000; insert_extracted=6,517,766; valid_in_frame=6,277,572; elapsed=8.6 min
+2026-11-29 14:39:44,463 | INFO | [PROGRESS] TP24: merged=6,700,000; insert_extracted=6,616,428; valid_in_frame=6,372,653; elapsed=8.7 min
+2026-11-29 14:39:59,410 | INFO | [PROGRESS] TP24: merged=6,900,000; insert_extracted=6,813,917; valid_in_frame=6,562,906; elapsed=9.0 min
+2026-11-29 14:40:06,828 | INFO | [PROGRESS] TP24: merged=7,000,000; insert_extracted=6,912,652; valid_in_frame=6,657,910; elapsed=9.1 min
+2026-11-29 14:40:14,336 | INFO | [PROGRESS] TP24: merged=7,100,000; insert_extracted=7,011,433; valid_in_frame=6,753,073; elapsed=9.2 min
+2026-11-29 14:40:21,758 | INFO | [PROGRESS] TP24: merged=7,200,000; insert_extracted=7,110,273; valid_in_frame=6,848,292; elapsed=9.3 min
+2026-11-29 14:40:29,269 | INFO | [PROGRESS] TP24: merged=7,300,000; insert_extracted=7,208,992; valid_in_frame=6,943,428; elapsed=9.5 min
+2026-11-29 14:40:36,756 | INFO | [PROGRESS] TP24: merged=7,400,000; insert_extracted=7,307,784; valid_in_frame=7,038,653; elapsed=9.6 min
+2026-11-29 14:40:44,144 | INFO | [PROGRESS] TP24: merged=7,500,000; insert_extracted=7,406,530; valid_in_frame=7,133,737; elapsed=9.7 min
+2026-11-29 14:40:51,485 | INFO | [PROGRESS] TP24: merged=7,600,000; insert_extracted=7,505,242; valid_in_frame=7,228,835; elapsed=9.8 min
+2026-11-29 14:40:58,853 | INFO | [PROGRESS] TP24: merged=7,700,000; insert_extracted=7,604,013; valid_in_frame=7,324,008; elapsed=10.0 min
+2026-11-29 14:41:06,339 | INFO | [PROGRESS] TP24: merged=7,800,000; insert_extracted=7,702,807; valid_in_frame=7,419,093; elapsed=10.1 min
+2026-11-29 14:41:13,768 | INFO | [PROGRESS] TP24: merged=7,900,000; insert_extracted=7,801,533; valid_in_frame=7,514,293; elapsed=10.2 min
+2026-11-29 14:41:21,197 | INFO | [PROGRESS] TP24: merged=8,000,000; insert_extracted=7,900,274; valid_in_frame=7,609,362; elapsed=10.3 min
+2026-11-29 14:41:28,727 | INFO | [PROGRESS] TP24: merged=8,100,000; insert_extracted=7,998,995; valid_in_frame=7,704,420; elapsed=10.5 min
+2026-11-29 14:41:36,169 | INFO | [PROGRESS] TP24: merged=8,200,000; insert_extracted=8,097,766; valid_in_frame=7,799,610; elapsed=10.6 min
+2026-11-29 14:41:43,516 | INFO | [PROGRESS] TP24: merged=8,300,000; insert_extracted=8,196,519; valid_in_frame=7,894,678; elapsed=10.7 min
+2026-11-29 14:41:50,898 | INFO | [PROGRESS] TP24: merged=8,400,000; insert_extracted=8,295,282; valid_in_frame=7,989,835; elapsed=10.8 min
+2026-11-29 14:41:58,338 | INFO | [PROGRESS] TP24: merged=8,500,000; insert_extracted=8,394,032; valid_in_frame=8,085,067; elapsed=10.9 min
+2026-11-29 14:42:05,674 | INFO | [PROGRESS] TP24: merged=8,600,000; insert_extracted=8,492,789; valid_in_frame=8,180,170; elapsed=11.1 min
+2026-11-29 14:42:13,038 | INFO | [PROGRESS] TP24: merged=8,700,000; insert_extracted=8,591,571; valid_in_frame=8,275,226; elapsed=11.2 min
+2026-11-29 14:42:20,620 | INFO | [PROGRESS] TP24: merged=8,800,000; insert_extracted=8,690,235; valid_in_frame=8,370,256; elapsed=11.3 min
+2026-11-29 14:42:27,947 | INFO | [PROGRESS] TP24: merged=8,900,000; insert_extracted=8,788,978; valid_in_frame=8,465,312; elapsed=11.4 min
+2026-11-29 14:42:42,906 | INFO | [PROGRESS] TP24: merged=9,100,000; insert_extracted=8,986,535; valid_in_frame=8,655,517; elapsed=11.7 min
+2026-11-29 14:42:50,242 | INFO | [PROGRESS] TP24: merged=9,200,000; insert_extracted=9,085,249; valid_in_frame=8,750,480; elapsed=11.8 min
+2026-11-29 14:42:57,634 | INFO | [PROGRESS] TP24: merged=9,300,000; insert_extracted=9,184,036; valid_in_frame=8,845,566; elapsed=11.9 min
+2026-11-29 14:43:03,577 | INFO | [DONE] TP24: merged reads=9,379,210
+2026-11-29 14:43:03,579 | INFO | [DONE] TP24: anchor extracted=9,262,207
+2026-11-29 14:43:03,579 | INFO | [DONE] TP24: in-frame valid inserts=8,920,860
+2026-11-29 14:43:03,579 | INFO | [DONE] TP24: unique translated peptides=427,760
+2026-11-29 14:43:14,328 | INFO | [SAVE] Writing TP24 peptide counts: 427,760 rows -> G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\TP24\TP24_peptide_counts.csv.gz
+2026-11-29 14:43:18,037 | INFO | [SAVE] Completed TP24 peptide counts: 4.3 MB
+2026-11-29 14:44:27,786 | INFO | [PLOT] Completed plots for TP24
+2026-11-29 14:44:27,786 | INFO | [SAVE] Writing TP24 ambiguous peptide matches: 226 rows -> G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\TP24\TP24_ambiguous_matches.csv.gz
+2026-11-29 14:44:27,789 | INFO | [SAVE] Completed TP24 ambiguous peptide matches: 0.0 MB
+2026-11-29 14:44:33,559 | INFO | [SAVE] Summary workbook: G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\TP24\TP24_analysis.xlsx
+2026-11-29 14:44:33,559 | INFO | [MAIN] Finished TP24 (7/8)
+2026-11-29 14:44:33,741 | INFO | [MEMORY] Released per-sample objects after TP24
+2026-11-29 14:44:33,741 | INFO | [MAIN] Sample 8/8: TP28
+2026-11-29 14:44:33,743 | INFO | [PROCESS] No complete saved table set for TP28; processing FASTQ.
+2026-11-29 14:44:33,743 | INFO | ==============================================================================
+2026-11-29 14:44:33,743 | INFO | [SAMPLE] START TP28
+2026-11-29 14:44:33,743 | INFO | ==============================================================================
+2026-11-29 14:44:33,743 | INFO | [INPUT] R1=G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\fastq\AAVpeplibTP28_R1.fastq.gz (445.8 MB)
+2026-11-29 14:44:33,743 | INFO | [INPUT] R2=G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\fastq\AAVpeplibTP28_R2.fastq.gz (432.8 MB)
+2026-11-29 14:44:33,743 | INFO | [FASTP] Starting QC + PE merge for TP28
+2026-11-29 14:44:33,743 | INFO | [FASTP] C:\tools\fastp\fastp.exe -i G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\fastq\AAVpeplibTP28_R1.fastq.gz -I G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\fastq\AAVpeplibTP28_R2.fastq.gz -o G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\TP28\TP28.unmerged_R1.fastq.gz -O G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\TP28\TP28.unmerged_R2.fastq.gz --merge --merged_out G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\TP28\TP28.merged.fastq.gz --disable_adapter_trimming --qualified_quality_phred 20 --unqualified_percent_limit 20 --n_base_limit 0 --length_required 40 --thread 6 --json G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\TP28\TP28.fastp.json --html G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\TP28\TP28.fastp.html --verbose
+2026-11-29 14:44:59,361 | INFO | [FASTP] Completed TP28 in 0.43 min
+2026-11-29 14:44:59,361 | INFO | [JSON] Reading fastp report: G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\TP28\TP28.fastp.json
+2026-11-29 14:44:59,363 | INFO | [WARNING] Invalid JSON escape detected: line=317, column=44, position=106487
+2026-11-29 14:44:59,363 | INFO | [JSON DEBUG] Problematic line: '\t"command": "C:\\tools\\fastp\\fastp.exe -i G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\fastq\\AAVpeplibTP28_R1.fastq.gz -I G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\fastq\\AAVpeplibTP28_R2.fastq.gz -o G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\AAV_peplib_analysis\\TP28\\TP28.unmerged_R1.fastq.gz -O G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\AAV_peplib_analysis\\TP28\\TP28.unmerged_R2.fastq.gz --merge --merged_out G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\AAV_peplib_analysis\\TP28\\TP28.merged.fastq.gz --disable_adapter_trimming --qualified_quality_phred 20 --unqualified_percent_limit 20 --n_base_limit 0 --length_required 40 --thread 6 --json G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\AAV_peplib_analysis\\TP28\\TP28.fastp.json --html G:\\software\\OneDrive\\Postdoc_GIBH\\primer and gene and sequencing\\HTseq\\AAVpeplib\\AAV_peplib_analysis\\TP28\\TP28.fastp.html --verbose "'
+2026-11-29 14:44:59,364 | INFO | [JSON] Successfully recovered JSON after fixing invalid backslash escapes
+2026-11-29 14:44:59,364 | INFO | [JSON] QC summary loaded: raw_reads=21,537,350, filtered_reads=10,548,272
+2026-11-29 14:44:59,364 | INFO | [QC] raw reads total (R1+R2)=21,537,350
+2026-11-29 14:44:59,364 | INFO | [QC] after-filter reads total (R1+R2)=10,548,272
+2026-11-29 14:44:59,364 | INFO | [MERGE] Counting merged reads and extracting peptide inserts from G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\TP28\TP28.merged.fastq.gz
+2026-11-29 14:45:06,887 | INFO | [PROGRESS] TP28: merged=100,000; insert_extracted=98,764; valid_in_frame=89,044; elapsed=0.1 min
+2026-11-29 14:45:14,878 | INFO | [PROGRESS] TP28: merged=200,000; insert_extracted=197,493; valid_in_frame=177,999; elapsed=0.3 min
+2026-11-29 14:45:22,108 | INFO | [PROGRESS] TP28: merged=300,000; insert_extracted=296,224; valid_in_frame=266,780; elapsed=0.4 min
+2026-11-29 14:45:29,406 | INFO | [PROGRESS] TP28: merged=400,000; insert_extracted=395,019; valid_in_frame=355,738; elapsed=0.5 min
+2026-11-29 14:45:36,403 | INFO | [PROGRESS] TP28: merged=500,000; insert_extracted=493,861; valid_in_frame=444,574; elapsed=0.6 min
+2026-11-29 14:45:50,440 | INFO | [PROGRESS] TP28: merged=700,000; insert_extracted=691,280; valid_in_frame=622,331; elapsed=0.9 min
+2026-11-29 14:45:57,322 | INFO | [PROGRESS] TP28: merged=800,000; insert_extracted=790,064; valid_in_frame=711,511; elapsed=1.0 min
+2026-11-29 14:46:04,189 | INFO | [PROGRESS] TP28: merged=900,000; insert_extracted=888,754; valid_in_frame=800,425; elapsed=1.1 min
+2026-11-29 14:46:10,879 | INFO | [PROGRESS] TP28: merged=1,000,000; insert_extracted=987,490; valid_in_frame=889,400; elapsed=1.2 min
+2026-11-29 14:46:18,125 | INFO | [PROGRESS] TP28: merged=1,100,000; insert_extracted=1,086,207; valid_in_frame=978,324; elapsed=1.3 min
+2026-11-29 14:46:25,542 | INFO | [PROGRESS] TP28: merged=1,200,000; insert_extracted=1,184,942; valid_in_frame=1,067,411; elapsed=1.4 min
+2026-11-29 14:46:32,482 | INFO | [PROGRESS] TP28: merged=1,300,000; insert_extracted=1,283,689; valid_in_frame=1,156,433; elapsed=1.6 min
+2026-11-29 14:46:39,417 | INFO | [PROGRESS] TP28: merged=1,400,000; insert_extracted=1,382,445; valid_in_frame=1,245,549; elapsed=1.7 min
+2026-11-29 14:46:46,431 | INFO | [PROGRESS] TP28: merged=1,500,000; insert_extracted=1,481,195; valid_in_frame=1,334,737; elapsed=1.8 min
+2026-11-29 14:46:53,607 | INFO | [PROGRESS] TP28: merged=1,600,000; insert_extracted=1,579,997; valid_in_frame=1,423,783; elapsed=1.9 min
+2026-11-29 14:47:00,828 | INFO | [PROGRESS] TP28: merged=1,700,000; insert_extracted=1,678,790; valid_in_frame=1,512,890; elapsed=2.0 min
+2026-11-29 14:47:08,002 | INFO | [PROGRESS] TP28: merged=1,800,000; insert_extracted=1,777,569; valid_in_frame=1,602,013; elapsed=2.1 min
+2026-11-29 14:47:15,049 | INFO | [PROGRESS] TP28: merged=1,900,000; insert_extracted=1,876,336; valid_in_frame=1,691,023; elapsed=2.3 min
+2026-11-29 14:47:28,984 | INFO | [PROGRESS] TP28: merged=2,100,000; insert_extracted=2,073,912; valid_in_frame=1,869,480; elapsed=2.5 min
+2026-11-29 14:47:35,898 | INFO | [PROGRESS] TP28: merged=2,200,000; insert_extracted=2,172,621; valid_in_frame=1,958,473; elapsed=2.6 min
+2026-11-29 14:47:42,902 | INFO | [PROGRESS] TP28: merged=2,300,000; insert_extracted=2,271,361; valid_in_frame=2,047,485; elapsed=2.7 min
+2026-11-29 14:47:49,941 | INFO | [PROGRESS] TP28: merged=2,400,000; insert_extracted=2,370,117; valid_in_frame=2,136,699; elapsed=2.8 min
+2026-11-29 14:47:56,935 | INFO | [PROGRESS] TP28: merged=2,500,000; insert_extracted=2,468,839; valid_in_frame=2,225,726; elapsed=3.0 min
+2026-11-29 14:48:03,883 | INFO | [PROGRESS] TP28: merged=2,600,000; insert_extracted=2,567,570; valid_in_frame=2,314,688; elapsed=3.1 min
+2026-11-29 14:48:17,855 | INFO | [PROGRESS] TP28: merged=2,800,000; insert_extracted=2,765,050; valid_in_frame=2,492,900; elapsed=3.3 min
+2026-11-29 14:48:24,766 | INFO | [PROGRESS] TP28: merged=2,900,000; insert_extracted=2,863,813; valid_in_frame=2,581,985; elapsed=3.4 min
+2026-11-29 14:48:32,127 | INFO | [PROGRESS] TP28: merged=3,000,000; insert_extracted=2,962,655; valid_in_frame=2,671,022; elapsed=3.5 min
+2026-11-29 14:48:39,037 | INFO | [PROGRESS] TP28: merged=3,100,000; insert_extracted=3,061,400; valid_in_frame=2,760,405; elapsed=3.7 min
+2026-11-29 14:48:45,938 | INFO | [PROGRESS] TP28: merged=3,200,000; insert_extracted=3,160,165; valid_in_frame=2,849,499; elapsed=3.8 min
+2026-11-29 14:48:52,825 | INFO | [PROGRESS] TP28: merged=3,300,000; insert_extracted=3,258,997; valid_in_frame=2,938,693; elapsed=3.9 min
+2026-11-29 14:48:59,796 | INFO | [PROGRESS] TP28: merged=3,400,000; insert_extracted=3,357,784; valid_in_frame=3,027,730; elapsed=4.0 min
+2026-11-29 14:49:06,802 | INFO | [PROGRESS] TP28: merged=3,500,000; insert_extracted=3,456,492; valid_in_frame=3,116,729; elapsed=4.1 min
+2026-11-29 14:49:13,708 | INFO | [PROGRESS] TP28: merged=3,600,000; insert_extracted=3,555,258; valid_in_frame=3,205,734; elapsed=4.2 min
+2026-11-29 14:49:20,653 | INFO | [PROGRESS] TP28: merged=3,700,000; insert_extracted=3,653,974; valid_in_frame=3,294,819; elapsed=4.4 min
+2026-11-29 14:49:27,539 | INFO | [PROGRESS] TP28: merged=3,800,000; insert_extracted=3,752,696; valid_in_frame=3,383,746; elapsed=4.5 min
+2026-11-29 14:49:34,453 | INFO | [PROGRESS] TP28: merged=3,900,000; insert_extracted=3,851,470; valid_in_frame=3,472,726; elapsed=4.6 min
+2026-11-29 14:49:41,520 | INFO | [PROGRESS] TP28: merged=4,000,000; insert_extracted=3,950,262; valid_in_frame=3,561,888; elapsed=4.7 min
+2026-11-29 14:49:48,732 | INFO | [PROGRESS] TP28: merged=4,100,000; insert_extracted=4,049,019; valid_in_frame=3,650,810; elapsed=4.8 min
+2026-11-29 14:49:55,643 | INFO | [PROGRESS] TP28: merged=4,200,000; insert_extracted=4,147,809; valid_in_frame=3,739,731; elapsed=4.9 min
+2026-11-29 14:50:02,558 | INFO | [PROGRESS] TP28: merged=4,300,000; insert_extracted=4,246,583; valid_in_frame=3,828,819; elapsed=5.1 min
+2026-11-29 14:50:09,493 | INFO | [PROGRESS] TP28: merged=4,400,000; insert_extracted=4,345,317; valid_in_frame=3,917,900; elapsed=5.2 min
+2026-11-29 14:50:16,529 | INFO | [PROGRESS] TP28: merged=4,500,000; insert_extracted=4,444,016; valid_in_frame=4,006,793; elapsed=5.3 min
+2026-11-29 14:50:23,517 | INFO | [PROGRESS] TP28: merged=4,600,000; insert_extracted=4,542,812; valid_in_frame=4,095,706; elapsed=5.4 min
+2026-11-29 14:50:37,331 | INFO | [PROGRESS] TP28: merged=4,800,000; insert_extracted=4,740,300; valid_in_frame=4,273,683; elapsed=5.6 min
+2026-11-29 14:50:44,208 | INFO | [PROGRESS] TP28: merged=4,900,000; insert_extracted=4,839,086; valid_in_frame=4,362,638; elapsed=5.7 min
+2026-11-29 14:50:57,994 | INFO | [PROGRESS] TP28: merged=5,100,000; insert_extracted=5,036,594; valid_in_frame=4,540,577; elapsed=6.0 min
+2026-11-29 14:51:04,947 | INFO | [PROGRESS] TP28: merged=5,200,000; insert_extracted=5,135,287; valid_in_frame=4,629,686; elapsed=6.1 min
+2026-11-29 14:51:11,920 | INFO | [PROGRESS] TP28: merged=5,300,000; insert_extracted=5,234,097; valid_in_frame=4,718,910; elapsed=6.2 min
+2026-11-29 14:51:18,814 | INFO | [PROGRESS] TP28: merged=5,400,000; insert_extracted=5,332,844; valid_in_frame=4,807,871; elapsed=6.3 min
+2026-11-29 14:51:25,855 | INFO | [PROGRESS] TP28: merged=5,500,000; insert_extracted=5,431,622; valid_in_frame=4,896,959; elapsed=6.4 min
+2026-11-29 14:51:32,763 | INFO | [PROGRESS] TP28: merged=5,600,000; insert_extracted=5,530,363; valid_in_frame=4,985,676; elapsed=6.6 min
+2026-11-29 14:51:39,804 | INFO | [PROGRESS] TP28: merged=5,700,000; insert_extracted=5,629,100; valid_in_frame=5,074,746; elapsed=6.7 min
+2026-11-29 14:51:46,789 | INFO | [PROGRESS] TP28: merged=5,800,000; insert_extracted=5,727,833; valid_in_frame=5,163,593; elapsed=6.8 min
+2026-11-29 14:52:00,764 | INFO | [PROGRESS] TP28: merged=6,000,000; insert_extracted=5,925,353; valid_in_frame=5,341,544; elapsed=7.0 min
+2026-11-29 14:52:07,720 | INFO | [PROGRESS] TP28: merged=6,100,000; insert_extracted=6,024,026; valid_in_frame=5,430,319; elapsed=7.1 min
+2026-11-29 14:52:14,752 | INFO | [PROGRESS] TP28: merged=6,200,000; insert_extracted=6,122,771; valid_in_frame=5,519,302; elapsed=7.3 min
+2026-11-29 14:52:21,843 | INFO | [PROGRESS] TP28: merged=6,300,000; insert_extracted=6,221,454; valid_in_frame=5,608,384; elapsed=7.4 min
+2026-11-29 14:52:29,520 | INFO | [PROGRESS] TP28: merged=6,400,000; insert_extracted=6,320,262; valid_in_frame=5,697,352; elapsed=7.5 min
+2026-11-29 14:52:37,366 | INFO | [PROGRESS] TP28: merged=6,500,000; insert_extracted=6,419,078; valid_in_frame=5,786,566; elapsed=7.6 min
+2026-11-29 14:52:45,326 | INFO | [PROGRESS] TP28: merged=6,600,000; insert_extracted=6,517,820; valid_in_frame=5,875,538; elapsed=7.8 min
+2026-11-29 14:52:53,037 | INFO | [PROGRESS] TP28: merged=6,700,000; insert_extracted=6,616,525; valid_in_frame=5,964,633; elapsed=7.9 min
+2026-11-29 14:53:01,438 | INFO | [PROGRESS] TP28: merged=6,800,000; insert_extracted=6,715,281; valid_in_frame=6,053,812; elapsed=8.0 min
+2026-11-29 14:53:09,780 | INFO | [PROGRESS] TP28: merged=6,900,000; insert_extracted=6,813,993; valid_in_frame=6,142,833; elapsed=8.2 min
+2026-11-29 14:53:16,942 | INFO | [PROGRESS] TP28: merged=7,000,000; insert_extracted=6,912,777; valid_in_frame=6,231,844; elapsed=8.3 min
+2026-11-29 14:53:24,295 | INFO | [PROGRESS] TP28: merged=7,100,000; insert_extracted=7,011,556; valid_in_frame=6,320,936; elapsed=8.4 min
+2026-11-29 14:53:31,298 | INFO | [PROGRESS] TP28: merged=7,200,000; insert_extracted=7,110,300; valid_in_frame=6,409,976; elapsed=8.5 min
+2026-11-29 14:53:38,285 | INFO | [PROGRESS] TP28: merged=7,300,000; insert_extracted=7,209,103; valid_in_frame=6,498,840; elapsed=8.6 min
+2026-11-29 14:53:45,405 | INFO | [PROGRESS] TP28: merged=7,400,000; insert_extracted=7,307,868; valid_in_frame=6,587,745; elapsed=8.8 min
+2026-11-29 14:53:52,644 | INFO | [PROGRESS] TP28: merged=7,500,000; insert_extracted=7,406,569; valid_in_frame=6,676,778; elapsed=8.9 min
+2026-11-29 14:53:59,629 | INFO | [PROGRESS] TP28: merged=7,600,000; insert_extracted=7,505,287; valid_in_frame=6,765,634; elapsed=9.0 min
+2026-11-29 14:54:13,570 | INFO | [PROGRESS] TP28: merged=7,800,000; insert_extracted=7,702,841; valid_in_frame=6,943,821; elapsed=9.2 min
+2026-11-29 14:54:20,658 | INFO | [PROGRESS] TP28: merged=7,900,000; insert_extracted=7,801,553; valid_in_frame=7,032,822; elapsed=9.4 min
+2026-11-29 14:54:34,483 | INFO | [PROGRESS] TP28: merged=8,100,000; insert_extracted=7,999,067; valid_in_frame=7,211,051; elapsed=9.6 min
+2026-11-29 14:54:41,371 | INFO | [PROGRESS] TP28: merged=8,200,000; insert_extracted=8,097,857; valid_in_frame=7,299,887; elapsed=9.7 min
+2026-11-29 14:54:48,287 | INFO | [PROGRESS] TP28: merged=8,300,000; insert_extracted=8,196,630; valid_in_frame=7,388,987; elapsed=9.8 min
+2026-11-29 14:54:55,184 | INFO | [PROGRESS] TP28: merged=8,400,000; insert_extracted=8,295,424; valid_in_frame=7,478,171; elapsed=9.9 min
+2026-11-29 14:55:02,103 | INFO | [PROGRESS] TP28: merged=8,500,000; insert_extracted=8,394,165; valid_in_frame=7,567,302; elapsed=10.0 min
+2026-11-29 14:55:09,010 | INFO | [PROGRESS] TP28: merged=8,600,000; insert_extracted=8,492,931; valid_in_frame=7,656,246; elapsed=10.2 min
+2026-11-29 14:55:15,942 | INFO | [PROGRESS] TP28: merged=8,700,000; insert_extracted=8,591,690; valid_in_frame=7,745,377; elapsed=10.3 min
+2026-11-29 14:55:22,939 | INFO | [PROGRESS] TP28: merged=8,800,000; insert_extracted=8,690,435; valid_in_frame=7,834,659; elapsed=10.4 min
+2026-11-29 14:55:29,836 | INFO | [PROGRESS] TP28: merged=8,900,000; insert_extracted=8,789,205; valid_in_frame=7,923,508; elapsed=10.5 min
+2026-11-29 14:55:36,866 | INFO | [PROGRESS] TP28: merged=9,000,000; insert_extracted=8,887,948; valid_in_frame=8,012,657; elapsed=10.6 min
+2026-11-29 14:55:43,779 | INFO | [PROGRESS] TP28: merged=9,100,000; insert_extracted=8,986,708; valid_in_frame=8,101,627; elapsed=10.7 min
+2026-11-29 14:55:50,683 | INFO | [PROGRESS] TP28: merged=9,200,000; insert_extracted=9,085,486; valid_in_frame=8,190,598; elapsed=10.9 min
+2026-11-29 14:55:57,789 | INFO | [PROGRESS] TP28: merged=9,300,000; insert_extracted=9,184,247; valid_in_frame=8,279,566; elapsed=11.0 min
+2026-11-29 14:56:04,791 | INFO | [PROGRESS] TP28: merged=9,400,000; insert_extracted=9,282,993; valid_in_frame=8,368,626; elapsed=11.1 min
+2026-11-29 14:56:11,616 | INFO | [PROGRESS] TP28: merged=9,500,000; insert_extracted=9,381,718; valid_in_frame=8,457,532; elapsed=11.2 min
+2026-11-29 14:56:18,323 | INFO | [PROGRESS] TP28: merged=9,600,000; insert_extracted=9,480,444; valid_in_frame=8,546,749; elapsed=11.3 min
+2026-11-29 14:56:25,000 | INFO | [PROGRESS] TP28: merged=9,700,000; insert_extracted=9,579,208; valid_in_frame=8,635,865; elapsed=11.4 min
+2026-11-29 14:56:31,667 | INFO | [PROGRESS] TP28: merged=9,800,000; insert_extracted=9,677,970; valid_in_frame=8,724,841; elapsed=11.5 min
+2026-11-29 14:56:38,742 | INFO | [PROGRESS] TP28: merged=9,900,000; insert_extracted=9,776,754; valid_in_frame=8,813,939; elapsed=11.7 min
+2026-11-29 14:56:45,689 | INFO | [PROGRESS] TP28: merged=10,000,000; insert_extracted=9,875,497; valid_in_frame=8,902,779; elapsed=11.8 min
+2026-11-29 14:56:59,585 | INFO | [PROGRESS] TP28: merged=10,200,000; insert_extracted=10,072,927; valid_in_frame=9,080,699; elapsed=12.0 min
+2026-11-29 14:57:13,417 | INFO | [PROGRESS] TP28: merged=10,400,000; insert_extracted=10,270,500; valid_in_frame=9,258,617; elapsed=12.2 min
+2026-11-29 14:57:20,402 | INFO | [PROGRESS] TP28: merged=10,500,000; insert_extracted=10,369,209; valid_in_frame=9,347,741; elapsed=12.4 min
+2026-11-29 14:57:23,747 | INFO | [DONE] TP28: merged reads=10,548,272
+2026-11-29 14:57:23,747 | INFO | [DONE] TP28: anchor extracted=10,416,889
+2026-11-29 14:57:23,747 | INFO | [DONE] TP28: in-frame valid inserts=9,390,754
+2026-11-29 14:57:23,747 | INFO | [DONE] TP28: unique translated peptides=376,140
+2026-11-29 14:57:33,592 | INFO | [SAVE] Writing TP28 peptide counts: 376,140 rows -> G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\TP28\TP28_peptide_counts.csv.gz
+2026-11-29 14:57:37,480 | INFO | [SAVE] Completed TP28 peptide counts: 3.8 MB
+2026-11-29 14:58:42,981 | INFO | [PLOT] Completed plots for TP28
+2026-11-29 14:58:42,982 | INFO | [SAVE] Writing TP28 ambiguous peptide matches: 184 rows -> G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\TP28\TP28_ambiguous_matches.csv.gz
+2026-11-29 14:58:42,985 | INFO | [SAVE] Completed TP28 ambiguous peptide matches: 0.0 MB
+2026-11-29 14:58:47,639 | INFO | [SAVE] Summary workbook: G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\TP28\TP28_analysis.xlsx
+2026-11-29 14:58:47,639 | INFO | [MAIN] Finished TP28 (8/8)
+2026-11-29 14:58:47,814 | INFO | [MEMORY] Released per-sample objects after TP28
+2026-11-29 14:59:32,352 | INFO | ==========================================================================================
+2026-11-29 14:59:32,352 | INFO | [SUCCESS] All configured samples completed.
+2026-11-29 14:59:32,352 | INFO | [OUTPUT] G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis
+2026-11-29 14:59:32,352 | INFO | [OUTPUT] Combined summary workbook: G:\software\OneDrive\Postdoc_GIBH\primer and gene and sequencing\HTseq\AAVpeplib\AAV_peplib_analysis\ALL_samples_AAVpeplib_summary.xlsx
+2026-11-29 14:59:32,352 | INFO | [OUTPUT] Full peptide tables: <sample>/<sample>_peptide_counts.csv.gz
+2026-11-29 14:59:32,352 | INFO | [NOTE] Review per-sample fastp HTML reports and QC_summary before interpretation.
+2026-11-29 14:59:32,352 | INFO | ==========================================================================================

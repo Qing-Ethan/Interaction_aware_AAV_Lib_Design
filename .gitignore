@@ -1,0 +1,20 @@
+# Ignore data folders
+data/
+raw_data/
+fastq/
+output/
+# Ignore specific data files
+dataset.csv
+*.xlsx
+*.md
+*.docx
+*.pdf
+*.png
+*.gz
+*.csv
+
+# Ignore PyCharm internal files and virtual environments
+.idea/
+venv/
+.venv/
+.env
