@@ -12,6 +12,8 @@ dataset.csv
 *.png
 *.gz
 *.csv
+*.rar
+*.zip
 
 # Ignore PyCharm internal files and virtual environments
 .idea/
